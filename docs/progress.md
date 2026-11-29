@@ -65,16 +65,16 @@ Next steps:
 
 ## Open items
 
-- **What the Stage 1 exit test (2539, Fri 27 Nov) still needs** (gathered by Session 59 on 26 November 2026; brought up to date by Session 61 on 27 November 2026, 05:45 UTC, with ADO read the same day). 2539's own test: a human PR on Northwind runs the full gate in Test and posts evidence, and a seeded `tests/acceptance/` or `scripts/` edit is blocked by the push ruleset and by `locks`. ADO: 2539 Proposed, due Fri 27 Nov.
+- **What the Stage 1 exit test (2539, now Fri 4 Dec; was Fri 27 Nov) still needs** (gathered by Session 59 on 26 November 2026; brought up to date by Session 61 on 27 November 2026, 05:45 UTC, with ADO read the same day). 2539's own test: a human PR on Northwind runs the full gate in Test and posts evidence, and a seeded `tests/acceptance/` or `scripts/` edit is blocked by the push ruleset and by `locks`. ADO: 2539 Proposed, due Fri 4 Dec.
   - **Done today:** the first-install import (gate PR 35, `solution_in_test.py`, merged, `release` at `860907a`); the test user's sign-in (2447 Done; gate PR 34, merged); the test user's Northwind access as a role in the solution ("Northwind Orders User", `ai-factory-nwt` pull request 2, merged); 2541 Done; **the gate's Playwright step** (gate PR 36, https://getai.ghe.com/GetAI-IP/factory-gates/pull/36, Session 62, **merged by Boroon on 27 November 2026, 11:40 UTC**, `release` at `93b68b8`, its tree the same as the tested head `846105b`; read back by Session 61: 802 tests, 4 skipped by design, manifest, hash and rulesets checks clean, 119 hashed files, `pending-scripts.txt` 2). Boroon chose `gate.json` for its settings and a lookup of the app's ID in Test after the import (`app_in_test.py`). It reads the settings before the import, adds a second `azure/login` right before the tests, uses spike 0.11's six variables, runs the tests with `--trace=off`, and deletes `.auth/` before any evidence is uploaded. Not run in a gate job yet, and the app ID lookup waits on Northwind being in `factory-test`.
-  1. **The rulesets: 2520, 2529, 2521** (all Proposed, due Fri 27 Nov; Boroon, org admin). Until 2521 applies them the gate does not run on `ai-factory-nwt`, and the "edit is blocked" half of the test cannot be shown. 2520 first needs Write for the `GetAI-IP` platform admins on `factory-manifestos`.
-  2. **3060, the evidence storage** (Proposed): Boroon chooses how long evidence is kept; then the account, its `nwt` container and Storage Blob Data Contributor for `getai-nwt-test`, and `EVIDENCE_ACCOUNT` in `ai-factory-nwt`'s `lcp-test` environment (3059). `LCP_KEYVAULT` is not needed: since gate PR 36 the vault's name is in `gate.json`. Without them the gate's "Copy evidence to Blob" step fails. Who writes evidence (the Test identity or a managed identity, `factory-test` README finding 8) is still open.
+  1. **The rulesets: 2520, 2529, 2521** (all Proposed, due Mon 30 Nov; Boroon, org admin). Until 2521 applies them the gate does not run on `ai-factory-nwt`, and the "edit is blocked" half of the test cannot be shown. 2520 first needs Write for the `GetAI-IP` platform admins on `factory-manifestos`.
+  2. **3060, the evidence storage** (Proposed, due Mon 30 Nov): Boroon chooses how long evidence is kept; then the account, its `nwt` container and Storage Blob Data Contributor for `getai-nwt-test`, and `EVIDENCE_ACCOUNT` in `ai-factory-nwt`'s `lcp-test` environment (3059). `LCP_KEYVAULT` is not needed: since gate PR 36 the vault's name is in `gate.json`. Without them the gate's "Copy evidence to Blob" step fails. Who writes evidence (the Test identity or a managed identity, `factory-test` README finding 8) is still open.
   3. **The Copilot step fixes from spike 0.6** (`docs/plans/spike-0.6/README.md`, "For the gate"; not written). One may stop the first run: `verify-in-test` and `danger` set up Node with `lts/*`, which failed on a `getai.ghe.com` runner on github.com's rate limit, and `22.x` did not. Also: `COPILOT_OTEL_ENABLED=true` alone loses every span; plan C.2's `lcp-evaluator` has no `shell` in `tools:`, so it cannot run `lcp-verify`; neither step passes `--model`.
   4. **DG9 (2546, Building): the human PR's content.** `ai-factory-nwt` has no spec folder, locked scenarios or UI tests yet (3059 lists them as left). The PR needs a spec whose every criterion traces to a locked scenario (`trace_criteria.py`), the scenarios in `tests/scenarios/` and `tests/acceptance/api/`, and the UI specs in `tests/acceptance/ui/`; the kit's three Northwind examples and the two scenario examples are the start. Axe at 4.12.1.
   5. **The first gate run on that PR:** it confirms the Test credential's subject (`ai-factory-nwt-lcp-test`, made from the expected value; a wrong one fails with AADSTS700213, which names the right one), installs Northwind and the role into `factory-test`, and runs `run_workflow.py`, the kit and the verifiers for real for the first time.
   6. **Then Boroon assigns the role:** `pac admin assign-user --environment https://factory-test.crm6.dynamics.com/ --user factory-test-nwt@getai.com.au --role "Northwind Orders User"`. `factory-test` held neither Northwind nor the role on 27 November 2026, 04:33 UTC.
   7. **Optional:** the retry on 0x80060888 in `run_workflow.py` (reads straight after an upgrade; less likely on a first install).
-  - **Part of Stage 1's exit, not 2539 itself: 2548 (mining, Proposed, due Fri 27 Nov).** No engineer export has arrived (`Uploads` empty, read again on 27 November 2026). Boroon picks up to 10 of his own sessions to top up, and says whether the how-to and the "Request files" link went to the engineers.
+  - **Part of Stage 1's exit, not 2539 itself: 2548 (mining, Proposed, Mon 30 Nov to Wed 2 Dec).** No engineer export has arrived (`Uploads` empty, read again on 27 November 2026). Boroon picks up to 10 of his own sessions to top up, and says whether the how-to and the "Request files" link went to the engineers.
   - **Not blocking:** the plan edits below; Boroon destroys the test CA key (`~/factory-test-ca/factory-test-ca.key`, then its passphrase); `integration` (at `8056437`) moves to `ai-factory-nwt` `main` (`c1d9a85`) at his word.
 - **Plan edits waiting on Boroon's word** (proposals, none made): spike 0.10's ten (`docs/plans/spike-0.10/README.md`), spike 0.6's nine and spike 0.20's seven (their READMEs), Session 38's 5.6 and risk 11 (an XML pack drops a component silently), Session 34's Appendix A Copilot install lines (lockfile, not `npm install --global`), Session 58's role on the test user's certificate (5.3: Key Vault Secrets User on the secret, proved by 2447 on 27 November 2026), spike 0.11's proposals (its README), Appendix A's import step for gate PR 35, and Appendix A's Playwright step for gate PR 36 (spike 0.11 README, "Plan edit for gate PR 36").
 - **Stories only Boroon can move:** 2459 (spike 0.10) stays Building until his word; 3060 holds its vault and certificate but is still Proposed.
@@ -143,6 +143,28 @@ Next steps:
 - **Credit funding: accepted (Boroon, 2 November 2026).** Builds for customers can be made on credits. Settled.
 
 ## Log
+
+## Session 63, 2026-11-30, branch `claude/session-63-stage-1-catch-up`
+
+The catch-up plan for Stage 1. It began as the dashboard's daily sync on Sat 28 Nov; Boroon then asked for a plan, and chose it on Mon 30 Nov. On the laptop, in a temporary worktree. The branch is cut from `claude/session-61-2447-test-user-signin` (with Sessions 60 and 62's marks, not on `main` yet), so it sits on top of it. It does not hold `main`'s pull request 77 or `claude/session-60-progress-records`.
+
+Done:
+- The new dates, in `docs/plans/schedule.md` (the rows, a day-by-day table for this week, and a Changes entry) and in ADO (Start and Finish Dates only).
+- No work on the stories themselves: no gate, tenant or state change.
+
+Decisions (Boroon, 30 November 2026): the weekday plan ("Weekday plan, Fri 4"), with the Stage 1 exit test on Fri 4 Dec.
+
+Files changed: `CLAUDE.md` (the schedule row), `docs/plans/schedule.md`, `docs/progress.md`.
+
+Open items, for Boroon:
+- how long evidence is kept and who writes it, needed for 3060 today;
+- up to 10 of his own sessions for 2548, needed for its first batch today, and whether the how-to and the "Request files" link went to the engineers;
+- whether 2459 and 3019 are Done;
+- merging the branches from Sessions 60 to 63.
+
+Next steps: 2520, then 2529, then 2521; 3060's storage beside them.
+
+Time and tokens (session `28ab4303`, measured before these edits, not added to a story as it did no story's work): active time 0 h 02 min; 11,228 output tokens; 2,114,745 processed in all, of which 1,626,563 were cache reads. From 1 local transcript.
 
 ## Session 62, 2026-11-27, branch `claude/session-62-gate-playwright-step-adb233`
 
