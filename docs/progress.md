@@ -172,7 +172,7 @@ Files changed: `docs/plans/schedule.md`, `docs/progress.md`. ADO: 2525's parent,
 Open items:
 - 2526, 2527 (for Boroon) and 2528, by Thu 3 Dec. 2528's identity register check is not built or estimated, and no one has said what the register holds or where it lives. Its description still says the audit has run only against a fake GitHub, but the live audit ran clean on 30 November (Session 69).
 - 2525: fix the pinned check name, if it is wrong, before either branch ruleset is made active.
-- This branch is pushed, with no pull request, so these records are not on `main` yet. Session 72 (the Copilot step fixes) has its own branch. If it adds its entry at the same place in this log, keep both.
+- This branch has a pull request into `main`, opened at Boroon's word (30 November 2026), for him to merge. These records are not on `main` until then. Session 72 (the Copilot step fixes) has its own branch. If it adds its entry at the same place in this log, keep both.
 
 Next steps: not changed, apart from 2521's three tasks: the Copilot step fixes, DG9 (2546) and the first gate run on Wed 2 Dec, then 2539 on Fri 4 Dec.
 
