@@ -52,7 +52,7 @@ Auditing: a Web API `PATCH` of `organizations(<id>)` with `isauditenabled: true`
 5. **Boroon's account cannot do the rest alone.** It holds Power Platform Administrator and Cloud Application Administrator in Entra, and only Reader on the CSP Azure subscription. So the test user, its licence, certificate sign-in and the Key Vault need other admins (below). It cannot read the authentication methods policy or the Conditional Access policies, so whether certificate sign-in is already on in the tenant is unknown.
 6. **Licences:** the tenant has 25 Power Apps Premium (`POWERAPPS_PER_USER`) licences, 6 in use (read 24 November 2026). One goes to the test user (plan 5.14: Test is a Managed Environment).
 7. **No story made the Northwind project repo, the Key Vault or the evidence Blob.** 2539 needs a project repo for its human PR, and `verify-in-test` needs the vault (test user certificate) and Blob (evidence, rule 16). **Now ADO 3059** (the Northwind project repo, under Feature 2536, before 2539) **and ADO 3060** (Key Vault and evidence storage, under Feature 2540, before 2447 and 2539), added at Boroon's word on 24 November 2026, Proposed and not dated.
-8. **Who writes evidence to Blob is not settled.** Plan 5.1's table names an "evidence-writer managed identity", but the gate's "Copy evidence to Blob" step runs `az storage blob upload-batch --auth-mode login` as the Test identity, into a container named by `PROJECT_ID`. ADO 3060 asks to pick one before the exit test.
+8. **Who writes evidence to Blob is not settled.** Plan 5.1's table names an "evidence-writer managed identity", but the gate's "Copy evidence to Blob" step runs `az storage blob upload-batch --auth-mode login` as the Test identity, into a container named by `PROJECT_ID`. ADO 3060 asks to pick one before the exit test. **Settled on 30 November 2026 (Boroon, Session 68): the Test identity writes it** (section 2b). A separate writer is looked at again before the first client project. Plan 5.1 still names the managed identity.
 
 Findings from Session 48 (ADO 3059, 24 November 2026), from the gate's offline steps run locally on the Northwind export (pac 2.15.1; the gate pins 2.4.1):
 
@@ -114,6 +114,24 @@ Plan 5.3: `factory-test-<proj>@<tenant>`, an Entra user with certificate sign-in
    - **The CA key is kept for now** (Boroon, 26 November 2026): in `~/factory-test-ca` until spike 0.11 (2447) signs in as the test user, so a fix is only a re-sign; then it is destroyed. A renewal after that needs a new CA, which the admins upload again.
    - **Spike 0.11 signed in as the test user on 27 November 2026** (run 41622946, Session 61), so **the key can now be destroyed**: Boroon deletes `~/factory-test-ca/factory-test-ca.key`, then its passphrase from his password manager. The public certificates and the request in that folder are not secret and can stay. Not done yet: his action.
 
+### 2b. The evidence storage (ADO 3060)
+
+**Made on 30 November 2026 (Session 68), at Boroon's word ("Yes, create all"), by `az` as Boroon, and read back.** It is in `rg-getai-factory-aue`, in the same subscription as the vault.
+
+- **Storage account `stgetaifactoryaue`:** Australia East, StorageV2, Standard_LRS, Hot; HTTPS only, TLS 1.2; no anonymous access, shared keys or cross-tenant replication. The public network is on, so GitHub's runners can reach it. Deleted files and containers can be recovered for 30 days (soft delete). Versioning is off.
+- **Private container `nwt`.** The gate uploads to the container named by `PROJECT_ID`.
+- **Kept for 400 days (Boroon), the same as the Actions copy.** The rule `nwt-evidence-400-days` covers `nwt/` only and deletes a file 400 days after its last change. It can be recovered for 30 more days. Each client project gets its own container and rule. Azure reads and writes the rules as one policy, so send every existing rule with a new one.
+- **Roles, on the container only:** Storage Blob Data Contributor for `getai-nwt-test`, and Storage Blob Data Reader for Boroon (with shared keys off, Owner alone cannot read the files). In this subscription, `getai-nwt-test`'s only other role is Key Vault Secrets User on its secret. Contributor can also change and delete earlier evidence. Soft delete and the Actions copy are the fallback.
+- **`EVIDENCE_ACCOUNT` = `stgetaifactoryaue`** in the `lcp-test` environment of `AI-Business-Solutions/ai-factory-nwt` (`getai.ghe.com`). Before it was set, its `LCP_TEST_APP_ID` was checked to be the identity with the role.
+- **Checked:** Boroon's sign-in lists `nwt` (0 files), and a list with no sign-in is refused (HTTP 409, public access not permitted). **Not tested:** an upload as the Test identity. 2539's first run does that.
+
+**The gate's upload step: gate PR 37** (https://getai.ghe.com/GetAI-IP/factory-gates/pull/37, head `aaa5d92`), open for Boroon to merge. Reading the step found two problems:
+
+1. **The Azure sign-in may be too old.** The copy needs a new token, for storage, after the suite and the verifier sessions. Only 7 minutes after a sign-in is proven (spike 0.11, finding 6). The PR adds a third `azure/login` right before the copy, `if: always()`.
+2. **Two runs could share a folder.** Each new workflow run starts at attempt 1, so two runs of one story on one UTC day have the same `RUN_ID`. The Azure CLI's help says an upload fails if the file exists. The code of 2.88.0 (read, not run; a runner's version may differ) logs an error, skips the file and exits 0. So a second run could keep the first run's files, `SHA256SUMS` included, under a green step. The PR's folder is `gate/$RUN_ID/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT`.
+
+**Plan edits, proposed, not made:** 5.1's evidence row (the Test identity writes the gate's evidence for now); 7.2 (how long Blob evidence is kept, by project: 400 days for Northwind); Appendix A's sign-in and upload steps, to match gate PR 37 once it is merged; and a 14.4 row.
+
 ### 3. The federated credentials (when the repos exist)
 
 Plan 5.3: one credential per project repo, plus one for triage, because the subject names the repo where the run happens. Spike 0.2: take the subject from a real run first, then wait about five minutes.
@@ -123,7 +141,7 @@ Plan 5.3: one credential per project repo, plus one for triage, because the subj
   - Write for the three teams `ai-factory-platform-admins`, `ai-factory-acceptance-owners` and `ai-factory-merge-reviewers` (code owners need Write);
   - repository ruleset `main-protection`, copied from the caller repo's (pull requests only, no force push, no deletion, no bypass, 0 approvals until 2520), until 2521 applies the org rulesets;
   - the org custom property `factory` (made now with `apply_rulesets.py`'s own definition, so 2521's apply finds it unchanged; only org admins can set values) and `factory = enabled` on this repo; the caller repo has no value, so the required workflow does not run on itself;
-  - the GitHub environment `lcp-test`, with no branch policy (pull request runs use `refs/pull/...`), holding `TENANT_ID`, `LCP_TEST_APP_ID` (the app ID of `getai-nwt-test`) and `LCP_TEST_ENV_URL` (`https://factory-test.crm6.dynamics.com`). `LCP_KEYVAULT` and `EVIDENCE_ACCOUNT` wait on 3060;
+  - the GitHub environment `lcp-test`, with no branch policy (pull request runs use `refs/pull/...`), holding `TENANT_ID`, `LCP_TEST_APP_ID` (the app ID of `getai-nwt-test`) and `LCP_TEST_ENV_URL` (`https://factory-test.crm6.dynamics.com`). `EVIDENCE_ACCOUNT` (`stgetaifactoryaue`) is there since 30 November 2026 (3060, section 2b). `LCP_KEYVAULT` is not needed: since gate PR 36 the vault's name is in `gate.json`;
   - repository variables `PROJECT_ID` (`nwt`) and `LCP_AUTOMERGE_ENABLED` (`false`). `PROJECT_ID` is a repository variable, not only an environment one, because `danger` reads it too (the OpenTelemetry attributes and `projects/<id>/trust.yml`) and `danger` has no environment. `LCP_LANES` is left unset until Stage 3: a human pull request maps to lane `none` without it, and no agent branch can pass `map`;
   - the OIDC subject template `{"use_default": false, "include_claim_keys": ["repo", "context", "job_workflow_ref"]}` (Boroon kept the three keys; `workflow_ref` is revisited after 2539 shows its real value on a ruleset run). The subject prefix carries the org and repo IDs (the immutable subject, as spike 0.2 found for new repos);
   - the repo is on all six `AI-Business-Solutions` org secrets and variables for the token Apps (selected repositories).
