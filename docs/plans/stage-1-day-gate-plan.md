@@ -30,7 +30,7 @@ Left out: the gate scripts (2538). Their order waits on spike 0.18 (2462, Monday
 
 **D4. Locked Web API tests are YAML, in the same shape as workflow scenarios.** `tests/acceptance/api/*.yaml` uses the schema of `tests/scenarios/*.yaml`: seed rows with a run tag, act, assert fields and plug-in trace logs, clean up. The trusted runner reads both, so no extra test code runs in the job that holds the Test credentials, and people who do not code can write them.
 
-**D5. Mining: engineers' sessions first, Boroon's top up.** Engineers' delivery sessions count first. If fewer than 20 have arrived by Friday 4 December, Boroon's own laptop Claude Code sessions fill the gap, up to 10 of the 20. The mix is recorded.
+**D5. Mining: 20 of Boroon's own sessions by default.** Mining doesn't wait for engineers' sessions. The mix is recorded as counts. (Boroon, 30 November 2026; replaces engineers first, with up to 10 of Boroon's.)
 
 **D6. Test target: Microsoft's Northwind Traders sample solution.** Microsoft's Playwright samples already test it (canvas, model-driven and custom page). It holds no client data, so notes about it can be public. It is the solution for the kit test (DG9) and the human PR in the Stage 1 exit test (2539).
 
@@ -186,19 +186,17 @@ Read: plan 6.1 rules (line 957), 6.4 (lines 1000 to 1011), 6.6 (lines 1035 to 10
 
 Done when: all tests pass, and the stage 1 exit clause "a spec with an open marker or no scenarios cannot become Factory Eligible" is shown by two fixtures failing. (In stage 1 there is no orchestrator yet, so "cannot become Factory Eligible" means the check fails. Stage 2's orchestrator reads the same result.)
 
-### DG6. Mining 20 human-led sessions (2548). Thursday 26 November to Friday 11 December. Documents, or laptop per DG2
+### DG6. Mining 20 human-led sessions (2548). Monday 30 November to Wednesday 2 December (was Thursday 26 November to Friday 11 December). Laptop (was documents, or laptop per DG2)
 
 Read: plan 7.3 (lines 1106 to 1142), the retro rules from DG3's notes, the 11.2 stage 1 exit test (line 1444).
 
-Human-led by design: do not automate the retro (plan 7.3). Read only the factory's exports place (spike 0.17: Boroon's OneDrive folder until the Factory Team's private channel exists), never an engagement's folders; find the folder by its ID, and follow the read tool's page notes on long files. A cloud session can do it. Four batches:
+Human-led by design: do not automate the retro (plan 7.3). Read only the factory's exports place (spike 0.17: Boroon's OneDrive folder until the Factory Team's private channel exists), never an engagement's folders; find the folder by its ID, and follow the read tool's page notes on long files. A cloud session can do it. Boroon's own sessions, the default since 30 November 2026 (D5), are read on the laptop instead. Three batches, on the dates in `schedule.md`:
 
 | Date | Batch |
 |---|---|
-| Thu 26 Nov | 1: whatever has arrived. If nothing has, try the method on two of Boroon's sessions (they count under D5's cap) |
-| Thu 3 Dec | 2 |
-| Fri 4 Dec | Cut-off (D5): count engineers' sessions; if under 20, choose up to 10 of Boroon's to top up |
-| Tue 8 Dec | 3 |
-| Fri 11 Dec | 4, then close |
+| Mon 30 Nov | 1: 9 sessions reviewed, from extracts. Whether that counts as mined is for Boroon to decide |
+| Tue 1 Dec | 2 |
+| Wed 2 Dec | 3, then close |
 
 Each batch:
 1. Read each session with Boroon. Note every place the human corrected the agent, using the 7.3 checklist. Give each session an anonymous code (for example `S07`); never its owner, client or engagement.
@@ -290,7 +288,7 @@ Done when: the Northwind specs and scenarios pass headless in `factory-test`, an
 - **Spec Kit moves fast.** Our command overrides are copies of upstream templates, so each update can conflict. Keep overrides small, and read the diff of every update (A1).
 - **Microsoft's toolkit is samples, not a supported package.** It can change without notice. Vendor at a commit; watch it under A1.
 - **One worker in Test.** Microsoft's advice for a shared environment can make the Test queue longer than plan 5.8's 20 to 55 minutes. DG9 measures it.
-- **Mining depends on other people.** D5's top-up keeps the exit date, at the cost of fewer lane lessons.
+- **Mining teaches less about low-code delivery.** With 20 of Boroon's own sessions (D5, 30 November 2026) it no longer depends on other people, at the cost of fewer lane lessons: most of the 20 are about building the factory, and the rest are from one internal project.
 - **Transcript retention.** 30 days by default on the laptop. Raise it before batch 1.
 - **Public history (D1).** The staged presets and conventions stay readable in this repo's history after the move, unless the repo is made private.
 - **Ignite (17 to 20 November)** may rename products or change tools. DG4 starts after the Monday 23 November re-check.
