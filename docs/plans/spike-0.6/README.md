@@ -117,7 +117,7 @@ The bill was read with Boroon's own `gh` sign-in on `getai.ghe.com` (read only):
 
 ## For the gate (not changed here)
 
-**Since 30 November 2026 (Session 72, ADO 2539):** these fixes are on the gate branch `gate-2539-copilot-step-fixes` (head `448bd54`), not merged when this was written. `shell` for the evaluator is not in it: that waits for `lcp-verify`. What the spike found, as first written:
+**Since 30 November 2026 (Session 72, ADO 2539):** these fixes are in gate PR 40 (https://getai.ghe.com/GetAI-IP/factory-gates/pull/40, head `448bd54`), open and not merged when this was written. `danger` still uploads nothing, so its telemetry is lost when the job ends. That is left for 2592 (Boroon). `shell` for the evaluator is not in it: that waits for `lcp-verify`. What the spike found, as first written:
 
 For whoever next changes `lcp-gate.yml` (2539, 3027), from findings 5, 9, 14 and 15: the verifier and review sessions' telemetry is lost today; their agent files, when written, need `shell` in `tools:` for the evaluator; neither step passes `--disable-builtin-mcps` or `--model`; and `setup-node` with `lts/*` can fail on github.com's rate limit.
 
