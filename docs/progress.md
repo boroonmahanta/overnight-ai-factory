@@ -65,6 +65,11 @@ Next steps:
 
 ## Open items
 
+- **The verifier set for 2539 is approved, not built** (Boroon, 30 November 2026, Session 71: "Yes, all three"). It is one gate pull request under 2539, with no new story. It starts from `release` once the Copilot step fixes (exit test item 3 below) are merged, and must be merged before the rerun on Thu 3 Dec. Boroon is asked again before it is opened.
+  - **In it:** the `lcp-evaluator` agent (no `shell` tool until `lcp-verify` exists), `prompts/lcp-evaluate.md`, and the acceptance and exploratory prompts; a pinned Playwright MCP with only the browser tools it needs, and corrected permission rules; trusted copies of the spec and gate results for the verifier to read; a check that stops the step if an agent or prompt file is missing or empty; a `PASS` that needs screenshots that exist, with one for every criterion in the acceptance focus; tracing blocked, and a clean-up that catches trace files of any name; the sign-in file out of the verifier's reach.
+  - **Not in it:** `lcp-verify` (2566), the regression prompt (nothing starts it until the inventory exists), the rubrics, and the review's agent and prompts (2592, Stage 3). So 2539 won't prove that AI can review a PR or raise its score.
+  - **Traces:** screenshots only. The plan edits are on Session 71's branch. Not made, for Boroon's word once the set is built: the 14.4 rows for these decisions, and any other plan edits the set needs.
+  - This answers the two open items Session 68 found (the gate's missing AI files, and traces). They are in planning pull request 89, https://github.com/boroonmahanta/overnight-ai-factory/pull/89, open when this was written. Once it merges, merge `main` in here, then close both items and update the trace note in `docs/plans/spike-0.11/README.md`.
 - **What the Stage 1 exit test (2539, now Fri 4 Dec; was Fri 27 Nov) still needs** (gathered by Session 59 on 26 November 2026; brought up to date by Session 61 on 27 November 2026, 05:45 UTC, with ADO read the same day). 2539's own test: a human PR on Northwind runs the full gate in Test and posts evidence, and a seeded `tests/acceptance/` or `scripts/` edit is blocked by the push ruleset and by `locks`. ADO: 2539 Proposed, due Fri 4 Dec.
   - **Done today:** the first-install import (gate PR 35, `solution_in_test.py`, merged, `release` at `860907a`); the test user's sign-in (2447 Done; gate PR 34, merged); the test user's Northwind access as a role in the solution ("Northwind Orders User", `ai-factory-nwt` pull request 2, merged); 2541 Done; **the gate's Playwright step** (gate PR 36, https://getai.ghe.com/GetAI-IP/factory-gates/pull/36, Session 62, **merged by Boroon on 27 November 2026, 11:40 UTC**, `release` at `93b68b8`, its tree the same as the tested head `846105b`; read back by Session 61: 802 tests, 4 skipped by design, manifest, hash and rulesets checks clean, 119 hashed files, `pending-scripts.txt` 2). Boroon chose `gate.json` for its settings and a lookup of the app's ID in Test after the import (`app_in_test.py`). It reads the settings before the import, adds a second `azure/login` right before the tests, uses spike 0.11's six variables, runs the tests with `--trace=off`, and deletes `.auth/` before any evidence is uploaded. Not run in a gate job yet, and the app ID lookup waits on Northwind being in `factory-test`.
   1. **The rulesets: 2520, 2529, 2521** (**2521: the four rulesets are live on `AI-Business-Solutions` since 30 November**, applied from `release` at `0f46ce4` at Boroon's word, after gate PRs 38 and 39 (Session 69); 2521 is Building in ADO, with tasks 2525 to 2528 left; 2520 is Building, with a placeholder date of Mon 31 May 2027; **2529 is turned on, and Done**; Boroon, org admin). They are `main-gate` (55991), `integration-gate` (55996) and `factory-required-workflows` (56006) in Evaluate, and `protected-paths` (56001) active. No pull request has run the gate through them yet, and neither half of the blocked edit has been tested. **2520 is on hold and counts as passed** (Boroon, 30 November 2026, Session 66), so 2521 and 2539 do not wait on it. 2529 did not need to wait for it: see the `self-test` bullet below.
@@ -146,6 +151,45 @@ Next steps:
 - **Credit funding: accepted (Boroon, 2 November 2026).** Builds for customers can be made on credits. Settled.
 
 ## Log
+
+## Session 71, 2026-11-30, branch `claude/session-71-2539-verifier-files`
+
+What the gate's AI steps need for the Stage 1 exit test (ADO 2539). On the laptop; the app title is "59. Stage 1 - Build - Gate verifier and review files (2539)". It was nested under 58, so it was moved to the top level. In its own worktree, from `main` at `e83de02`. The gate was read in a fresh clone (`release` at `0f46ce4`, no open pull requests) and not changed. **Not finished:** the gate build waits for the Copilot step fixes, which had not started (no branch, open pull request or session found).
+
+Found. Nothing ran in a real gate, and no AI session was run:
+- **Missing files:** Session 68's list is right, but adding the files is not enough.
+- **Confirmed offline with the gate's own scripts:**
+  - An empty verifier log is `NO_VERDICT`, and `verdict_gate.py` fails. Empty review logs are "no review", and the combine carries on with the floor.
+  - **A missing prompt does not stop the verifier step.** Its shell was run with a stand-in `copilot` that always answers `PASS`. With both prompts missing and no evidence, the verdict was `PASS`. With no agent file, the real CLI stops first ("No such agent", spike 0.6); a stand-in that did the same gave `NO_VERDICT`.
+  - **A `PASS` needs no evidence:** `parse_verdict.py` checks evidence only on failed criteria, and never checks that the files exist.
+  - A PR that adds a spec and locked tests gets pre-floor 10, so it starts two verifiers (acceptance and exploratory). A docs-only PR starts one.
+- **Read in the workflow:**
+  - `danger` has no `if:`, so it is skipped when `verify-in-test` fails: no Merge Danger score, check run or merge policy.
+  - The pre-floor and verifier steps are skipped after a failed step. The first run (Wed 2 Dec) will very likely stop at the UI tests, because the test user only gets its Northwind role after that run [inference]. So the verifiers would first start on the rerun (Thu 3 Dec).
+  - Nothing installs or sets up Playwright MCP, and nothing reads `STORAGE_STATE`.
+- **Not run on the pinned CLI** (1.0.114). From the CLI's help (1.0.116) and spike 0.14 (1.0.113):
+  - Both AI steps run in `gate/` and probably cannot read `../pr` or `../evidence`. `--add-dir ../pr` is not a safe fix, because it also loads that folder's skills and agents as trusted.
+  - The documented permission rules are `<server>(tool)` and `shell(cmd:*)`. The gate uses forms such as `playwright/*`, so browser calls are probably denied.
+  - The sign-in file is inside the verifier's working folder, so the verifier could probably read it. Its logs are kept for 400 days [inference].
+- **Traces:** the gate's clean-up only catches files named `trace.zip`. What Playwright MCP names its traces was not confirmed, so one could be uploaded [unverified].
+- **ADO:** 2539, 2566 and 2591 were read in full, and none covers these files. 2592 (Stage 3, "Two-axis review with Merge Danger; no auto-merge") covers the review, and was not among the stories Session 68 named. Plan 11.2 lists the verifiers and the review in Stage 3, so the verifier set brings a small part forward. Two verifiers sharing one sign-in is untested until spike 0.16 (2455, Thu 10 Dec).
+
+Done: nine trace edits in `docs/sources/plan-v3.1.md` (5.8, three in 5.9, 5.10, two in 7.1, C.2 and C.5). The plan still has 2,894 lines, so the line map in `CLAUDE.md` is unchanged. `git diff --check` is clean, and a search found no line that still asks for a Playwright trace. 754, 1147 and C.5 were not on Session 68's list.
+
+Decisions (Boroon, 30 November 2026): "Yes, all three", to this session's three recommendations:
+1. **Smallest set:** the verifier only, not the review. The first open item lists what is in it.
+2. **Traces:** screenshots only. This covers the plan edits in 5.8 to 5.10, 7.1, C.2 and C.5, and two gate fixes: the trace clean-up and the sign-in file.
+3. **Story and order:** under 2539, with no new story, after the Copilot step fixes and in its own gate pull request. Boroon is asked again before it is opened.
+
+Files changed: `docs/sources/plan-v3.1.md`, `CLAUDE.md` (the plan row), `docs/plans/schedule.md`, `docs/progress.md`. ADO: a comment on 2539; its state, dates and description are not changed. Nothing changed in `GetAI-IP/factory-gates`, `ai-factory-nwt`, Azure or GitHub settings.
+
+Open items:
+- **For Boroon:** who does the Copilot step fixes. The verifier set waits for them.
+- Planning pull request 89 changes three of the same files (the plan, `CLAUDE.md` and this log). Whichever merges second needs both sides kept.
+
+Next steps: the Copilot step fixes (Tue 1 Dec), then the verifier set. DG9 (2546) and the first gate run (Wed 2 Dec) do not wait for the set; the rerun (Thu 3 Dec) does. 2539 is on Fri 4 Dec.
+
+Time and tokens (session `f8e8bad6`, so far; later work is added as its own line; measured before the commit, also in a comment on 2539): active time 0 h 14 min (gaps over 10 minutes not counted), from 30 Nov 17:15 to 30 Nov 17:30 (UTC+11). Tokens: 71,545 output; 8,917,437 processed in all, of which 8,430,114 were cache reads. From 1 local transcript.
 
 ## Session 70, 2026-11-30, branch `claude/session-70-3060-plan-edits`
 
