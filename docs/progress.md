@@ -163,7 +163,8 @@ Decisions (Boroon, 30 November 2026): "make the plan edits for 3060 in a sub ses
 Files changed: `docs/sources/plan-v3.1.md`, `docs/plans/factory-test/README.md` (finding 8 and section 2b), `CLAUDE.md` (the plan row, the line map, and its 14.4 and Appendix A rows), `docs/progress.md`. `docs/plans/schedule.md` is not changed, as no story or date moved. ADO: 3060's description only; it stays Done, with its dates and links unchanged. Nothing changed in `GetAI-IP/factory-gates`, Azure or GitHub settings.
 
 Open items:
-- This branch is not on `main`, and no pull request is open. Session 69's branch changes the same "Plan edits waiting on Boroon's word" bullet, adds its entry at the same place in this log, and changes `CLAUDE.md`. Whichever merges second needs both sides kept. In that bullet, keep 2521's part and leave 3060's out.
+- **For Boroon:** merge this branch's pull request, opened the same day at his word ("open the pull request"). It was not merged when this was written.
+- Session 69's branch changes the same "Plan edits waiting on Boroon's word" bullet, adds its entry at the same place in this log, and changes `CLAUDE.md`. A trial merge of the two branches conflicts only in this file. Whichever merges second needs both sides kept. In that bullet, keep 2521's part and leave 3060's out.
 - Not tested in a gate job: an upload as the Test identity, the new sign-in and the new folder. 2539's first run does that.
 
 Next steps: not changed by this session. 2521, the Copilot step fixes from spike 0.6 and DG9 (2546), all before the exit test (2539) on Fri 4 Dec.
