@@ -154,7 +154,7 @@ Next steps:
 
 ## Session 71, 2026-11-30, branch `claude/session-71-2539-verifier-files`
 
-What the gate's AI steps need for the Stage 1 exit test (ADO 2539). On the laptop; the app title is "59. Stage 1 - Build - Gate verifier and review files (2539)". It was nested under 58, so it was moved to the top level. In its own worktree, from `main` at `e83de02`. The gate was read in a fresh clone (`release` at `0f46ce4`, no open pull requests) and not changed. **Not finished:** the gate build waits for the Copilot step fixes, which had not started (no branch, open pull request or session found).
+What the gate's AI steps need for the Stage 1 exit test (ADO 2539). On the laptop; the app title is "59. Stage 1 - Build - Gate verifier and review files (2539)". It was nested under 58, so it was moved to the top level. In its own worktree, from `main` at `e83de02`. The gate was read in a fresh clone (`release` at `0f46ce4`, no open pull requests) and not changed. **Not finished:** the gate build waits for the Copilot step fixes. They had not started when this was checked (no branch, open pull request or session found), and then got their own session (Open items below).
 
 Found. Nothing ran in a real gate, and no AI session was run:
 - **Missing files:** Session 68's list is right, but adding the files is not enough.
@@ -184,7 +184,7 @@ Decisions (Boroon, 30 November 2026): "Yes, all three", to this session's three 
 Files changed: `docs/sources/plan-v3.1.md`, `CLAUDE.md` (the plan row), `docs/plans/schedule.md`, `docs/progress.md`. ADO: a comment on 2539; its state, dates and description are not changed. Nothing changed in `GetAI-IP/factory-gates`, `ai-factory-nwt`, Azure or GitHub settings.
 
 Open items:
-- **For Boroon:** who does the Copilot step fixes. The verifier set waits for them.
+- **The Copilot step fixes are in their own session**, "60. Stage 1 - Build - Copilot step fixes (2539)", started on 30 November 2026. Asked whether this session should do them first, Boroon chose "Separate session". It builds and tests on a gate branch, and asks Boroon before it opens the pull request. It leaves the verifier files, the permission rules, traces and the sign-in file to this session. The verifier set waits for its pull request to merge.
 - Planning pull request 89 changes three of the same files (the plan, `CLAUDE.md` and this log). Whichever merges second needs both sides kept.
 
 Next steps: the Copilot step fixes (Tue 1 Dec), then the verifier set. DG9 (2546) and the first gate run (Wed 2 Dec) do not wait for the set; the rerun (Thu 3 Dec) does. 2539 is on Fri 4 Dec.
