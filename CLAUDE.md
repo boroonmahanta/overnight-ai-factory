@@ -28,6 +28,11 @@ End:
 - Plain, short language. No jargon. The `/bro` skill restates the last message simply.
 - Australian English. No em-dashes in prose.
 - Work is spread over many short sessions on purpose. Never rely on chat memory. Write it down here.
+- **Four rules from session mining (Boroon, 30 November 2026, ADO 2548; each a repeated correction):**
+  - **A question is not a go-ahead.** When he asks a question or wants advice, answer first. Read-only checks are fine; change nothing until he asks.
+  - **Check the pull request before every push.** If the branch's pull request has merged, put the new commits on a new branch from `main`, and say they are not on `main` yet. Open another pull request only when asked.
+  - **Session names** follow `<number>. Stage <n> - <type> - <short title>`, for example "41. Stage 1 - Build - Reusable gate workflow and callers". Do not nest a session under another. An example name he gives may belong to another session, so check what this one did.
+  - **Manual steps are complete.** Give the folder (in the command itself) and a value for every field, optional ones too. Check that each command is available on his laptop. When a file is to be replaced, give all of it.
 - **"Regenerate the manifest first" (Boroon, 23 November 2026).** Until the second reviewer is in place (ADO 2520 and 2529), whenever a pull request to `GetAI-IP/factory-gates` changes a hashed file (one listed in `scripts.sha256`, such as a Dependabot pull request for Copilot CLI in `tools/copilot/`), prompt him with those words before he merges it, unless `scripts.sha256` changed with it and `self-test` is green. Gate PR 18 was merged red and broke `release` until gate PR 19.
 
 ## What is in the repo
