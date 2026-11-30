@@ -686,10 +686,10 @@ The uploaded plan's PR checks ran the agent's own scripts from the PR branch, wi
 | `locks` | No | Read-only gate App token | Second lock on protected paths; locked scenarios and the spec unchanged against the base. Trusted, hash-checked script; a rename counts as a delete plus an add. Then the gate's own spec check on every spec the PR changes, failing when the copy vendored under `.specify/` differs from it (D3) |
 | `build` | **Yes** (generator-backed builders and code parts) | **None**: `contents: read`, no `id-token` | Generator-backed builders, the check that none wrote under `src/`, and their drift check against the commit, offline `pac solution pack` and `pac copilot pack`. Uploads the zips. Gets its two scripts from `map`, because it cannot check out the private gate repo without a token |
 | `static` | No | Read-only gate App token | Trusted scripts from the gate repo, hash-checked, read the PR files and zips as data: manifest check, export-diff plan check, lints, criteria trace |
-| `verify-in-test` | No (locked tests are proven unchanged by `locks`) | `getai-<proj>-test` over OIDC, pinned to the gate workflow; test user certificate | Solution checker SARIF (fails on High or Critical, and on Accessibility from Medium), import, locked scenarios, Playwright, Copilot Studio conversations and the held-out set (each when the project's `gate.json` says it has them), evaluator, and the verdict gate |
+| `verify-in-test` | No (locked tests are proven unchanged by `locks`) | `getai-<proj>-test` over OIDC, pinned to the gate workflow; test user certificate | Solution checker SARIF (fails on High or Critical, and on Accessibility from Medium), import (a first install, or an upgrade when Test already holds the solution), locked scenarios, Playwright, Copilot Studio conversations and the held-out set (each when the project's `gate.json` says it has them), evaluator, and the verdict gate |
 | `danger` | No | Job token with `checks: write`; Copilot requests | Deterministic floor, raise-only review agent, merge policy |
 
-Trusted scripts from the uploaded plan move into the gate repo: `run_workflow.py`, `lint_logic_apps.py` (fails on an `if()` expression over 8,192 characters or unsafe substrings), `check_root_components.py` and `reset_environment.py`. Live build (7 November 2026) drops `create_schema.py --plan`, `create_security.py --plan` and `sync_solutions.py`: no builder writes tables or roles any more. New trusted scripts: the protected-paths check (`check_protected_paths.py`, run by `locks`), the generator drift check (`check_builders.py`, now limited to generator wrappers in `workflows/build/`, and failing any builder that writes under `src/`) and the offline pack wrapper (`pack_offline.py`), both run by `build` and so only as trusted as that credential-free job; the driver's export (`export_lane.py`, run under the lane lock as the execution identity, like `reset_environment.py`); the export-diff plan check (`plan_from_export.py`, run by `static` with no Dataverse credentials: it diffs the exported table, column, choice and role definitions against the PR's base commit and feeds Appendix B.2); the manifest check; a standards lint for the "rule" standards in `coding-standards.md`, once they are adopted; a static-results lint, a `.pa.yaml` schema lint against Microsoft's published schema ([canvas source](https://learn.microsoft.com/power-apps/maker/canvas-apps/power-apps-yaml)), an accessible-label lint, a criteria-to-scenario trace, a prototype lint, the Merge Danger floor and pre-floor, the verifier plan, the trusted `lcp-verify` CLI, the score combine and the merge policy by rung; and, from ADO 2538, the checker gate (`checker_gate.py`: `pac solution check` exits 0 whatever it finds), the verdict parser and verdict gate (`parse_verdict.py`, `verdict_gate.py`), the project settings reader (`project_settings.py`) and the spec check (`check_specs.py`, run by `locks` with the gate's own copy of `spec/check_spec.py`). The gate verifies a `scripts.sha256` manifest before running any of them. The manifest covers every file in the gate repo that a job reads, not only scripts: prompts, rubrics, agent definitions, `danger-rules.yml`, `trust.yml` and project settings (decided 3 November 2026). Only tests, docs, test-only files and the workflow folder sit outside it.
+Trusted scripts from the uploaded plan move into the gate repo: `run_workflow.py`, `lint_logic_apps.py` (fails on an `if()` expression over 8,192 characters or unsafe substrings), `check_root_components.py` and `reset_environment.py`. Live build (7 November 2026) drops `create_schema.py --plan`, `create_security.py --plan` and `sync_solutions.py`: no builder writes tables or roles any more. New trusted scripts: the protected-paths check (`check_protected_paths.py`, run by `locks`), the generator drift check (`check_builders.py`, now limited to generator wrappers in `workflows/build/`, and failing any builder that writes under `src/`) and the offline pack wrapper (`pack_offline.py`), both run by `build` and so only as trusted as that credential-free job; the driver's export (`export_lane.py`, run under the lane lock as the execution identity, like `reset_environment.py`); the export-diff plan check (`plan_from_export.py`, run by `static` with no Dataverse credentials: it diffs the exported table, column, choice and role definitions against the PR's base commit and feeds Appendix B.2); the manifest check; a standards lint for the "rule" standards in `coding-standards.md`, once they are adopted; a static-results lint, a `.pa.yaml` schema lint against Microsoft's published schema ([canvas source](https://learn.microsoft.com/power-apps/maker/canvas-apps/power-apps-yaml)), an accessible-label lint, a criteria-to-scenario trace, a prototype lint, the Merge Danger floor and pre-floor, the verifier plan, the trusted `lcp-verify` CLI, the score combine and the merge policy by rung; and, from ADO 2538, the checker gate (`checker_gate.py`: `pac solution check` exits 0 whatever it finds), the verdict parser and verdict gate (`parse_verdict.py`, `verdict_gate.py`), the project settings reader (`project_settings.py`, which also reads the UI suite's test user, vault, certificate and app) and the spec check (`check_specs.py`, run by `locks` with the gate's own copy of `spec/check_spec.py`); and, from ADO 2539, two that `verify-in-test` runs as the Test identity: `solution_in_test.py`, before the import, which decides between a first install and an upgrade, and `app_in_test.py`, after the import, which looks up Test's ID for the model-driven app. The gate verifies a `scripts.sha256` manifest before running any of them. The manifest covers every file in the gate repo that a job reads, not only scripts: prompts, rubrics, agent definitions, `danger-rules.yml`, `trust.yml` and project settings (decided 3 November 2026). Only tests, docs, test-only files and the workflow folder sit outside it.
 
 **3. Rulesets lock the paths, the branches and the bypass list,** following V2.1's stack ([available rules](https://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)):
 
@@ -1681,6 +1681,8 @@ Board lens: these are reusable IP, Power Platform depth strengthens the Microsof
 | **`static`'s last four checks** (ADO 2539, gate PR 30, `factory-gates` README "The four smallest-version checks") | `lint_canvas_yaml.py`, `lint_accessible_labels.py`, `trace_criteria.py` and `check_inventory.py` were called by Appendix A but not written: three waited on DG7's scenario format (2546), the inventory check on its design (2588, Stage 3). So every real gate run stopped at `static`, and the Stage 1 exit test could not pass | Each is written now in its smallest version that fails closed (Boroon, 25 November 2026). The canvas lint fails any canvas source, packed canvas app or `CanvasApps` folder. The label lint checks that every control on a model-driven form or dashboard has a name, either a cell label or the column's display name (Microsoft's documented fallback), and fails canvas apps, code apps, PCF controls and HTML web resources. The trace runs on every spec, changed or not, and counts a scenario only in `tests/acceptance/` or `tests/scenarios/`; an agent PR needs one spec for its story. The inventory check fails every agent PR, and any inventory beside `src/`, until 2588. The step passes `map`'s lane and story (Appendix A). Not chosen: take the four calls out of `static` for Stage 1 | Each check fails whatever it cannot check yet, so nothing passes unchecked, and none is a stub (D2). A human PR on Northwind passes `static`. The full versions (the `.pa.yaml` schema check, canvas labels, the driver's inventories) come with the stories that need them |
 | **The gate's pac pin** (ADO 2539, gate PR 33) | 2.4.1, as Microsoft's OIDC tutorial pins it; every pin held through the Stage 1 exit test | 2.15.1 before the exit test (Boroon, 26 November 2026); newer versions in the pin round (3106) | 2.4.1's solution checker exits 0 and writes no report, so the checker step failed every PR (spike 0.10); 2.15.1 writes it and is the version the gate's samples come from |
 | **The gate's evidence storage and upload** (ADO 3060, gate PR 37) | No evidence storage, and no length for Blob evidence. 5.1 named only the evidence-writer managed identity, but Appendix A's copy already ran as the Test identity. It used an Azure sign-in from before the suite and the verifier sessions, and its folder was `gate/$RUN_ID` | The storage account `stgetaifactoryaue` (Australia East, sign-in through Entra only) has a private container, `nwt`, for Northwind. The Test identity, `getai-nwt-test`, can write to that container only, and Boroon can read it. The Test identity writes the gate's evidence copy for now; a separate writer is looked at again before the first client project. Northwind's evidence is deleted 400 days after its last change, then recoverable for 30 more days. Each project gets its own container and rule; no length is decided for client projects. `verify-in-test` signs in to Azure again straight before the copy, pass or fail, and each workflow run and attempt has its own folder, `gate/$RUN_ID/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT` (Boroon, 30 November 2026; sections 5.1, 7.2, Appendix A; gate PR 37, merged the same day; `docs/plans/factory-test/README.md`, section 2b) | 400 days matches the Actions copy. Only 7 minutes after an Azure sign-in is proven (spike 0.11, finding 6), and the copy needs a new token, for storage. Two workflow runs of one story on one UTC day share `RUN_ID`. By Azure CLI 2.88.0's code (read, not run), `upload-batch` skips files that already exist and exits 0, although its help says it fails, so a second run could keep the first run's evidence under a green step. Not tested in a gate job: an upload as the Test identity, the new sign-in and the new folder. 2539's first run does that |
+| **The first-install import** (ADO 2539, gate PR 35, spike 0.10) | Every import into Test used `--stage-and-upgrade` | Straight before the import, `solution_in_test.py` asks Test, as the Test identity, whether it already holds the solution. The import adds `--stage-and-upgrade` only when it does; its other flags stay the same. An unmanaged copy in Test, or an unclear answer, stops the job before the import (Boroon, 27 November 2026; gate PR 35, merged the same day; sections 5.7 and Appendix A, edited in on 30 November 2026) | `--stage-and-upgrade` needs the solution already in Test, so a first install failed: "Cannot create a holding solution for missing base" (spike 0.10, finding 5). Northwind reaches `factory-test` only through the gate, so the first gate run would have stopped there. A first install is also needed after anyone deletes the solution from Test |
+| **The Playwright step's settings** (ADO 2539, gate PR 36, spike 0.11) | The step read `KEYVAULT_NAME`, which nothing uses. It had no test user, app or certificate name, installed no browser, and ran for every project. The Azure sign-in it relied on came before the checker and the import | Boroon chose two things on 27 November 2026: the UI settings (test user, vault, certificate and app) come from the project's `gate.json`, not caller variables, and the app's ID is looked up in Test after the import. Gate PR 36, merged the same day, also reads the settings before the checker and the import; runs the suite only for a project with UI tests, and fails if it has no spec; signs in to Azure again straight before the suite; runs it with `--trace=off`; and, after the verifier sessions, deletes the storage state and any `trace.zip` in the evidence, failing if a trace was there (sections 5.7 and Appendix A, edited in on 30 November 2026) | The export holds only the app's unique name, and Microsoft's toolkit needs `appid` in the URL. Only 7 minutes after an Azure sign-in is proven (spike 0.11, finding 6). A trace of a signed-in session would hold its cookies [inference], and the evidence goes to Blob and the run's artifacts. The retry stays |
 
 ## 15. Open questions and evidence quality
 
@@ -2071,6 +2073,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PY_VERSION }}
+      # Which optional suites this project has, and what its UI suite signs in with
+      # (Boroon, 24 and 27 November 2026): its gate.json, hashed in the gate repo, so the PR
+      # under test cannot change them. Read first, so a bad file fails before the long
+      # checker and import. A suite the project has is required by verdict_gate.py.
+      - id: settings
+        name: Project gate settings (held-out set, Copilot Studio agents, UI suite)
+        run: python3 -I gate/lcp/project_settings.py --file "gate/projects/$PROJECT_ID/gate.json"
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x   # pac 2.15.1 ships for net10.0 only (NuGet)
@@ -2119,33 +2128,76 @@ jobs:
           sarif_file: evidence/checker.sarif
           category: solution-checker
           checkout_path: pr
+      # --stage-and-upgrade needs the solution already in Test: on a first install it fails,
+      # "Cannot create a holding solution for missing base" (spike 0.10, finding 5). So a
+      # trusted step asks Test, as the Test identity, and the import upgrades only what Test
+      # already holds (Boroon, 27 November 2026, ADO 2539). It refuses an unmanaged copy.
+      - id: in-test
+        name: Install or upgrade? (is the solution already in Test)
+        run: python3 -I gate/lcp/solution_in_test.py --zip out/solution_managed.zip --env "$TEST_ENV_URL" --out evidence/import-mode.json
       - name: Import the managed solution into Test
+        env:
+          IMPORT_MODE: ${{ steps.in-test.outputs.mode }}
         run: |
           set -euo pipefail
+          case "$IMPORT_MODE" in
+            upgrade) stage=--stage-and-upgrade ;;
+            install) stage= ;;
+            *) echo "::error::no import mode from solution_in_test.py: '$IMPORT_MODE'"; exit 1 ;;
+          esac
+          # $stage is unquoted on purpose: one fixed word, or nothing for a first install.
           pac solution import --path out/solution_managed.zip \
             --settings-file "gate/projects/$PROJECT_ID/test.settings.json" \
-            --stage-and-upgrade --async --max-async-wait-time 30
+            $stage --async --max-async-wait-time 30
       - name: Locked scenarios (Web API, flows, server logic)
         run: |
           python3 -I gate/lcp/run_workflow.py --suite locked \
             --scenarios pr/tests/scenarios --api-tests pr/tests/acceptance/api \
             --env "$TEST_ENV_URL" --run-tag "$RUN_ID" --out evidence/scenarios.json
+      # The solution source holds the app's unique name, not its ID, and the import gives
+      # it Test's own ID; the toolkit needs appid= in the URL (Boroon, 27 November 2026).
+      - id: app
+        name: The model-driven app's URL in Test
+        if: steps.settings.outputs.ui == 'true'
+        env:
+          MDA_APP: ${{ steps.settings.outputs.mda_app }}
+        run: python3 -I gate/lcp/app_in_test.py --app "$MDA_APP" --env "$TEST_ENV_URL" --out evidence/app-in-test.json
+      # The sign-in reads the test user's certificate from Key Vault through az. The first
+      # Azure sign-in came before the checker and the import (up to 30 minutes), and only 7
+      # minutes after one was proven (spike 0.11, finding 6), so sign in again here.
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.LCP_TEST_APP_ID }}
+          tenant-id: ${{ vars.TENANT_ID }}
+          allow-no-subscriptions: true
+      # The test user signs in by certificate (spike 0.11, ADO 2447; the kit's README). Its
+      # settings come from gate.json, never from the PR. --trace=off: the config keeps a
+      # trace on the first retry, and a trace records the signed-in session's network,
+      # cookies included, into evidence/, which goes to Blob and the run's artifacts. The
+      # retry itself stays (section 5.8). The storage state stays in gate/playwright/.auth,
+      # outside evidence/, until the verifier sessions are done with it.
       - name: Locked Playwright suite (certificate test user)
+        if: steps.settings.outputs.ui == 'true'
         working-directory: gate/playwright
         env:
+          MS_AUTH_EMAIL: ${{ steps.settings.outputs.test_user }}
           MS_AUTH_CREDENTIAL_TYPE: certificate
           MS_AUTH_CREDENTIAL_PROVIDER: azure-keyvault
-          KEYVAULT_NAME: ${{ vars.LCP_KEYVAULT }}
+          MS_AUTH_KEYVAULT_ENDPOINT: https://${{ steps.settings.outputs.keyvault }}.vault.azure.net/
+          MS_AUTH_KEYVAULT_SECRET_NAME: ${{ steps.settings.outputs.test_user_cert }}
+          MODEL_DRIVEN_APP_URL: ${{ steps.app.outputs.url }}
           TEST_SPECS_DIR: ${{ github.workspace }}/pr/tests/acceptance/ui
+          LCP_EVIDENCE_DIR: ${{ github.workspace }}/evidence/playwright
         run: |
           set -euo pipefail
-          npm ci
-          npx playwright test --config playwright.lcp.config.ts --reporter=html,junit
-      # Which optional suites this project has (Boroon, 24 November 2026): its gate.json,
-      # hashed in the gate repo. A suite the project has is required by verdict_gate.py.
-      - id: settings
-        name: Project gate settings (held-out set, Copilot Studio agents)
-        run: python3 -I gate/lcp/project_settings.py --file "gate/projects/$PROJECT_ID/gate.json"
+          # A project with a UI suite has at least one locked spec: the sign-in alone is no pass.
+          if [ -z "$(find "$TEST_SPECS_DIR" -type f \( -name '*.spec.ts' -o -name '*.test.ts' \) -print -quit 2>/dev/null)" ]; then
+            echo "::error::gate.json says this project has UI tests, but tests/acceptance/ui holds no spec"
+            exit 1
+          fi
+          npm ci --ignore-scripts --no-audit --no-fund --no-update-notifier
+          npx playwright install --with-deps chromium
+          npx playwright test --config playwright.lcp.config.ts --reporter=html,junit --trace=off
       - name: Locked Copilot Studio conversations (Direct Line runner)
         if: steps.settings.outputs.agents == 'true'
         run: |
@@ -2220,6 +2272,28 @@ jobs:
           # fails the step; parse_verdict.py exits 0 and verdict_gate.py decides at the end.
           python3 -I lcp/parse_verdict.py --strictest --plan ../evidence/verifier-plan.txt \
             --out ../evidence/verdict.json ../evidence/verifier-*.jsonl
+      # The storage state is a live session as the test user (the kit's README). The
+      # verifier sessions above are its last reader, so it goes now, pass or fail, before
+      # the evidence is hashed and copied. A trace in evidence/ would hold the same
+      # session's cookies: none should exist (--trace=off), and any that does is deleted.
+      - name: Delete the test user's storage state
+        if: always()
+        run: |
+          set -euo pipefail
+          rm -rf gate/playwright/.auth gate/playwright/.playwright-ms-auth
+          traces=0
+          if [ -d evidence ]; then
+            traces=$(find evidence -name 'trace.zip' -type f | wc -l)
+            find evidence -name 'trace.zip' -type f -delete
+          fi
+          if [ -e gate/playwright/.auth ] || [ -e gate/playwright/.playwright-ms-auth ]; then
+            echo "::error::the test user's storage state is still on the runner"
+            exit 1
+          fi
+          if [ "$traces" -gt 0 ]; then
+            echo "::error::$traces Playwright trace(s) were in evidence/ and are deleted: the suite must run with --trace=off"
+            exit 1
+          fi
       - name: Hash the evidence and write the job summary
         if: always()
         run: |
