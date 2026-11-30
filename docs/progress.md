@@ -181,6 +181,8 @@ Decisions (Boroon, 30 November 2026): "Yes, all three", to this session's three 
 2. **Traces:** screenshots only. This covers the plan edits in 5.8 to 5.10, 7.1, C.2 and C.5, and two gate fixes: the trace clean-up and the sign-in file.
 3. **Story and order:** under 2539, with no new story, after the Copilot step fixes and in its own gate pull request. Boroon is asked again before it is opened.
 
+Later the same day: "Separate session", for the Copilot step fixes; and "open the pull request for the session 71 records", for this branch. It covers the records and the nine plan edits, not the gate work. It was not merged when this was written. The verifier set's records go on a new branch from `main` once it merges.
+
 Files changed: `docs/sources/plan-v3.1.md`, `CLAUDE.md` (the plan row), `docs/plans/spike-0.11/README.md` (the trace note), `docs/plans/schedule.md`, `docs/progress.md`. ADO: a comment on 2539; its state, dates and description are not changed. Nothing changed in `GetAI-IP/factory-gates`, `ai-factory-nwt`, Azure or GitHub settings.
 
 Open items:
@@ -189,7 +191,7 @@ Open items:
 
 Next steps: the Copilot step fixes (Tue 1 Dec), then the verifier set. DG9 (2546) and the first gate run (Wed 2 Dec) do not wait for the set; the rerun (Thu 3 Dec) does. 2539 is on Fri 4 Dec.
 
-Time and tokens (session `f8e8bad6`, so far; later work is added as its own line; measured before the commit, also in a comment on 2539): active time 0 h 14 min (gaps over 10 minutes not counted), from 30 Nov 17:15 to 30 Nov 17:30 (UTC+11). Tokens: 71,545 output; 8,917,437 processed in all, of which 8,430,114 were cache reads. From 1 local transcript.
+Time and tokens (session `f8e8bad6`, the whole session up to opening this branch's pull request; later work is added as its own line; measured before the commit, also in a comment on 2539, where it replaces the earlier figure): active time 0 h 21 min (gaps over 10 minutes not counted), from 30 Nov 17:15 to 30 Nov 17:54 (UTC+11). Tokens: 94,552 output; 17,046,336 processed in all, of which 16,501,337 were cache reads. From 1 local transcript.
 
 ## Session 68, 2026-11-30, branch `claude/session-68-gate-35-36-plan-edits`
 
