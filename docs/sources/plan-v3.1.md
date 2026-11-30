@@ -737,7 +737,7 @@ Appendix A has the YAML. It is a starting point and untested.
 | Extra verifier sessions for PRs scored 3 or more (parallel) | about 10 minutes more |
 | **Total** | **about 20 to 55 minutes** |
 
-**Flakiness controls.** One UI retry with a trace on the first retry. Unique run tags on all data. Serial execution for tests that share a record type. A three-run majority for generative grades. A nightly sweeper for leftover tagged rows. Rotate a share of held-out cases each month.
+**Flakiness controls.** One UI retry, with a screenshot on failure and no trace (the gate runs the suite with `--trace=off`). Unique run tags on all data. Serial execution for tests that share a record type. A three-run majority for generative grades. A nightly sweeper for leftover tagged rows. Rotate a share of held-out cases each month.
 
 ### 5.9 Verification for Power Platform: `lcp-verify`, the evaluator and verifiers
 
@@ -745,13 +745,13 @@ Appendix A has the YAML. It is a starting point and untested.
 
 | Command | Does | Built on |
 |---|---|---|
-| `lcp-verify app <route>` | Opens a canvas or model-driven app route as the test user, runs a short journey, saves a screenshot and a Playwright trace | Microsoft's Playwright toolkit, certificate sign-in |
+| `lcp-verify app <route>` | Opens a canvas or model-driven app route as the test user, runs a short journey and saves a screenshot, with no Playwright trace | Microsoft's Playwright toolkit, certificate sign-in |
 | `lcp-verify query <table>` | Reads rows and computed fields | Web API, with the backoff helper |
 | `lcp-verify flow <name>` | Seeds tagged data, triggers the flow, polls for the side effect, reads `FlowRun` as a secondary signal | HTTP or Dataverse trigger (below) |
 | `lcp-verify agent <set>` | Runs a locked Direct Line script anywhere, or a built-in Copilot Studio test set in Test only, where the test owner creates them | The runners below |
 | `lcp-verify smoke` | Runs the profile's key journeys once | All of the above |
 
-Every command writes `evidence.json`: command, inputs, result, screenshot and trace paths, run tag, and the build it ran against.
+Every command writes `evidence.json`: command, inputs, result, screenshot paths, run tag, and the build it ran against.
 
 - **Two copies, two jobs.** The executor uses the copy vendored into `.claude/skills/lcp-verify/` (protected), in its own lane, as the lane identity and a lane test user (`factory-fl<n>-<proj>@<tenant>`, certificate sign-in, business role, premium licence). Its results feed the PR body. They are claims, not a verdict. Verifiers and triage use the trusted copy from `factory-gates`, hash-checked like every gate script. The commands are the same, so a failure seen in the lane reproduces in Test.
 - **The verify profile.** One per solution, in `tests/acceptance/verify/<solution>.profile.yml` (Appendix C.5): app routes, key journeys, key flows and triggers, test sets. The test author keeps it current in the day gate (section 6.3). It is protected, so an agent cannot shrink what the verifiers check.
@@ -760,7 +760,7 @@ Every command writes `evidence.json`: command, inputs, result, screenshot and tr
 
 Deterministic checks run first in the gate. The verifiers run second, each in a fresh session, against the app the PR built. They can block a PR with evidence. They can never pass a PR that a deterministic check failed.
 
-**Canvas and model-driven apps: click-through.** A fresh Copilot CLI session with the read-only `lcp-evaluator` agent, Playwright MCP and the trusted `lcp-verify`, loaded with the test user's storage state, against `factory-test`. It gets the spec, `contract.md`, the rubric skills (`rubric-lcp-app`, `rubric-lcp-flow`, `rubric-copilot-agent`), the held-out user stories in plain language, and a time box. It must save a Playwright trace and a screenshot for every claim it makes. Microsoft supports Playwright MCP for authoring tests against a live app with GitHub Copilot and Claude Code ([AI-assisted testing](https://learn.microsoft.com/power-platform/developer/playwright-samples/ai-overview)); using it to grade is our design [inference]. It never sees `learnings.json`, transcripts or session state.
+**Canvas and model-driven apps: click-through.** A fresh Copilot CLI session with the read-only `lcp-evaluator` agent, Playwright MCP and the trusted `lcp-verify`, loaded with the test user's storage state, against `factory-test`. It gets the spec, `contract.md`, the rubric skills (`rubric-lcp-app`, `rubric-lcp-flow`, `rubric-copilot-agent`), the held-out user stories in plain language, and a time box. It must save a screenshot for every claim it makes, and no Playwright trace (Boroon, 30 November 2026): a trace of a signed-in session could hold its sign-in data [inference], and the evidence is kept in Blob. Microsoft supports Playwright MCP for authoring tests against a live app with GitHub Copilot and Claude Code ([AI-assisted testing](https://learn.microsoft.com/power-platform/developer/playwright-samples/ai-overview)); using it to grade is our design [inference]. It never sees `learnings.json`, transcripts or session state.
 
 **Flows: scenarios through HTTP or Dataverse triggers.** There is no headless unit-test runner for cloud flows, so test them black-box. Nor can an app identity start a run on demand. As the lane identity, the flow service refuses `run` with HTTP 401, wanting an `x-ms-client-scope` header, both through FlowAgent and through the classic API. A schedule flow fires only when it is turned on (spike 0.14, parts 1 and 2). So in the lane, as in Test, a flow runs only by its own trigger. A flow with a premium connector (Dataverse is one) owned by the lane identity also needs a licence to run (5.14), and "turned on" is not "will run": `lcp-verify flow` must see a run. Seed data with a unique run tag. Trigger by POST to an HTTP trigger restricted to "Specific users" (the object ID of `getai-<proj>-test`, token audience exactly `https://service.flow.microsoft.com/`) ([OAuth for HTTP triggers](https://learn.microsoft.com/power-automate/oauth-authentication)), or by writing the Dataverse row the trigger watches. Poll Dataverse for the side effect. Check the `FlowRun` row as a secondary signal only: its ingest "isn't transactional, and hence isn't 100 percent lossless" ([flow run history](https://learn.microsoft.com/power-automate/dataverse/cloud-flow-run-metadata)), so a missing row is "unknown", not "fail". Delete everything with the run tag. Point email, Teams and approval connectors at test mailboxes through environment variables. Static results ("beaker" mocks) live in the flow definition ([test cloud flows](https://learn.microsoft.com/power-automate/guidance/coding-guidelines/test-cloud-flows)), so a trusted lint fails any PR that ships them [inference: the JSON key is unconfirmed].
 
@@ -867,7 +867,7 @@ A drop is immediate and per class. Re-entry needs the same evidence again.
 **The PR body and the morning package.** Every lane uses one PR body template (Appendix C.7), adapted from Pocock's PR skill. Its goal is to make human review "as easy as possible", because "PRs are still the main bottleneck" [Pocock v1.3 5:25 to 5:40]. Two authors fill it:
 
 - **The executor** writes `handoff/<ado-id>/pr.md`, which the driver uses as the PR body: what was built in two lines, a short Mermaid diagram or pseudo-code, and before and after evidence from `lcp-verify` (screenshots, record counts, flow runs). Asking for evidence makes the agent run the extra test or take the extra screenshot [Pocock v1.3 6:01 to 6:07]. These are claims.
-- **The gate** posts the record as its check run: evidence links with SHA-256 hashes (Playwright HTML report, JUnit XML, `trace.zip`, screenshots, SARIF, evaluation JSON, `FlowRun` and `plugintracelogs` query results); verifier verdicts; the score with floor and LLM parts and their reasons; one-way or two-way door; blast radius (tables, flows, apps, agents, roles and integrations touched, and who uses them); held-out pass rate as numbers only; items that need a human (section 5.9); cost at list and cash; links to the evidence bundle and transcripts in Blob.
+- **The gate** posts the record as its check run: evidence links with SHA-256 hashes (Playwright HTML report, JUnit XML, screenshots, SARIF, evaluation JSON, `FlowRun` and `plugintracelogs` query results); verifier verdicts; the score with floor and LLM parts and their reasons; one-way or two-way door; blast radius (tables, flows, apps, agents, roles and integrations touched, and who uses them); held-out pass rate as numbers only; items that need a human (section 5.9); cost at list and cash; links to the evidence bundle and transcripts in Blob.
 
 The digest shows both, with the gate's part first.
 
@@ -1142,9 +1142,9 @@ Every task or story branch carries this set, so a restarted session, a resumed r
 | `handoff/<id>/contract.md` | Generator and evaluator | Criteria beyond the locked tests; add or tighten, never remove | A; optional on B |
 | `handoff/<id>/learnings.json` | Executor or generator | Timestamped log: tried, evaluator found, fix, worked. JSON because models overwrite it less [talk 12:05 to 14:20] | All |
 | `handoff/<id>/findings.md` | Driver, from evaluator output | Latest verdict, scores, failed criteria with repro steps | All |
-| `handoff/<id>/evidence/` | Gate and driver | Playwright traces, screenshots, SARIF, evaluation JSON, `FlowRun` and trace-log query results, scores, SHA-256 list | All |
+| `handoff/<id>/evidence/` | Gate and driver | Screenshots, SARIF, evaluation JSON, `FlowRun` and trace-log query results, scores, SHA-256 list | All |
 | `handoff/<id>/pr.md` | Executor | The executor's half of the PR body: summary, diagram, before and after evidence, refactor candidates (Appendix C.7) | All |
-| `handoff/<id>/evidence/verify/` | Executor, through `lcp-verify` in the lane | In-loop `evidence.json` files, screenshots, traces. Claims, not a verdict | B Power Platform |
+| `handoff/<id>/evidence/verify/` | Executor, through `lcp-verify` in the lane | In-loop `evidence.json` files and screenshots. Claims, not a verdict | B Power Platform |
 | `tests/dev/<ado-id>/` | Executor | Its own red-green checks (section 5.12). Not acceptance evidence | B Power Platform |
 | `docs/architecture.md` | Generator or executor | Living, high-level map of the solution | All |
 | `docs/lessons-learned.md` | Executor appends | Gotchas, as hints only; curated weekly (section 5.12) | B Power Platform |
@@ -2714,8 +2714,8 @@ Method
 1. For each acceptance criterion and each held-out story, use the app the way a user would.
    Navigate, enter data, submit, check the result in the UI and, where the criterion says
    so, in the records list (lcp-verify query).
-2. Save a Playwright trace and a screenshot for every claim, pass or fail. A claim without
-   evidence does not count.
+2. Save a screenshot for every claim, pass or fail. Never save a Playwright trace: it could
+   hold sign-in data. A claim without evidence does not count.
 3. Score each rubric criterion against its threshold. Missing evidence for any criterion is
    NEEDS_WORK.
 4. Look beyond the happy path: empty values, long values, the back button, a second record,
@@ -2795,7 +2795,7 @@ Which command answers which question
 - Is the environment usable?       lcp-verify smoke
 
 Rules
-- Every command writes evidence.json with screenshots and traces. Cite those paths.
+- Every command writes evidence.json with screenshots, no Playwright trace. Cite those paths.
   Never describe a result you did not capture.
 - Tag test data with the run tag. The CLI deletes tagged rows when the run ends.
 - A missing FlowRun row means "unknown", not "fail". Check the side effect instead.

@@ -125,7 +125,7 @@ Boroon picks the team mailbox for option 2 before sending. Names are in ADO 2541
 
 **Made in Session 68, at Boroon's word** ("make the plan edits for gate PRs 35 and 36"), along with gate PR 35's. Items 1, 2, 3, 5 and 6 are in the plan. Appendix A's new steps use the gate's own text (`release` at `0f46ce4`), with tags instead of pins and without the Dependabot comments. **Item 4 is not made, because it does not apply:** the plan has no comment above `verify-in-test`, and the gate's comment says "left as the plan wrote it".
 
-**Not changed, for Boroon: the plan and gate PR 36 disagree about Playwright traces.** The clean-up step deletes any `trace.zip` in the evidence and fails the job. These plan lines (as at 30 November 2026, after the edits) still expect traces: 740 (a trace on the first retry), 748 (`lcp-verify app` saves one), 763 (the verifier saves one for every claim), 870 and 1145 (traces are listed as evidence), and rule 2 of the evaluator's agent in Appendix C.2 ("Save a Playwright trace and a screenshot for every claim").
+**Settled on 30 November 2026 (Boroon, Session 71): screenshots only, no Playwright traces.** Until then, the plan and gate PR 36 disagreed: the clean-up step deletes any `trace.zip` in the evidence and fails the job, while the plan asked for traces. The plan now asks for screenshots only, in 5.8, 5.9, 5.10, 7.1, C.2 (rule 2 of the evaluator's agent) and C.5. The clean-up catches only files named `trace.zip`, and what Playwright MCP names its traces is not confirmed. The approved verifier set for ADO 2539, not built yet, blocks tracing and catches trace files of any name.
 
 The proposal as written:
 
