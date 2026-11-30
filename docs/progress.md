@@ -74,7 +74,7 @@ Next steps:
   5. **The first gate run on that PR:** it confirms the Test credential's subject (`ai-factory-nwt-lcp-test`, made from the expected value; a wrong one fails with AADSTS700213, which names the right one), installs Northwind and the role into `factory-test`, and runs `run_workflow.py`, the kit and the verifiers for real for the first time.
   6. **Then Boroon assigns the role:** `pac admin assign-user --environment https://factory-test.crm6.dynamics.com/ --user factory-test-nwt@getai.com.au --role "Northwind Orders User"`. `factory-test` held neither Northwind nor the role on 27 November 2026, 04:33 UTC.
   7. **Optional:** the retry on 0x80060888 in `run_workflow.py` (reads straight after an upgrade; less likely on a first install).
-  - **Part of Stage 1's exit, not 2539 itself: 2548 (mining, Proposed, Mon 30 Nov to Wed 2 Dec).** **Since 30 November 2026 (D5, Session 65): 20 of Boroon's own sessions by default, without waiting for engineers'.** All 20 are reviewed, from extracts, and whether that counts as mined is for him to decide. Seven rules from them are merged (pull requests 78 and 79). Findings: `docs/analysis/session-mining.md`.
+  - **Part of Stage 1's exit, not 2539 itself: 2548 (mining): Done on 30 November 2026, at Boroon's word.** **Since 30 November 2026 (D5, Session 65): 20 of Boroon's own sessions by default, without waiting for engineers'.** All 20 are reviewed, from extracts, which count as mined (Boroon, 30 November 2026). Seven rules from them are merged (pull requests 78 and 79). Findings: `docs/analysis/session-mining.md`.
   - **Not blocking:** the plan edits below; Boroon destroys the test CA key (`~/factory-test-ca/factory-test-ca.key`, then its passphrase); `integration` (at `8056437`) moves to `ai-factory-nwt` `main` (`c1d9a85`) at his word.
 - **Plan edits waiting on Boroon's word** (proposals, none made): spike 0.10's ten (`docs/plans/spike-0.10/README.md`), spike 0.6's nine and spike 0.20's seven (their READMEs), Session 38's 5.6 and risk 11 (an XML pack drops a component silently), Session 34's Appendix A Copilot install lines (lockfile, not `npm install --global`), Session 58's role on the test user's certificate (5.3: Key Vault Secrets User on the secret, proved by 2447 on 27 November 2026), spike 0.11's proposals (its README), Appendix A's import step for gate PR 35, and Appendix A's Playwright step for gate PR 36 (spike 0.11 README, "Plan edit for gate PR 36").
 - **Stories only Boroon can move:** 3060 holds its vault and certificate but is still Proposed.
@@ -161,16 +161,18 @@ Done so far:
 
 Decisions (Boroon, 30 November 2026):
 - Mining uses 20 of his own sessions by default and doesn't wait for engineers' ("Yes, update them"). This replaces D5's limit of 10.
+- The reviews from extracts count as "mined" for 2548 ("Yes, they count").
+- 2548 is Done ("Yes, mark it Done"); its dates are not changed.
 - From the side chat's report, not confirmed in this session: the list of 20 sessions, with two swapped the same day. The mix is 20 of Boroon's and 0 of engineers': 15 on the factory build and 5 from one internal project; 18 Claude Code and 2 Copilot. All 20 are reviewed. They do not cover engineers' client delivery work.
 
-Files changed: `docs/analysis/session-mining.md` (new), `docs/plans/stage-1-day-gate-plan.md`, `docs/plans/schedule.md`, `docs/progress.md`, `docs/sources/plan-v3.1.md` (the D5 part of one 14.4 row). ADO: 2548's description only.
+Files changed: `docs/analysis/session-mining.md` (new), `docs/plans/stage-1-day-gate-plan.md`, `docs/plans/schedule.md`, `docs/progress.md`, `docs/sources/plan-v3.1.md` (the D5 part of one 14.4 row). ADO: 2548's description, and its state (Done).
 
 Open items, for Boroon:
 - **3019:** remove the link on `Uploads`; send the admins the checks (drafted in the session, not sent); decide the site's default link type ("People in your organization" also makes organisation-wide links the default; "People with existing access" would not).
-- **2548:** whether the 20 sessions reviewed from extracts count as mined; then whether it is Done; whether 3019 stays its predecessor in ADO.
+- **2548** (Done): whether 3019 stays its predecessor in ADO.
 - Whether plan 7.3 should make engineers' exports optional.
 
-Next steps: 3019 step 3 with the admins; 2548 is Done, or runs batch 2, at Boroon's word.
+Next steps: 3019 step 3 with the admins; 2548 is Done, so batches 2 and 3 are not needed.
 
 ## Session 64, 2026-11-30, branch `claude/session-64-2459-done`
 

@@ -2,7 +2,7 @@
 
 ADO 2548, DG6 of `docs/plans/stage-1-day-gate-plan.md` (plan 7.3 and the stage 1 exit test in 11.2). Reviewed on 30 November 2026. This repo is public, so findings are anonymised: each session has a code such as `S01`, and nothing here links a code to a session, a client or an engagement. All 20 sessions are Boroon's (D5), so the owner is not hidden. No session text is quoted.
 
-**Status: all 20 sessions reviewed, from extracts.** For each session, the review read the human's messages and the end of the reply before each one, not the whole session: 450 characters of each reply for S01 and S02, 900 for S03 to S09, and 500 for S10 to S20. So some causes are unclear. Whether that counts as "mined" for the exit test is for Boroon to decide. By the review's report, he agreed every finding, A to AA (there is no finding S). The review did not cover engineers' client delivery work.
+**Status: all 20 sessions reviewed, from extracts.** For each session, the review read the human's messages and the end of the reply before each one, not the whole session: 450 characters of each reply for S01 and S02, 900 for S03 to S09, and 500 for S10 to S20. So some causes are unclear. Boroon decided on 30 November 2026 that these reviews count as "mined" for the exit test. By the review's report, he agreed every finding, A to AA (there is no finding S). The review did not cover engineers' client delivery work.
 
 ## Repeated, with a rule
 
