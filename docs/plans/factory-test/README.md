@@ -125,12 +125,12 @@ Plan 5.3: `factory-test-<proj>@<tenant>`, an Entra user with certificate sign-in
 - **`EVIDENCE_ACCOUNT` = `stgetaifactoryaue`** in the `lcp-test` environment of `AI-Business-Solutions/ai-factory-nwt` (`getai.ghe.com`). Before it was set, its `LCP_TEST_APP_ID` was checked to be the identity with the role.
 - **Checked:** Boroon's sign-in lists `nwt` (0 files), and a list with no sign-in is refused (HTTP 409, public access not permitted). **Not tested:** an upload as the Test identity. 2539's first run does that.
 
-**The gate's upload step: gate PR 37** (https://getai.ghe.com/GetAI-IP/factory-gates/pull/37, head `aaa5d92`), open for Boroon to merge. Reading the step found two problems:
+**The gate's upload step: gate PR 37** (https://getai.ghe.com/GetAI-IP/factory-gates/pull/37, head `aaa5d92`), merged by Boroon on 30 November 2026 (`release` at `d7379c8`, read back clean). Reading the step found two problems:
 
 1. **The Azure sign-in may be too old.** The copy needs a new token, for storage, after the suite and the verifier sessions. Only 7 minutes after a sign-in is proven (spike 0.11, finding 6). The PR adds a third `azure/login` right before the copy, `if: always()`.
 2. **Two runs could share a folder.** Each new workflow run starts at attempt 1, so two runs of one story on one UTC day have the same `RUN_ID`. The Azure CLI's help says an upload fails if the file exists. The code of 2.88.0 (read, not run; a runner's version may differ) logs an error, skips the file and exits 0. So a second run could keep the first run's files, `SHA256SUMS` included, under a green step. The PR's folder is `gate/$RUN_ID/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT`.
 
-**Plan edits, proposed, not made:** 5.1's evidence row (the Test identity writes the gate's evidence for now); 7.2 (how long Blob evidence is kept, by project: 400 days for Northwind); Appendix A's sign-in and upload steps, to match gate PR 37 once it is merged; and a 14.4 row.
+**Plan edits, proposed, not made:** 5.1's evidence row (the Test identity writes the gate's evidence for now); 7.2 (how long Blob evidence is kept, by project: 400 days for Northwind); Appendix A's sign-in and upload steps, to match gate PR 37; and a 14.4 row.
 
 ### 3. The federated credentials (when the repos exist)
 
