@@ -194,9 +194,9 @@ Human-led by design: do not automate the retro (plan 7.3). Read only the factory
 
 | Date | Batch |
 |---|---|
-| Mon 30 Nov | 1: 9 sessions reviewed, from extracts. Whether that counts as mined is for Boroon to decide |
-| Tue 1 Dec | 2 |
-| Wed 2 Dec | 3, then close |
+| Mon 30 Nov | 1: all 20 sessions reviewed, from extracts. Whether that counts as mined is for Boroon to decide |
+| Tue 1 Dec | 2: only if it doesn't count |
+| Wed 2 Dec | 3: only if it doesn't count, then close |
 
 Each batch:
 1. Read each session with Boroon. Note every place the human corrected the agent, using the 7.3 checklist. Give each session an anonymous code (for example `S07`); never its owner, client or engagement.
