@@ -154,7 +154,7 @@ Next steps:
 
 ## Session 74, 2026-12-01, branch `claude/session-74-2546-northwind-pr-content`
 
-DG9 (ADO 2546): the content of the human pull request for the first gate run. On the laptop. The app title is "61. Stage 1 - Build - Northwind PR content (DG9, 2546)". Session 72 started this session. It was nested, so it was moved to the top level. It has its own worktree, from `main` at `e21eeeb`. `ai-factory-nwt`, `factory-gates` and `factory-manifestos` were read in fresh clones. **The content is written and committed on the laptop only.** Nothing is pushed to a GHE repo, and no pull request is open. It waits for Boroon to review it, tick both checklists and decide about the push.
+DG9 (ADO 2546): the content of the human pull request for the first gate run. On the laptop. The app title is "61. Stage 1 - Build - Northwind PR content (DG9, 2546)". Session 72 started this session. It was nested, so it was moved to the top level. It has its own worktree, from `main` at `e21eeeb`. `ai-factory-nwt`, `factory-gates` and `factory-manifestos` were read in fresh clones. **The content is written and committed on the laptop only.** Nothing is pushed to a GHE repo, and no pull request is open. Boroon confirmed the spec and its four expected results on 1 December. It now waits for Boroon to tick both checklists and decide about the push.
 
 Checked first: no one else had started DG9. `ai-factory-nwt` had only `main` (`c1d9a85`) and `integration` (`8056437`), no open pull request and no Actions run. The gate's `release` was `9c0ed5b`.
 
@@ -163,10 +163,12 @@ Decisions (Boroon, 1 December 2026, all four as recommended):
 2. **Scenarios:** "You own them". Boroon approves each expected result, reviews the files and ticks both checklists before the push. The merge locks them. The spec says there is no independent approver. If `src/` changes later, the tests get their own earlier pull request.
 3. **Base branch:** "main".
 4. **Spec Kit:** "Same PR, own commit". This also approved downloading 41 Python packages from PyPI (10.8 MB) into a scratch environment. They were installed by their hashes.
+5. **The spec and its four expected results:** "Yes, confirmed", after being sent the spec, both checklists and the four tests. This does not cover the ticks, the push or the pull request.
 
-Done, in a fresh clone of `ai-factory-nwt`, on the local branch `2546-northwind-order-tests` (head `858375c`, from `main` at `c1d9a85`). A copy is saved as `2546-northwind-order-tests.bundle` in the shared notes folder on the laptop:
+Done, in a fresh clone of `ai-factory-nwt`, on the local branch `2546-northwind-order-tests` (head `9bdf3cd`, from `main` at `c1d9a85`). A copy is saved as `2546-northwind-order-tests.bundle` in the shared notes folder on the laptop:
 - **Commit `9099132`, Spec Kit 1.4.3:** 71 files in `.specify/` and `.github/skills/`, installed the way `factory-manifestos` `spec-kit/README.md` says. Spec Kit itself came from the wheel in pip's cache, built from the pinned commit `980b3d0`. The spec check is the same as the gate's copy, byte for byte. The `--dev` install made one skill a symbolic link. It is now a real file with the same content, and the `--dev` cache is removed.
 - **Commit `858375c`, the content:** `specs/2546-northwind-orders/` (the spec and both checklists, unticked) and four tests. Nothing under `src/` changes.
+- **Commit `9bdf3cd`:** one line in the spec records Boroon's confirmation.
 
 | Criterion | What must be true | Test |
 |---|---|---|
@@ -180,7 +182,7 @@ Changes from the examples, after checking them against `src/` and Microsoft's do
 - **The form test types with key presses and Tab.** The toolkit's README says `fill()` alone does not update the form's data. The test checks that data before it saves, tags the order straight after, then opens it again to check both values. The example never checked the notes.
 
 Checked offline, with the gate's own scripts from `release` at `9c0ed5b`, called as `lcp-gate.yml` calls them (Python 3.15, pac 2.15.1):
-- **20 of the 21 steps pass on `858375c`.** Only the spec check fails, and only because the 32 checklist items are unticked. On a throwaway copy with them ticked, it passes with no warnings.
+- **20 of the 21 steps pass on `9bdf3cd`** (and on `858375c` before it). Only the spec check fails, and only because the 32 checklist items are unticked. On a throwaway copy with them ticked, it passes with no warnings.
 - **What the gate works out:** lane `none`, 0 export-diff findings, pre-floor 10 and two verifiers (acceptance and exploratory).
 - **UI tests:** the kit was installed in a copy with `npm ci --offline`. The tests type-check (our own check, not a gate step), and `--list` finds both.
 - **Names:** every table, column and workflow ID in the tests is in `src/`. The gate does not compare a test's criteria with the spec's map, so that was checked separately. They agree.
@@ -201,7 +203,7 @@ Found, not fixed (each is outside this pull request):
 Files changed: `docs/progress.md`. `CLAUDE.md`, the main plan and the schedule are not changed yet. Nothing changed in ADO, Azure, Dataverse, GitHub settings or any GHE repo.
 
 Open items, all for Boroon:
-- Review the four results and the spec, then tick both checklists. Then decide about the push, and separately about the pull request.
+- Tick both checklists. Then decide about the push, and separately about the pull request.
 - 2546 will probably miss its Wed 2 Dec date. DG9 is done only when its tests pass in `factory-test`, and Thursday's rerun is the first real chance. The accessibility test comes after that.
 
 ## Session 72, 2026-11-30 to 12-01, branch `claude/session-72-2539-copilot-step-fixes`
