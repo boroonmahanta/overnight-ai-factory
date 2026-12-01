@@ -158,7 +158,7 @@ DG9 (ADO 2546): the content of the human pull request for the first gate run. On
 
 Checked first: no one else had started DG9. `ai-factory-nwt` had only `main` (`c1d9a85`) and `integration` (`8056437`), no open pull request and no Actions run. The gate's `release` was `9c0ed5b`.
 
-Decisions (Boroon, 1 December 2026, all four as recommended):
+Decisions (Boroon, 1 December 2026; the first four were as recommended):
 1. **Content:** "Four tests, no src/". The accessibility test comes in a later pull request.
 2. **Scenarios:** "You own them". Boroon approves each expected result, reviews the files and ticks both checklists before the push. The merge locks them. The spec says there is no independent approver. If `src/` changes later, the tests get their own earlier pull request.
 3. **Base branch:** "main".
