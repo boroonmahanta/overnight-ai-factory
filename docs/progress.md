@@ -154,7 +154,7 @@ Next steps:
 
 ## Session 74, 2026-12-01, branch `claude/session-74-2546-northwind-pr-content`
 
-DG9 (ADO 2546): the content of the human pull request for the first gate run. On the laptop. The app title is "61. Stage 1 - Build - Northwind PR content (DG9, 2546)". Session 72 started this session. It was nested, so it was moved to the top level. It has its own worktree, from `main` at `e21eeeb`. `ai-factory-nwt`, `factory-gates` and `factory-manifestos` were read in fresh clones. **The content is written and committed on the laptop only.** Nothing is pushed to a GHE repo, and no pull request is open. Boroon confirmed the spec and its four expected results on 1 December. It now waits for Boroon to tick both checklists and decide about the push.
+DG9 (ADO 2546): the content of the human pull request for the first gate run. On the laptop. The app title is "61. Stage 1 - Build - Northwind PR content (DG9, 2546)". Session 72 started this session. It was nested, so it was moved to the top level. It has its own worktree, from `main` at `e21eeeb`. `ai-factory-nwt`, `factory-gates` and `factory-manifestos` were read in fresh clones. **The content is pushed** as `2546-northwind-order-tests` in `AI-Business-Solutions/ai-factory-nwt` (head `58555ef`), at Boroon's word. Boroon reviewed it and ticked both checklists first. No pull request is open. That is Boroon's next decision.
 
 Checked first: no one else had started DG9. `ai-factory-nwt` had only `main` (`c1d9a85`) and `integration` (`8056437`), no open pull request and no Actions run. The gate's `release` was `9c0ed5b`.
 
@@ -164,11 +164,14 @@ Decisions (Boroon, 1 December 2026, all four as recommended):
 3. **Base branch:** "main".
 4. **Spec Kit:** "Same PR, own commit". This also approved downloading 41 Python packages from PyPI (10.8 MB) into a scratch environment. They were installed by their hashes.
 5. **The spec and its four expected results:** "Yes, confirmed", after being sent the spec, both checklists and the four tests. This does not cover the ticks, the push or the pull request.
+6. **The checklists:** Boroon ticked all 32 items with one command. Only the ticks changed.
+7. **The push:** "Yes, push the branch", asked separately. It does not cover the pull request.
 
-Done, in a fresh clone of `ai-factory-nwt`, on the local branch `2546-northwind-order-tests` (head `9bdf3cd`, from `main` at `c1d9a85`). A copy is saved as `2546-northwind-order-tests.bundle` in the shared notes folder on the laptop:
+Done, in a fresh clone of `ai-factory-nwt`, on the branch `2546-northwind-order-tests` (head `58555ef`, from `main` at `c1d9a85`). A copy is saved as `2546-northwind-order-tests.bundle` in the shared notes folder on the laptop:
 - **Commit `9099132`, Spec Kit 1.4.3:** 71 files in `.specify/` and `.github/skills/`, installed the way `factory-manifestos` `spec-kit/README.md` says. Spec Kit itself came from the wheel in pip's cache, built from the pinned commit `980b3d0`. The spec check is the same as the gate's copy, byte for byte. The `--dev` install made one skill a symbolic link. It is now a real file with the same content, and the `--dev` cache is removed.
-- **Commit `858375c`, the content:** `specs/2546-northwind-orders/` (the spec and both checklists, unticked) and four tests. Nothing under `src/` changes.
+- **Commit `858375c`, the content:** `specs/2546-northwind-orders/` (the spec and both checklists, unticked then) and four tests. Nothing under `src/` changes.
 - **Commit `9bdf3cd`:** one line in the spec records Boroon's confirmation.
+- **Commit `58555ef`:** Boroon's 32 ticks, and nothing else.
 
 | Criterion | What must be true | Test |
 |---|---|---|
@@ -182,14 +185,27 @@ Changes from the examples, after checking them against `src/` and Microsoft's do
 - **The form test types with key presses and Tab.** The toolkit's README says `fill()` alone does not update the form's data. The test checks that data before it saves, tags the order straight after, then opens it again to check both values. The example never checked the notes.
 
 Checked offline, with the gate's own scripts from `release` at `9c0ed5b`, called as `lcp-gate.yml` calls them (Python 3.15, pac 2.15.1):
-- **20 of the 21 steps pass on `9bdf3cd`** (and on `858375c` before it). Only the spec check fails, and only because the 32 checklist items are unticked. On a throwaway copy with them ticked, it passes with no warnings.
+- **All 21 steps pass on `58555ef`.** Before Boroon ticked the checklists, only the spec check failed, because of the 32 unticked items.
 - **What the gate works out:** lane `none`, 0 export-diff findings, pre-floor 10 and two verifiers (acceptance and exploratory).
 - **UI tests:** the kit was installed in a copy with `npm ci --offline`. The tests type-check (our own check, not a gate step), and `--list` finds both.
 - **Names:** every table, column and workflow ID in the tests is in `src/`. The gate does not compare a test's criteria with the spec's map, so that was checked separately. They agree.
 - **26 deliberate breaks in copies, all caught,** and the unbroken control passed. 24 were caught by the gate's scripts, and two by the type check.
-- **All 78 changed files are protected paths.** 18 are under `.github/skills/`, 53 under `.specify/`, 3 under `specs/` and 4 under `tests/`.
+- **All 78 changed files match the gate's list of protected paths** (18 under `.github/skills/`, 53 under `.specify/`, 3 under `specs/` and 4 under `tests/`). GitHub's push rule counted far fewer. See below.
 
 **Not tested:** anything against Dataverse, a browser or a gate job. So not the sign-in, the Save command's name, the search results list, the order date format or the workflow's state after import.
+
+**The push, 1 December, 16:29 (UTC+11):** it used Boroon's sign-in, by name, with the branch and commit checked in the same command. GitHub printed "Bypassed rule violations", and its rule insights say `bypass` for `protected-paths` (56001, push 8354201). `main` (`c1d9a85`) and `integration` (`8056437`) did not change. No run started.
+
+**The live `protected-paths` ruleset probably misses files in subfolders** (task 2526, due Thu 3 Dec). **This is a security gap, and it affects 2539's blocked-edit test:**
+- GitHub counted **11** violations in this push. It listed 10, and none was in a subfolder. Every commit was counted, so a file changed twice counts twice.
+- If `/**` at the end of a pattern covers only files directly in that folder, the four commits have exactly 11 violations. If it also covers subfolders, as the gate's list reads it, they have 81.
+- So 70 of the 78 files seem to have no push protection. These include `tests/acceptance/ui/` and `api/`, `.github/skills/` and the vendored spec check. The same pattern covers other folders, such as `.github/workflows/`, so they probably have the same gap [inference].
+- GitHub's documents use `test/demo/**/*` to protect a whole folder. They do not say what a pattern ending in `/**` covers. They say `*` does not match `/`, but that example is about branch names.
+- 2526 and the gate README say any difference would block "a little more", "never less". This push shows the opposite. `make_rulesets.py` sends the gate's list to GitHub unchanged.
+- The gate's `locks` job still covers subfolders for agent branches, because it uses its own matcher. It skips human branches.
+- This is strong evidence from one push, not proof. The proof is a push to a subfolder from outside both bypass teams. If the blocked edit in 2539 goes in `tests/acceptance/ui/`, the push rule will probably not stop it.
+- **Not changed:** the ruleset, the gate and 2526. A fix needs a gate change and Boroon's word to apply it.
+- **Correction:** before the push, Boroon was told that all 78 files match `protected-paths`. That used the gate's matcher, not GitHub's.
 
 Found, not fixed (each is outside this pull request):
 - **Northwind's workflow may be off in Test** [inference]. The gate imports without `--activate-plugins`. Microsoft says the setting behind that flag turns workflows on after an import, but not what happens without it. Session 48 used the flag in the lane, and the workflows were on. If the workflow is off, AC-4's test fails. That needs a gate change, so it was not worked around.
@@ -203,7 +219,8 @@ Found, not fixed (each is outside this pull request):
 Files changed: `docs/progress.md`. `CLAUDE.md`, the main plan and the schedule are not changed yet. Nothing changed in ADO, Azure, Dataverse, GitHub settings or any GHE repo.
 
 Open items, all for Boroon:
-- Tick both checklists. Then decide about the push, and separately about the pull request.
+- Decide whether to open the pull request, and who watches a run if one starts.
+- Decide about the ruleset gap (2526) before 2539's blocked-edit test. The fix has its own proposed session.
 - 2546 will probably miss its Wed 2 Dec date. DG9 is done only when its tests pass in `factory-test`, and Thursday's rerun is the first real chance. The accessibility test comes after that.
 
 ## Session 72, 2026-11-30 to 12-01, branch `claude/session-72-2539-copilot-step-fixes`
