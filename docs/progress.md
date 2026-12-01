@@ -152,6 +152,25 @@ Next steps:
 
 ## Log
 
+## Session 74, 2026-12-01, branch `claude/session-74-2546-northwind-pr-content`
+
+DG9 (ADO 2546): the content of the human pull request for the first gate run. On the laptop. The app title is "61. Stage 1 - Build - Northwind PR content (DG9, 2546)". Session 72 started this session. It was nested, so it was moved to the top level. It has its own worktree, from `main` at `e21eeeb`. `ai-factory-nwt`, `factory-gates` and `factory-manifestos` were read in fresh clones. **Not finished:** no content is written yet. It waits for Boroon's answers on what the pull request covers, who owns the scenarios, the base branch, and how Spec Kit gets into the repo.
+
+Checked first: no one else had started DG9. `ai-factory-nwt` has only `main` (`c1d9a85`) and `integration` (`8056437`), no open pull request and no Actions run. The gate's `release` is `9c0ed5b`.
+
+Found so far. Nothing was pushed to any GHE repo. No Azure, Dataverse or AI call was made:
+- **The repo needs Spec Kit first.** `check_specs.py` (in `locks`) fails any pull request that changes a spec when the repo has no `.specify/`. `ai-factory-nwt` has none. Shown with the gate's own script on a throwaway copy. The bare script alone would pass the check, but the hook it stands for would not exist, so it would be a workaround. pip's cache on the laptop still has the 1.4.3 wheel, built from the pinned commit `980b3d0`. Its dependencies are 41 more packages from PyPI (10.8 MB).
+- **A reviewer must tick both checklists.** The agent that wrote the spec may not (plan 6.1), and one unticked item fails the spec check. So Boroon reviews both lists before the push.
+- **A pull request with only a spec and tests still imports Northwind.** `build` packs `src/` whatever changed. A throwaway commit with only a spec file gave 0 export-diff findings, pre-floor 10 (protected paths) and two verifiers.
+- **Base branch:** only `main` has the "Northwind Orders User" role. Without it, the UI tests cannot pass.
+- **Northwind's workflow may be off in Test** [inference]. The gate imports without `--activate-plugins`. Microsoft says the setting behind that flag turns workflows on after an import, but not what happens without it. Session 48 used the flag in the lane, and the workflows were on. If the workflow is off, `wf-order-status-shipped-01` fails. That needs a gate change, so it was not worked around.
+- **A verifier cannot check the workflow through the app.** Its input, `nwind_sampledataorderstatus`, is on no Orders form. Session 71's agreed rule wants a screenshot for every criterion in the acceptance focus.
+- **The accessibility test will probably fail at first** [inference]. Its baseline of platform faults is empty, and only a gate pull request can fill it.
+- **The kit's form example may not save what it types** [inference]. Microsoft's toolkit README says `fill()` alone does not update the form's data. Our test can use real key presses and Tab, and check the value before it saves. Microsoft also says an autonumber column can be typed into unless the form disables it, and this form does not.
+- **Evaluate probably does run the gate.** GitHub's page on ruleset rules says "If a ruleset workflow runs in 'Evaluate' mode and passes...". It does not say so directly, and it is not tested here.
+
+Open items: Boroon's four answers.
+
 ## Session 72, 2026-11-30 to 12-01, branch `claude/session-72-2539-copilot-step-fixes`
 
 The Copilot step fixes from spike 0.6, for ADO 2539, in their own gate change. On the laptop; the app title is "60. Stage 1 - Build - Copilot step fixes (2539)". Session 71 started this session after Boroon chose "Separate session". It was already at the top level. It has its own worktree. The planning branch was made from `main` at `892bcf0`, then moved up to `4764d45` (Session 73) before its first commit. The gate was changed in a fresh clone. **Finished:** Boroon merged gate PR 40, and `release` is read back clean at `9c0ed5b`.
