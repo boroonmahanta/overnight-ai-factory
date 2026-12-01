@@ -251,6 +251,8 @@ Done when: both GHE repos hold the files with tests passing, `staging/` is gone 
 
 ### DG9. Test the kit against `factory-test` (2546, part 2). Monday 14 and Tuesday 15 December. Laptop
 
+**The content is done on Tue 1 December** (Session 74; the date moved up to Tue 1 to Wed 2 December): a spec and four locked tests of what Northwind already does, with the Spec Kit install they need, in `AI-Business-Solutions/ai-factory-nwt` pull request 3 (https://getai.ghe.com/AI-Business-Solutions/ai-factory-nwt/pull/3). Nothing under `src/` changes. Opening it started the first gate run, which failed at the SARIF upload, before the import. This run did not install Northwind, and none of the tests ran. At Boroon's word, the accessibility test comes in a later pull request, so steps 2 and 4 are not finished until it does. Details: Session 74's log entry.
+
 Needs first: 2541 (`factory-test` bootstrapped), 2447 (spike 0.11, test user sign-in), 3027 (`run_workflow.py`, for the YAML scenarios; merged in gate PR 31, 26 November 2026).
 
 1. Check that the Northwind Traders sample solution is in `factory-test`. It gets there only through the gate, as a managed import (2459, or a gate run on a pull request to `AI-Business-Solutions/ai-factory-nwt`, ADO 3059), never by a hand-made unmanaged import, which would leave an unmanaged layer under the gate's imports (Boroon, 24 November 2026, ADO 2541, Session 49).
