@@ -154,22 +154,55 @@ Next steps:
 
 ## Session 74, 2026-12-01, branch `claude/session-74-2546-northwind-pr-content`
 
-DG9 (ADO 2546): the content of the human pull request for the first gate run. On the laptop. The app title is "61. Stage 1 - Build - Northwind PR content (DG9, 2546)". Session 72 started this session. It was nested, so it was moved to the top level. It has its own worktree, from `main` at `e21eeeb`. `ai-factory-nwt`, `factory-gates` and `factory-manifestos` were read in fresh clones. **Not finished:** no content is written yet. It waits for Boroon's answers on what the pull request covers, who owns the scenarios, the base branch, and how Spec Kit gets into the repo.
+DG9 (ADO 2546): the content of the human pull request for the first gate run. On the laptop. The app title is "61. Stage 1 - Build - Northwind PR content (DG9, 2546)". Session 72 started this session. It was nested, so it was moved to the top level. It has its own worktree, from `main` at `e21eeeb`. `ai-factory-nwt`, `factory-gates` and `factory-manifestos` were read in fresh clones. **The content is written and committed on the laptop only.** Nothing is pushed to a GHE repo, and no pull request is open. It waits for Boroon to review it, tick both checklists and decide about the push.
 
-Checked first: no one else had started DG9. `ai-factory-nwt` has only `main` (`c1d9a85`) and `integration` (`8056437`), no open pull request and no Actions run. The gate's `release` is `9c0ed5b`.
+Checked first: no one else had started DG9. `ai-factory-nwt` had only `main` (`c1d9a85`) and `integration` (`8056437`), no open pull request and no Actions run. The gate's `release` was `9c0ed5b`.
 
-Found so far. Nothing was pushed to any GHE repo. No Azure, Dataverse or AI call was made:
-- **The repo needs Spec Kit first.** `check_specs.py` (in `locks`) fails any pull request that changes a spec when the repo has no `.specify/`. `ai-factory-nwt` has none. Shown with the gate's own script on a throwaway copy. The bare script alone would pass the check, but the hook it stands for would not exist, so it would be a workaround. pip's cache on the laptop still has the 1.4.3 wheel, built from the pinned commit `980b3d0`. Its dependencies are 41 more packages from PyPI (10.8 MB).
-- **A reviewer must tick both checklists.** The agent that wrote the spec may not (plan 6.1), and one unticked item fails the spec check. So Boroon reviews both lists before the push.
-- **A pull request with only a spec and tests still imports Northwind.** `build` packs `src/` whatever changed. A throwaway commit with only a spec file gave 0 export-diff findings, pre-floor 10 (protected paths) and two verifiers.
-- **Base branch:** only `main` has the "Northwind Orders User" role. Without it, the UI tests cannot pass.
-- **Northwind's workflow may be off in Test** [inference]. The gate imports without `--activate-plugins`. Microsoft says the setting behind that flag turns workflows on after an import, but not what happens without it. Session 48 used the flag in the lane, and the workflows were on. If the workflow is off, `wf-order-status-shipped-01` fails. That needs a gate change, so it was not worked around.
-- **A verifier cannot check the workflow through the app.** Its input, `nwind_sampledataorderstatus`, is on no Orders form. Session 71's agreed rule wants a screenshot for every criterion in the acceptance focus.
+Decisions (Boroon, 1 December 2026, all four as recommended):
+1. **Content:** "Four tests, no src/". The accessibility test comes in a later pull request.
+2. **Scenarios:** "You own them". Boroon approves each expected result, reviews the files and ticks both checklists before the push. The merge locks them. The spec says there is no independent approver. If `src/` changes later, the tests get their own earlier pull request.
+3. **Base branch:** "main".
+4. **Spec Kit:** "Same PR, own commit". This also approved downloading 41 Python packages from PyPI (10.8 MB) into a scratch environment. They were installed by their hashes.
+
+Done, in a fresh clone of `ai-factory-nwt`, on the local branch `2546-northwind-order-tests` (head `858375c`, from `main` at `c1d9a85`). A copy is saved as `2546-northwind-order-tests.bundle` in the shared notes folder on the laptop:
+- **Commit `9099132`, Spec Kit 1.4.3:** 71 files in `.specify/` and `.github/skills/`, installed the way `factory-manifestos` `spec-kit/README.md` says. Spec Kit itself came from the wheel in pip's cache, built from the pinned commit `980b3d0`. The spec check is the same as the gate's copy, byte for byte. The `--dev` install made one skill a symbolic link. It is now a real file with the same content, and the `--dev` cache is removed.
+- **Commit `858375c`, the content:** `specs/2546-northwind-orders/` (the spec and both checklists, unticked) and four tests. Nothing under `src/` changes.
+
+| Criterion | What must be true | Test |
+|---|---|---|
+| AC-1 | A new order keeps the typed number and notes when it is opened again | `ui-order-form-01` |
+| AC-2 | An order saved without a number gets one of four or more digits | `api-order-number-01` |
+| AC-3 | Searching for an order's number lists only that order, and it opens | `ui-order-grid-01` |
+| AC-4 | An order with the sample-data status "Shipped" gets the status Shipped within five minutes | `wf-order-status-shipped-01` |
+
+Changes from the examples, after checking them against `src/` and Microsoft's documents:
+- **The order date was in the wrong format.** `nwind_orderdate` shows only a date, but its behaviour is "user local". Microsoft says the Web API then treats it as a date and time. The example sends only a date, which Dataverse may refuse [inference]. The test sends `${today}T00:00:00Z`.
+- **The form test types with key presses and Tab.** The toolkit's README says `fill()` alone does not update the form's data. The test checks that data before it saves, tags the order straight after, then opens it again to check both values. The example never checked the notes.
+
+Checked offline, with the gate's own scripts from `release` at `9c0ed5b`, called as `lcp-gate.yml` calls them (Python 3.15, pac 2.15.1):
+- **20 of the 21 steps pass on `858375c`.** Only the spec check fails, and only because the 32 checklist items are unticked. On a throwaway copy with them ticked, it passes with no warnings.
+- **What the gate works out:** lane `none`, 0 export-diff findings, pre-floor 10 and two verifiers (acceptance and exploratory).
+- **UI tests:** the kit was installed in a copy with `npm ci --offline`. The tests type-check (our own check, not a gate step), and `--list` finds both.
+- **Names:** every table, column and workflow ID in the tests is in `src/`. The gate does not compare a test's criteria with the spec's map, so that was checked separately. They agree.
+- **26 deliberate breaks in copies, all caught,** and the unbroken control passed. 24 were caught by the gate's scripts, and two by the type check.
+- **All 78 changed files are protected paths.** 18 are under `.github/skills/`, 53 under `.specify/`, 3 under `specs/` and 4 under `tests/`.
+
+**Not tested:** anything against Dataverse, a browser or a gate job. So not the sign-in, the Save command's name, the search results list, the order date format or the workflow's state after import.
+
+Found, not fixed (each is outside this pull request):
+- **Northwind's workflow may be off in Test** [inference]. The gate imports without `--activate-plugins`. Microsoft says the setting behind that flag turns workflows on after an import, but not what happens without it. Session 48 used the flag in the lane, and the workflows were on. If the workflow is off, AC-4's test fails. That needs a gate change, so it was not worked around.
+- **A verifier cannot check AC-4 in the app.** Its input, `nwind_sampledataorderstatus`, is on no Orders form. Session 71's agreed rule wants a screenshot for every criterion in the acceptance focus. The spec says AC-4's evidence is its scenario result.
+- **Evaluate probably does run the gate.** GitHub's page on ruleset rules says "If a ruleset workflow runs in 'Evaluate' mode and passes...". It does not say so directly. It is not tested here.
 - **The accessibility test will probably fail at first** [inference]. Its baseline of platform faults is empty, and only a gate pull request can fill it.
-- **The kit's form example may not save what it types** [inference]. Microsoft's toolkit README says `fill()` alone does not update the form's data. Our test can use real key presses and Tab, and check the value before it saves. Microsoft also says an autonumber column can be typed into unless the form disables it, and this form does not.
-- **Evaluate probably does run the gate.** GitHub's page on ruleset rules says "If a ruleset workflow runs in 'Evaluate' mode and passes...". It does not say so directly, and it is not tested here.
+- **The shared examples need the same fixes:** the date in the `factory-manifestos` example, and its rule for date-only columns in `locked-scenarios.md`, which should go by behaviour, not format. Also how the gate kit's form example types.
+- **In `factory-manifestos`:** the two GET AI checklists still show `__SPECKIT_COMMAND_IMPLEMENT__`. This branch's copies say `/speckit-implement`. Its README does not say that `--dev` makes a symbolic link.
+- **In `ai-factory-nwt`:** `.specify/memory/constitution.md` is Spec Kit's blank template, and there is no `coding-standards.md` or `glossary.md`.
 
-Open items: Boroon's four answers.
+Files changed: `docs/progress.md`. `CLAUDE.md`, the main plan and the schedule are not changed yet. Nothing changed in ADO, Azure, Dataverse, GitHub settings or any GHE repo.
+
+Open items, all for Boroon:
+- Review the four results and the spec, then tick both checklists. Then decide about the push, and separately about the pull request.
+- 2546 will probably miss its Wed 2 Dec date. DG9 is done only when its tests pass in `factory-test`, and Thursday's rerun is the first real chance. The accessibility test comes after that.
 
 ## Session 72, 2026-11-30 to 12-01, branch `claude/session-72-2539-copilot-step-fixes`
 
