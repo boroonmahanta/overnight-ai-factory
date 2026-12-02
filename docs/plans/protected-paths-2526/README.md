@@ -2,7 +2,24 @@
 
 Session 76, 1 to 2 December 2026, on the laptop. App title "63. Stage 1 - Fix - Protected paths in subfolders (2526)".
 
-**Status:** the gap is confirmed as far as it can be without a live push. The gate fix is built and tested on a local branch, **not pushed**. Nothing live has changed: no gate push, pull request, ruleset apply or test push.
+**Status (3 December 2026):** **the gap is proven live** (run 1, below). The gate fix is **gate PR 44**, https://getai.ghe.com/GetAI-IP/factory-gates/pull/44, open, with `self-test` green (run 43160271). It waits for Boroon to merge. Then come the apply with `--only protected-paths` and run 2, each at his word. The live ruleset is not changed yet.
+
+## Live results so far (3 December 2026, each step at Boroon's word)
+
+| Step | What happened | Rule insights |
+|---|---|---|
+| Gate push and PR | `gate-2526-protected-paths-subfolders` (`6620cf9`) pushed, no "bypassed rule" line; gate PR 44 opened; `self-test` green | |
+| Seed push, Boroon in both teams | Branch `2526-push-rule-test` made from `main` (`c1d9a85`) at `9607ccc`, 41 files. Let through: "Bypassed rule violations ... Found 16 violations". **Ruby with both flags predicts exactly 16** for the old patterns, and 40 for `/**/*` | 8516136 `bypass` |
+| Boroon removed from both bypass teams by API | Read back: in neither. Each team kept its other member | |
+| Run 1: add `tests/acceptance/run1-direct.txt` | **Blocked**: "GH013: Repository rule violations ... File path is restricted ... Found 1 violation". Tip unchanged | 8516211 `fail`, `protected-paths` `fail` |
+| Run 1: add `tests/acceptance/ui/run1-deep.txt` | **Allowed** (the gap) | 8516216 `pass` |
+| Run 1: add `.github/workflows/run1.yml` | **Allowed** (the gap, with the `workflow` scope present) | 8516221 `pass` |
+| Run 1: add `.specify/presets/getai/.composed/run1.md` | **Allowed** (the gap, hidden folder) | 8516231 `pass` |
+| Boroon added back to both teams as maintainer | Read back: maintainer and active in both, 2 members each | |
+
+Every result matched its prediction. The scratch branch is at `3e6a7e5`. `main` (`c1d9a85`) and the PR 3 branch (`58555ef`) did not move. The raw evidence (each push's full message and rule insights entry) is `live-evidence.jsonl` in the laptop's shared notes folder.
+
+**Seen in passing:** the block message offers a link to "request push protection bypass" (`.../exemptions/new/...`). So someone outside the bypass teams can ask for a bypass, and someone who can bypass approves it. Nothing was requested. Who gets these requests, and whether a night identity could make one, belongs in story 1.
 
 ## What was wrong
 
@@ -92,11 +109,13 @@ Boroon, 1 December 2026: 2539 must not pass until the live rule is proven from o
 
 **Clean-up, at Boroon's word:** he rejoins both teams as maintainer, then the scratch branch is deleted. Rule insights keeps its entries.
 
-**Approvals:** asked separately for the gate push, the gate pull request, the apply, the seed push, each run, each team change and the branch deletion. Whether one yes covers a whole listed run, or each push is asked on its own, is Boroon's choice.
+**Decided by Boroon (2 December 2026):** the identity is A (he steps out of both bypass teams for each run); this session runs the tests; one yes covers a whole listed run. Each of these is still asked separately: the gate push, the gate pull request, the apply, the seed push, each run, each team change and the branch deletion.
+
+**The runner:** `push_rule_test.py` in this folder, a copy of what runs from the laptop's scratch folder. It refuses to start unless the pusher's team membership is what the run needs, never pushes any ref but `2526-push-rule-test`, and has an offline mode for testing it against a local bare repo. Tested offline on 2 December 2026: the seed, all 4 run 1 cases and all 133 run 2 cases build. Each delete and move finds its file, and the capitals keep their case.
 
 ## Not proven
 
-- That GitHub blocks a push to a subfolder under the old patterns (run 1 would prove it).
+- ~~That GitHub blocks a push to a subfolder under the old patterns~~: proven not to, by run 1 (3 December 2026).
 - That GitHub reads `/**/*` as Ruby does for every pattern, and blocks deletes and moves as well as adds and edits (run 2).
 - What GitHub does with capitals (run 2).
 - That the apply works on GHE.com with `ignored_file_paths` sent. GitHub returns the field on this ruleset, so it is expected to.
