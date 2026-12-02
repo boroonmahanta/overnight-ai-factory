@@ -65,6 +65,7 @@ Next steps:
 
 ## Open items
 
+- **The first gate run fixes for 2539: gate PR 43, open, `self-test` green** (Session 77, 3 December 2026): https://getai.ghe.com/GetAI-IP/factory-gates/pull/43. No SARIF upload, `--activate-plugins` on the import in both modes, and 90 days for the evidence artifact (Boroon, 2 December 2026). It merges before the verifier set and the protected paths fix. After it, the caller drops `security-events: write` in its own pull request (ready, not pushed). Until it merges, every gate run stops at the SARIF upload, before the import.
 - **The verifier set for 2539 is approved, not built** (Boroon, 30 November 2026, Session 71: "Yes, all three"). It is one gate pull request under 2539, with no new story. It starts from `release` once the Copilot step fixes (exit test item 3 below) are merged, and must be merged before the rerun on Thu 3 Dec. **They are merged, so it starts from `9c0ed5b`** (30 November 2026, Session 72). Boroon is asked again before it is opened.
   - **In it:** the `lcp-evaluator` agent (no `shell` tool until `lcp-verify` exists), `prompts/lcp-evaluate.md`, and the acceptance and exploratory prompts; a pinned Playwright MCP with only the browser tools it needs, and corrected permission rules; trusted copies of the spec and gate results for the verifier to read; a check that stops the step if an agent or prompt file is missing or empty; a `PASS` that needs screenshots that exist, with one for every criterion in the acceptance focus; tracing blocked, and a clean-up that catches trace files of any name; the sign-in file out of the verifier's reach.
   - **Not in it:** `lcp-verify` (2566), the regression prompt (nothing starts it until the inventory exists), the rubrics, and the review's agent and prompts (2592, Stage 3). So 2539 won't prove that AI can review a PR or raise its score.
@@ -151,6 +152,50 @@ Next steps:
 - **Credit funding: accepted (Boroon, 2 November 2026).** Builds for customers can be made on credits. Settled.
 
 ## Log
+
+## Session 77, 2026-12-01 to 12-03, branch `claude/session-77-2539-first-run-fixes`
+
+The first gate run fixes, for ADO 2539. On the laptop. The app title is "64. Stage 1 - Fix - First gate run fixes (2539)". Session 74 proposed it, and Boroon started it on 1 December. It was nested, so it was moved to the top level. It has its own worktree, from `main` at `e21eeeb`. The gate, the caller and `ai-factory-nwt` were read in fresh clones. The app was quit on 1 December partway through the reading; the session carried on on 2 December. Session 76 ("63. Stage 1 - Fix - Protected paths in subfolders (2526)") started at the same moment and took log number 76. **Gate PR 43 is open, `self-test` green:** https://getai.ghe.com/GetAI-IP/factory-gates/pull/43.
+
+Checked first (2 December): `release` was still `9c0ed5b` and the caller `ee88cf9`. Run 42618941 was the only gate run, and pull request 3's head was still `58555ef`. Session 75 had pushed no gate branch. Boroon had chosen to move AC-4 out of pull request 3 ("Yes, move AC-4", in Session 74), so Session 74 is preparing that change and will push it only after this fix merges, at his word.
+
+**What stopped the run** (job 116052706's log and annotations, read in full): `github/codeql-action/upload-sarif` 4.39.3 failed with "Resource not accessible by integration", naming GitHub's "get a workflow run" API. It also logged that `checkout_path: pr` "does not appear to be a git repository", as information only. The evidence artifact asked for 400 days and got "Using 90 instead". The job token had `contents: read`, `copilot-requests: write`, `metadata: read` and `security-events: write`, and no `actions`.
+
+Decisions (Boroon, 2 December 2026, all as recommended, in one set of four questions):
+1. **The SARIF upload: "Remove it".** The step and `security-events: write` go from `verify-in-test` and from the caller template. `checker_gate.py` already decides, and the SARIF stays in `evidence/`. Keeping the upload would need `actions: read` (GitHub's SARIF example: "only required for workflows in private repositories") and GitHub Code Security on every project repo, USD 30 per active committer a month (github.com/security/plans, no date on the page). Not hidden with `continue-on-error`.
+2. **`--activate-plugins`: "Add it now",** in both modes. AC-4 has left pull request 3, but the next run is Northwind's first install in `factory-test`, so it is added before that.
+3. **Retention: "Set 90".** The evidence artifact keeps 90 days, the project repo's limit. The Blob copy is the record (400 days for `nwt`). No GitHub setting was changed. A repo admin or org owner can raise the limit to 400 under Settings, Actions, General.
+4. **Merge order: "This fix first".** Session 75's verifier and Session 76's protected paths update onto it, and the later one regenerates `scripts.sha256` if both changed it. Both sessions were sent a note.
+5. **The gate push: "Yes, push the branch"**, asked on its own.
+6. **The gate pull request: "Yes, open it"**, asked on its own, after Boroon was sent its title and body.
+
+What Microsoft's documents say about `--activate-plugins` (read 2 December 2026):
+- `pac`'s help: "Activate plug-ins and workflows on the solution". It is the import's `PublishWorkflows`, "whether any processes (workflows) included in the solution should be activated after they are imported". `StageAndUpgrade` has the same setting, so an upgrade with the flag turns a workflow on too.
+- Power Automate: it applies to classic workflows only. Cloud flows go back to their exported state if their connection references get connections, and an update leaves an existing flow's state alone.
+- Power Apps: the same option turns on plug-in steps that come in turned off, and it is on by default in the portal's import.
+- **Not documented:** a classic workflow's state after an install without the flag; whether an upgrade without it keeps an earlier state; whether a workflow that fails to turn on fails the import; whether a workflow saved as a draft in the source is turned on.
+- Northwind has four classic background workflows, all on in the source, and no plug-ins, cloud flows or connection references. Session 48 imported it into the lane with the flag, and all four were on. The order workflow sets the status only when the sample-data status field holds a value, so it does not change orders typed in the app (AC-1 to AC-3).
+
+**Done, in `GetAI-IP/factory-gates`,** branch `gate-2539-first-run-fixes`, one commit, `217c7ba`, from `release` at `9c0ed5b`:
+- `lcp-gate.yml`, `verify-in-test` only: the upload step and `security-events: write` are gone; the import adds `--activate-plugins` in both modes; the evidence artifact asks for 90 days. No verifier step changed.
+- `templates/caller/lcp-gate.yml`: `security-events: write` is gone, so the caller still grants exactly what the gate's jobs ask for. It is hashed, so `scripts.sha256` is regenerated.
+- `tests/test_workflow.py`: two new tests (no code scanning upload or `security-events` anywhere, with the SARIF in `evidence/`; every artifact kept 1 to 90 days, the evidence 90, after the Blob copy) and two changed (the checker step, and the import run with a stand-in `pac` in both modes, which must pass `--activate-plugins` once in each). `test_caller.py` needed no change.
+- The README: a section "The first gate run fixes (ADO 2539)", findings 23 and 24, and the lines that described the upload.
+- Checked with Python 3.15 in `~/.venvs/factory-gates`, after deleting Finder's files: 815 tests pass (4 skipped by design), and `manifest.py verify`, the hash check and `make_rulesets.py check` are clean. The import step's own shell with a stand-in `pac` gives `--activate-plugins --async` for an install and `--activate-plugins --stage-and-upgrade --async` for an upgrade, and fails a bad mode before `pac` runs.
+- Proved by breaking a copy 17 ways, the manifest made again in each copy except the last: the flag dropped, only in one mode (each way), misspelt, twice, or with a second import; the upload back in two places; `security-events` back in the gate, left in the caller, or in another job; the evidence at 400 days, with no retention, or as text; another upload at 91 days; the checker step allowed to fail; the caller changed with a stale manifest. All 17 were caught, and the unbroken copy passed.
+- **Pushed** on 2 December (no "bypassed rule" line; read back at `217c7ba`). **Gate PR 43 opened** on 3 December. `self-test` passed, it is the one required check on `release`, and the pull request merges cleanly. Its hashed file came with a new `scripts.sha256` and `self-test` is green, so no "regenerate the manifest first" prompt was needed.
+
+**Ready on the laptop, not pushed:** the caller change, in a fresh clone of `AI-Business-Solutions/ai-factory-gate-caller`, branch `gate-2539-drop-security-events`, commit `5b6ba24` (the new template, one line removed). The live caller was the old template, byte for byte. It must merge **after** gate PR 43: GitHub says a called workflow can only lower the caller's permissions, and what happens when the gate asks for one the caller no longer grants is not documented. Until it merges, the caller grants one permission the gate no longer uses, which does no harm.
+
+Not tested in a gate job: any of it. The next run is the first to import, so it is the first test of the install with `--activate-plugins`, of the four workflows' state after it, and of the run with no upload step. An upgrade with both flags comes later still (spike 0.10 upgraded without `--activate-plugins`). The UI tests, the locked scenarios, the verifiers and `danger` have never run.
+
+Files changed here: `docs/progress.md`. The plan, `CLAUDE.md` and the schedule are not changed yet. No GitHub, Azure or Dataverse setting was changed, and no ADO state or date. No gate run was started, rerun or cancelled, and pull request 3 was not touched.
+
+Open items, for Boroon:
+- **Merge gate PR 43.** Then this session reads `release` back in a fresh clone.
+- After the merge: the caller pull request (asked separately), and the next run. Who reports on that run is for Boroon (Session 74 watches pull request 3's runs).
+- Dependabot's gate PR 41 (`upload-sarif` 4.39.5) has no step left to update after the merge. It was not touched.
+- Proposed plan edits, not made: Appendix A's `verify-in-test` (drop `security-events: write` and the upload step, add `--activate-plugins`, 90 days for the evidence artifact) and a 14.4 row. Also a question: whether production imports (5.15, `getai-<proj>-deploy`) should use `--activate-plugins` too, so Test and production match.
 
 ## Session 72, 2026-11-30 to 12-01, branch `claude/session-72-2539-copilot-step-fixes`
 
