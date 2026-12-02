@@ -74,6 +74,7 @@ Next steps:
   - **Done today:** the first-install import (gate PR 35, `solution_in_test.py`, merged, `release` at `860907a`); the test user's sign-in (2447 Done; gate PR 34, merged); the test user's Northwind access as a role in the solution ("Northwind Orders User", `ai-factory-nwt` pull request 2, merged); 2541 Done; **the gate's Playwright step** (gate PR 36, https://getai.ghe.com/GetAI-IP/factory-gates/pull/36, Session 62, **merged by Boroon on 27 November 2026, 11:40 UTC**, `release` at `93b68b8`, its tree the same as the tested head `846105b`; read back by Session 61: 802 tests, 4 skipped by design, manifest, hash and rulesets checks clean, 119 hashed files, `pending-scripts.txt` 2). Boroon chose `gate.json` for its settings and a lookup of the app's ID in Test after the import (`app_in_test.py`). It reads the settings before the import, adds a second `azure/login` right before the tests, uses spike 0.11's six variables, runs the tests with `--trace=off`, and deletes `.auth/` before any evidence is uploaded. Not run in a gate job yet, and the app ID lookup waits on Northwind being in `factory-test`.
   1. **The rulesets: 2520, 2529, 2521** (**2521: the four rulesets are live on `AI-Business-Solutions` since 30 November**, applied from `release` at `0f46ce4` at Boroon's word, after gate PRs 38 and 39 (Session 69); 2521 is Building in ADO, now due Thu 3 Dec, with tasks 2526 to 2528 left (2525 moved to 2539, Session 73); 2520 is Building, with a placeholder date of Mon 31 May 2027; **2529 is turned on, and Done**; Boroon, org admin). They are `main-gate` (55991), `integration-gate` (55996) and `factory-required-workflows` (56006) in Evaluate, and `protected-paths` (56001) active. No pull request has run the gate through them yet, and neither half of the blocked edit has been tested. **2520 is on hold and counts as passed** (Boroon, 30 November 2026, Session 66), so 2521 and 2539 do not wait on it. 2529 did not need to wait for it: see the `self-test` bullet below.
      - **Modes (Boroon, 30 November 2026, Session 69):** `main-gate`, `integration-gate` and `factory-required-workflows` stay in Evaluate until he says otherwise, after 2539 too. `protected-paths` is active.
+     - **`protected-paths` misses every subfolder of a protected folder** (2526, Session 76, `docs/plans/protected-paths-2526/`). GitHub reads a final `/**` as the folder's own files only. The fix (send `/**/*`) is approved, built and tested on a local gate branch, not pushed. **2539 must not pass until the live rule is proven from outside both bypass teams, by an identity that can push normal files, for every protected pattern, with each blocked case in its own push** (Boroon, 1 December 2026). The test plan there waits on his choices.
      - **Expect one red step in 2539:** the last step in `danger` (`merge_policy.py`) needs a merge reviewer's approval, and authors cannot approve their own pull requests. In Evaluate it should not block the merge. Proposed: accept it as expected and record why.
      - **Test the blocked edit in two parts:** `locks` checks agent branches only, so push the edit to one, such as `agent/fl1/2539-1`, and open the pull request (`fl1` must be in `LCP_LANES`. On 30 November 2026 it was not set on `ai-factory-nwt` or as an org variable that repo can read. Set it first, or `map` fails the agent branch as an unknown lane. Whether a ruleset run reads the project repo's variables is not tested). For the push ruleset, the push must come from outside both bypass teams. Try a workflow's job token (untested), with one person's push as the backup.
      - **Read the check names in the first gate run (2525, under 2539 since Session 73):** jobs will probably report as `lcp-gate / <job name>`, not the pinned `lcp-gate`. Confirm the names, and change the pinned check if needed, before either branch ruleset is active.
@@ -151,6 +152,41 @@ Next steps:
 - **Credit funding: accepted (Boroon, 2 November 2026).** Builds for customers can be made on credits. Settled.
 
 ## Log
+
+## Session 76, 2026-12-01 to 12-02, branch `claude/session-76-2526-protected-paths`
+
+Task 2526 (under 2521): the subfolder gap in the live `protected-paths` push ruleset. On the laptop. The app title is "63. Stage 1 - Fix - Protected paths in subfolders (2526)". Session 74 started it, and it was moved to the top level. This session asked the session titled "64. Stage 1 - Fix - First gate run fixes (2539)" to take log Session 77. No reply was seen. The app was closed overnight, and the work went on on 2 December. Everything is in `docs/plans/protected-paths-2526/`.
+
+Checked first: no one else had started this. `release` was still `9c0ed5b`, and the only open gate pull requests were Dependabot's 41 and 42. The live ruleset was unchanged since 30 November.
+
+Done:
+- **The evidence, checked again, reads only.** The live ruleset, rule insights for push 8354201 (it says only `fail` and `bypass`, with no count), GitHub's docs at the source, and a recount with Ruby 2.6.10's `File.fnmatch` on a fresh clone of `ai-factory-nwt`. Only the live patterns with `FNM_PATHNAME` and `FNM_DOTMATCH` give GitHub's count of 11. `/**/*` gives all 81. The count of 11 is from Session 74's record of GitHub's message, not seen again here. Strong evidence, not proof.
+- **The gate fix, built and tested, not pushed:** local branch `gate-2526-protected-paths-subfolders`, commit `6620cf9`, from `release` at `9c0ed5b`, in a fresh clone in this session's scratch folder. A copy is in the shared notes folder as a git bundle. The list in `check_protected_paths.py` is unchanged. `make_rulesets.py` sends `/**/*` where it ends in `/**`, and its `check` now compares GitHub's matcher with the gate's on the same samples. The change also sends `ignored_file_paths: []`, adds `apply_rulesets.py --only`, and stops `plan` counting the bypass teams' order as a change. The gate README is corrected. Its old "never less" was wrong.
+- **Checks:** 841 tests pass (28 new), 4 skipped by design, on Python 3.15 in a virtual environment outside the clone. That includes a live cross-check against Ruby. `manifest.py verify`, `sha256sum --check --strict` and `make_rulesets.py check` are clean. **`scripts.sha256` is regenerated:** three hashed files changed, 119 in all. Broken on purpose 30 ways, each caught, and the unbroken copy passed.
+- **The dry run, reads only:** `plan --only protected-paths` shows `update` for 56001 alone, and an apply would change only the 11 patterns. The mode, bypass teams, conditions and rule type stay the same. `apply` without `--yes` sent nothing.
+- **Drafted, not built:** the live test plan, and three stories for Boroon to review (`story-drafts.md`). They are not in ADO.
+
+Decisions (Boroon, 1 December 2026, in one message):
+1. "I approve preparing the fix: where a pattern sent to GitHub ends in /**, end it in /**/* instead. Confirm the evidence first, and tell me if you find a better fix. Keep one list of protected paths in the gate." No better fix was found.
+2. 2539 must not pass until the live rule is proven from outside both bypass teams, by an identity that can push normal files. Every protected pattern is covered, with each blocked case in its own push. The cases are adds directly in the folder, in subfolders and in hidden folders, and edits, deletes and moves. Each must be shown to be blocked by `protected-paths`, not by missing permissions (`.github/workflows/` with care). Capitals are tried and brought to him. A normal file must be shown to push.
+3. Plan those tests, and agree with him which session runs them. Ask separately before each gate push, pull request, ruleset apply and live test push. Never merge.
+4. Draft three stories for review, not in ADO: night agents never use his sign-in or a bypass identity (with a day-session design); `locks` checks who made the change; the check name and enforcement while building alone.
+
+Also: he declined opening `getai.ghe.com` in the built-in browser. A permission prompt to read Session 74's raw transcript was cancelled when his message arrived, and it was not asked again.
+
+Files changed: `docs/plans/protected-paths-2526/` (new: `README.md`, `story-drafts.md`), `docs/progress.md`, `CLAUDE.md` (a map row), `docs/plans/schedule.md` (2521's row). In `factory-gates`, nothing pushed. No GitHub, ADO state or date, Azure or Dataverse change. ADO: time and tokens in 2521's body.
+
+Open items, all for Boroon:
+- Push the gate branch, then open the gate pull request: two separate questions.
+- The test plan: the identity (proposed: he steps out of both bypass teams for a short window), which session runs it (proposed: this one), and whether one yes covers a listed run.
+- Run 1 (four pushes under the old rule) can go before the gate pull request merges.
+- After the merge: the apply with `--only protected-paths`, then run 2.
+- Review the three story drafts. Correct 2526's description in ADO ("never less" is wrong) at his word.
+- Merge order: this gate change first is recommended. The second one to merge rebases and regenerates `scripts.sha256`.
+
+Next steps: Boroon's answers; the gate push and pull request at his word; run 1; after the merge, the apply and read-back; then run 2, with its results and the capitals brought to him. 2521 is due Thu 3 Dec and 2539 Fri 4 Dec.
+
+Time and tokens (session `352e7a7c`, measured before the commit; also in 2521's body): active time 0 h 47 min (gaps over 10 minutes not counted), from 01 Dec 17:01 to 02 Dec 23:05 (UTC+11). Tokens: 112,532 output; 15,281,118 processed in all, of which 14,348,149 were cache reads. From 1 local transcript.
 
 ## Session 72, 2026-11-30 to 12-01, branch `claude/session-72-2539-copilot-step-fixes`
 

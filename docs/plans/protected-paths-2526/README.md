@@ -1,0 +1,102 @@
+# Protected paths in subfolders (ADO 2526, under 2521)
+
+Session 76, 1 to 2 December 2026, on the laptop. App title "63. Stage 1 - Fix - Protected paths in subfolders (2526)".
+
+**Status:** the gap is confirmed as far as it can be without a live push. The gate fix is built and tested on a local branch, **not pushed**. Nothing live has changed: no gate push, pull request, ruleset apply or test push.
+
+## What was wrong
+
+The push ruleset `protected-paths` (org `AI-Business-Solutions`, active since 30 November 2026, covering `ai-factory-nwt` only) sends the gate's list of 16 protected paths unchanged. Eleven of them end in `/**`. GitHub matches "Restrict file paths" with Ruby's `File.fnmatch` and `FNM_PATHNAME`. Under those rules a `**` at the end acts like `*`: `deploy/**` covers `deploy/x` but not `deploy/sub/x`. So files in any subfolder of a protected folder had no push protection. Examples: `tests/acceptance/ui/x.spec.ts`, `.github/workflows/x.yml`, `.github/skills/...`, the vendored spec check, `scripts/sub/x`.
+
+The gate's `locks` job reads the same list with its own matcher, where `**` crosses folders. But it checks agent branches only. The gate README and task 2526 said GitHub could only block "a little more", "never less". That was wrong: it blocked less.
+
+## The evidence (checked again in this session)
+
+- **GitHub's docs** (github/docs at `e350b34`, read 2 December 2026): rulesets use `File.fnmatch` with `File::FNM_PATHNAME`, so `*` does not match `/`. The push rule example protects a whole folder with `test/demo/**/*`. "Restrict file paths" allows 200 entries of up to 200 characters, and has "allowed exceptions" (`ignored_file_paths`). The docs do not say what a pattern ending in `/**` covers.
+- **Push 8354201** (Session 74, 1 December 2026, a new branch in `ai-factory-nwt`, four commits, 78 files, 81 commit-and-path pairs). Every file is under a protected path as `locks` reads the list. GitHub reported 11 violations and let it through as a bypass. The rule insights API says only that `protected-paths` failed and was bypassed. It gives no count or file list. The count of 11 comes from GitHub's message to that push, as Session 74 recorded it. This session did not see that message itself.
+- **Recount with Ruby 2.6.10** (`File.fnmatch`, on a fresh read-only clone):
+
+| Patterns and flags | Violations (pairs) | Files |
+|---|---|---|
+| Live patterns, `FNM_PATHNAME` | 10 | 7 |
+| **Live patterns, `FNM_PATHNAME` and `FNM_DOTMATCH`** | **11** | **8** |
+| `/**/*`, `FNM_PATHNAME` | 74 | 71 |
+| `/**/*`, both flags | 81 | 78 |
+| Live patterns, no flags | 81 | 78 |
+
+Only one reading gives GitHub's 11. The 11th is `.specify/.gitignore`, which counts only with `FNM_DOTMATCH`, so GitHub also matches hidden files. Every other pair is in a subfolder, so it was not caught.
+
+- **Other patterns:** all 11 patterns that end in `/**` have the gap: `tests/acceptance`, `tests/scenarios`, `specs/*/checklists`, `docs/adr`, `.specify`, `.github`, `.claude`, `.mcp`, `scripts`, `builders/lib`, `deploy`. The five file patterns (`specs/*/spec.md`, `glossary.md`, `coding-standards.md`, `AGENTS.md`, `CLAUDE.md`) do not.
+- **Hidden folders:** with `/**/*` and `FNM_DOTMATCH`, Ruby covers hidden files and hidden folders at any depth, such as `.specify/presets/getai/.composed/` (on the pull request 3 branch).
+- **Capitals:** Ruby is case sensitive without `FNM_CASEFOLD`, which GitHub does not document. So `Tests/Acceptance/x` and `claude.md` are probably not blocked. The gate's `locks` job is case sensitive too.
+
+This is strong evidence, not proof. The proof is a blocked push from outside both bypass teams (below).
+
+## The fix (approved by Boroon, built, not pushed)
+
+Boroon's word, 1 December 2026: "where a pattern sent to GitHub ends in /**, end it in /**/* instead ... Keep one list of protected paths in the gate." No better fix was found. `/**/*` is GitHub's own documented form.
+
+Local branch `gate-2526-protected-paths-subfolders`, commit `6620cf9`, from `release` at `9c0ed5b`. A copy is in the laptop's shared notes folder as `gate-2526-protected-paths-subfolders.bundle`.
+
+- **One list, unchanged:** `PROTECTED_PATHS` in `check_protected_paths.py` is not touched, so `locks`, CODEOWNERS and `danger-rules.yml` read it as before. `make_rulesets.py` changes the form only when it writes the push ruleset (`github_form`). It refuses a `**` anywhere but the end, and `?`, `[`, `{` or `\`, so a new kind of pattern needs code and tests first.
+- **A parity check:** `make_rulesets.py check` now runs the sent patterns through a copy of Ruby's matcher (`github_fnmatch`, both flags), and the list through the gate's matcher. It uses the same samples for every pattern: a file directly in the folder, one deeper, a hidden file, a file in a hidden folder, one in a hidden folder deeper down, a hidden name for a `*` folder, and near misses. It fails if the two differ, and on GitHub's limits. The old test that should have caught the gap checked the ruleset with the gate's own matcher.
+- **No allowed exceptions:** `ignored_file_paths: []` is now sent. GitHub shows it as `[]` anyway, so `plan` can read the live ruleset as unchanged, and would show an exception added in the UI as a drift.
+- **`apply_rulesets.py --only <name>`** for `plan` and `apply`: one ruleset, and not the custom property. `plan` no longer counts the bypass teams' order as a change (GitHub lists them by ID).
+- **Tests:** 841 pass (28 new), 4 skipped by design, Python 3.15 in a virtual environment outside the clone. They cover: Ruby's recorded answers for 270 cases; a live cross-check against Ruby where `ruby` is installed (it ran here); push 8354201 as a regression case (the old patterns give exactly GitHub's 11, the new ones all 81); `--only`. `manifest.py verify`, `sha256sum --check --strict` and `make_rulesets.py check` are clean. **`scripts.sha256` is regenerated**: three hashed files changed (`lcp/make_rulesets.py`, `lcp/apply_rulesets.py`, `rulesets/protected-paths.json`), 119 in all.
+- **Broken on purpose 30 ways, each caught,** and the unbroken copy passed. The gate README's new section "Protected paths in subfolders (ADO 2526)" lists them, with finding 23. It also corrects "Glob meaning".
+
+## What the apply would send (read only, 2 December 2026)
+
+- `plan` (all) against the live org: `update` for `main-gate`, `integration-gate` and `protected-paths`, `unchanged` for the property and `factory-required-workflows`. The first two show `update` only because GitHub adds default fields. They must not be applied.
+- `plan --only protected-paths`: one row, `update` 56001. `apply --only protected-paths` without `--yes` sent nothing.
+- Compared field by field with the live ruleset: the name, target, `active` mode, the two bypass teams, the conditions, the rule type and the empty `ignored_file_paths` are the same. **Only the 11 patterns change**, from `X/**` to `X/**/*`.
+- The apply, at Boroon's word and only after the gate pull request merges, from a fresh clone of `release`: `python3 lcp/apply_rulesets.py apply . --yes --only protected-paths`, then `plan --only protected-paths` (should read `unchanged`) and a read of the ruleset.
+
+## Merge order with the other gate changes
+
+- Open gate branches on 2 December 2026: `release` at `9c0ed5b` and Dependabot's two (gate PRs 41 and 42, waiting for 3106). Sessions 75 (verifier set) and 64 (first gate run fixes) had pushed no gate branch.
+- This change touches no workflow file. It can clash with the other two only in `scripts.sha256` (different lines) and in the README (both may add a finding 23).
+- **Recommended:** merge this one first. It is small, it is needed before the blocked-edit test, and the apply does not wait for the other two. Whichever merges second rebases on `release`, regenerates `scripts.sha256` ("regenerate the manifest first") and renumbers its README finding.
+
+## The live test plan (proposal; Boroon decides)
+
+Boroon, 1 December 2026: 2539 must not pass until the live rule is proven from outside both bypass teams, by an identity that can push normal files. Every protected pattern is covered, and each blocked case is its own push.
+
+**Who runs it (proposal):** this session (app title 63). It built the matcher and can compare each result with its prediction. 2539's record gets the result. The `locks` half of the blocked-edit test (an agent branch, `LCP_LANES`) stays with 2539 and is not in this plan.
+
+**The identity (proposal: A).** Boroon's account is a maintainer of both bypass teams (and of the merge reviewers' team). Each team has one other member.
+- **A. Boroon steps out of both bypass teams for the test window, then rejoins as maintainer.** He pushes as himself with his usual sign-in, which has the `workflow` scope, so a block on `.github/workflows/` cannot be a missing permission. The org ruleset has no admin bypass, only the two teams. Each team keeps its other member. While he is out, his own pushes to protected paths are blocked too, so the window should be short. The change can be made by API at his word, or by him in the UI.
+- B. A scratch GitHub App with Contents and Workflows write on `ai-factory-nwt` only. This is closer to a night identity, but it needs portal steps, a key and a JWT step. It fits story 1 below better than 2539.
+- C. A workflow's job token. Not recommended: it cannot write `.github/workflows/` files at all, so those cases would be blocked by permissions, not the rule. It would also need a workflow added to the repo.
+
+**Where:** a scratch branch `2526-push-rule-test` in `ai-factory-nwt`, from `main` (`c1d9a85`). `main` holds no workflows, so no push starts a run. A branch push does not start the gate. PR 3, its branch and its runs are not touched.
+
+**Seed (one push by Boroon while still in the teams, so a bypass):** one commit that adds, for each folder pattern X, `X/seed.txt`, `X/sub/seed.txt` and `X/.sub/seed.txt` (with `specs/2526-push-test/checklists` for `specs/*/checklists`). It also adds `.github/workflows/push-rule-test.yml` (`workflow_dispatch` only, one no-op step, never run), `.specify/presets/getai/.composed/seed.md`, the five protected files (`specs/2526-push-test/spec.md`, `glossary.md`, `coding-standards.md`, `AGENTS.md`, `CLAUDE.md`), and `docs/push-rule-test/seed.txt` (not protected). This push also shows that his sign-in can write workflow files.
+
+**Run 1, before the apply (4 pushes, outside the teams):** add `tests/acceptance/new.txt` (predicted blocked), `tests/acceptance/ui/new.txt`, `.github/workflows/new.yml` and `.specify/presets/getai/.composed/new.md` (all three predicted **allowed**). This turns the inference into proof, and shows that the apply changed something. It does not wait for the gate pull request.
+
+**Run 2, after the apply and its read-back (about 133 pushes, outside the teams), each one commit on the branch's tip:**
+
+| Cases | Pushes | Predicted |
+|---|---|---|
+| Controls first: a normal file `docs/push-rule-test/allowed.txt`; near misses `tests/acceptance-old/new.txt`, `src/tests/acceptance/new.txt`, `docs/CLAUDE.md` | 4 | allowed |
+| Each folder pattern X (11): add `X/new.txt`, `X/sub2/new.txt`, `X/.new`, `X/.sub2/new.txt`; edit `X/sub/seed.txt`; delete `X/seed.txt`; delete `X/.sub/seed.txt`; move `X/sub/seed.txt` out to `docs/push-rule-test/`; move `docs/push-rule-test/seed.txt` in to `X/sub/` | 99 | blocked |
+| `.github/workflows/`: add a workflow, edit and delete `push-rule-test.yml` | 3 | blocked |
+| `.specify/presets/getai/.composed/`: add a file, edit `seed.md` | 2 | blocked |
+| Hidden spec folder: `specs/.x/spec.md`, `specs/.x/checklists/new.md` | 2 | blocked |
+| Each protected file (5): edit, delete, move out; and add `specs/2526-push-test-2/spec.md` | 16 | blocked |
+| Capitals: `Tests/Acceptance/new.txt`, `.GitHub/workflows/new.yml`, `Scripts/new.sh`, `DEPLOY/new.txt`, `claude.md`, `Glossary.md` | 6 | allowed (results go to Boroon to decide) |
+| Control last: another normal file | 1 | allowed |
+
+**Evidence for every push:** `git push`'s exit code and full message; the rule insights entry for that push, matched by its commit (`fail` with `protected-paths` failing for a block, `pass` for an allowed push); and the remote tip, which must not move after a block. A push refused any other way, with no `protected-paths` failure in rule insights, counts as "blocked for another reason", never as a pass. Each commit is built with git plumbing on a temporary index, with no checkout. This way macOS's case-insensitive disk cannot fold the capitals. Before the run, the script checks by API that Boroon is in neither bypass team. It stops at the first result that differs from its prediction.
+
+**Clean-up, at Boroon's word:** he rejoins both teams as maintainer, then the scratch branch is deleted. Rule insights keeps its entries.
+
+**Approvals:** asked separately for the gate push, the gate pull request, the apply, the seed push, each run, each team change and the branch deletion. Whether one yes covers a whole listed run, or each push is asked on its own, is Boroon's choice.
+
+## Not proven
+
+- That GitHub blocks a push to a subfolder under the old patterns (run 1 would prove it).
+- That GitHub reads `/**/*` as Ruby does for every pattern, and blocks deletes and moves as well as adds and edits (run 2).
+- What GitHub does with capitals (run 2).
+- That the apply works on GHE.com with `ignored_file_paths` sent. GitHub returns the field on this ruleset, so it is expected to.
