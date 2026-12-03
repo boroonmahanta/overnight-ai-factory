@@ -2,7 +2,7 @@
 
 Session 76, 1 to 2 December 2026, on the laptop. App title "63. Stage 1 - Fix - Protected paths in subfolders (2526)".
 
-**Status (3 December 2026):** **the gap is proven live** (run 1, below). The fix, **gate PR 44** (https://getai.ghe.com/GetAI-IP/factory-gates/pull/44), was **merged by Boroon** (`release` at `aaa139f`) and **applied live at his word** with `--only protected-paths`. **Run 2 proved the fixed rule live** from outside both bypass teams, for every protected pattern: 128 blocked cases, each its own push and each blocked by `protected-paths`, and 5 normal pushes allowed. **GitHub ignores case:** all 6 capital-letter variants were blocked too. **Boroon chose to make `locks` ignore case as well** ("Yes, both ignore case"). That change is built and tested on the local gate branch `gate-2526-ignore-case` (`1dedcad`, from `release` at `ffffb94`), not pushed: its pull request waits until session 61 reports its new gate run (his word). **The scratch branch is deleted** (3 December).
+**Status (3 December 2026):** **the gap is proven live** (run 1, below). The fix, **gate PR 44** (https://getai.ghe.com/GetAI-IP/factory-gates/pull/44), was **merged by Boroon** (`release` at `aaa139f`) and **applied live at his word** with `--only protected-paths`. **Run 2 proved the fixed rule live** from outside both bypass teams, for every protected pattern: 128 blocked cases, each its own push and each blocked by `protected-paths`, and 5 normal pushes allowed. **GitHub ignores case:** all 6 capital-letter variants were blocked too. **Boroon chose to make `locks` ignore case as well** ("Yes, both ignore case"). That change is **gate PR 46** (https://getai.ghe.com/GetAI-IP/factory-gates/pull/46), **merged by Boroon** on 3 December (`release` at `1a90e08`, read back clean). **The scratch branch is deleted** (3 December), and 2526's ADO description is corrected (its state waits on Boroon).
 
 ## Run 2 (3 December 2026, 11:32 to 11:36 UTC+11, at Boroon's word)
 
@@ -24,7 +24,7 @@ Before it, the three sessions that work on `ai-factory-nwt` (61, 62 and 64) were
 - **(a) Make `locks` case-insensitive too, and teach `github_fnmatch` the same (recommended).** Both locks then agree and fail closed. Add capital samples to the parity check, and correct the README. A small gate pull request. CODEOWNERS matching on GitHub is not tested for case.
 - (b) Leave `locks` case sensitive, and only correct `github_fnmatch` and the README. The push rule alone then guards capital variants.
 
-**The case change, built (3 December 2026), not pushed.** Local gate branch `gate-2526-ignore-case`, commit `1dedcad`, from `release` at `ffffb94`. A bundle copy is in the laptop's shared notes folder.
+**The case change: gate PR 46, merged (3 December 2026).** Branch `gate-2526-ignore-case`, commit `1dedcad`, from `release` at `ffffb94`.
 - `locks` matches with `re.IGNORECASE`, through one function (`protected_matcher` in `check_protected_paths.py`) that the parity check uses too.
 - `github_fnmatch` folds A to Z only, as Ruby's `FNM_CASEFOLD` does. Checked on Ruby 2.6.10: an accented e does not match its capital, and `s` does not match the long s (U+017F). Python folds more letters, so `locks` may block more than GitHub, never less.
 - The parity check runs every sample as written, in capitals, in small letters and capitalised. So either lock going back to case sensitive fails `make_rulesets.py check`.
@@ -33,7 +33,7 @@ Before it, the three sessions that work on `ai-factory-nwt` (61, 62 and 64) were
 - Hashed files changed: `lcp/check_protected_paths.py` and `lcp/make_rulesets.py`. `scripts.sha256` is regenerated, 128 files, and equals a fresh `manifest.py make`.
 - **Checks:** 917 tests pass (907 on `release` plus 10 new), 4 skipped by design, with the live Ruby cross-check. The manifest, hash and rulesets checks are clean. **Broken on purpose 13 ways, each caught** by a test that checks what it broke, and the unbroken copy passed.
 - **Not changed, on purpose:** the Merge Danger floor and the CODEOWNERS check still match case sensitively (`glob_to_regex` is unchanged). GitHub documents CODEOWNERS paths as case sensitive, so a capital-letter path has no code owner.
-- **Next, at Boroon's word, each asked separately:** push the branch, then open its gate pull request, once session 61 reports its new gate run. Never merge, and nothing goes into `release` by this session.
+- **Then, each at Boroon's word and asked separately** (after he said no gate run was going and Northwind's pull request 3 was merged): the branch was pushed, with no "bypassed rule" line, and **gate PR 46** opened. `self-test` passed (run 43255931, 1 min 21 s) and showed as required. **Boroon merged it** (03:25 UTC, `release` at `1a90e08`). **Read back in a fresh clone:** the tree is the same as the tested head, 917 tests pass (4 skipped by design), and the manifest, hash (128 files) and rulesets checks are clean.
 
 The raw evidence for all 133 pushes is in `live-evidence.jsonl` in the laptop's shared notes folder.
 
