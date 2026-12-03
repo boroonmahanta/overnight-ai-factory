@@ -74,9 +74,9 @@ Start each one only when what it needs is done. The next week is below it, then 
 | Day | Laptop A (gate) | Laptop B (tenant, Azure) | Documents or cloud |
 |---|---|---|---|
 | Mon 30 | 2520 (**on hold**, counts as passed), 2529 (**done**), then 2521 (**applied**; gate PRs 38 and 39 **merged**) | 3060's storage (**done**; gate PR 37 **merged**) | 2548, on the laptop (**done**: all 20 reviewed, from extracts) |
-| Tue 1 | The Copilot step fixes from spike 0.6 (**done Mon 30**: gate PR 40, **merged**, `release` at `9c0ed5b`). After they merge, the verifier set (its own gate PR, under 2539; merged before Thursday's rerun). **Built Tue 1 to Thu 3** (Session 75): gate branch `gate-2539-verifier-set`, rebased onto gate PR 43 on Thu 3, not yet a pull request | DG9 (2546): the spec, locked scenarios and UI tests | 2548 batch 2 (not needed) |
+| Tue 1 | The Copilot step fixes from spike 0.6 (**done Mon 30**: gate PR 40, **merged**, `release` at `9c0ed5b`). After they merge, the verifier set (its own gate PR, under 2539; merged before Thursday's rerun). **Built Tue 1 to Thu 3** (Session 75): gate PR 45, rebased onto gate PRs 43 and 44, **merged Thu 3** at Boroon's word (`release` at `ffffb94`) | DG9 (2546): the spec, locked scenarios and UI tests | 2548 batch 2 (not needed) |
 | Wed 2 | DG9 finished; the first gate run | After that run installs Northwind, Boroon gives the test user "Northwind Orders User" | 2548 batch 3 (not needed) |
-| Thu 3 | Fix what the first run finds; run again. 2521's last three tasks (2526, 2527, 2528) are due. The verifier set's gate PR, once Boroon says to open it and merges it, before the rerun. **AC-4 cannot be shown in the app**, so Boroon chooses how to handle it before the rerun (Session 75) | | |
+| Thu 3 | Fix what the first run finds; run again. 2521's last three tasks (2526, 2527, 2528) are due. The verifier set's gate PR: **gate PR 45, merged Thu 3** at Boroon's word, before the rerun (Session 75). AC-4 is out of Northwind's spec (Boroon, Thu 3) | | |
 | Fri 4 | **2539, the exit test** | | |
 
 Then: 2432 and 2427 on Mon 7 Dec, 2465 on Tue 8, 3106 on Wed 9 and 2455 on Thu 10. Stage 2 still starts Mon 11 Jan.
