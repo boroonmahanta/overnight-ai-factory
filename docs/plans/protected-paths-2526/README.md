@@ -2,13 +2,13 @@
 
 Session 76, 1 to 2 December 2026, on the laptop. App title "63. Stage 1 - Fix - Protected paths in subfolders (2526)".
 
-**Status (3 December 2026):** **the gap is proven live** (run 1, below). The gate fix is **gate PR 44**, https://getai.ghe.com/GetAI-IP/factory-gates/pull/44, open, with `self-test` green (run 43160271). It waits for Boroon to merge. Then come the apply with `--only protected-paths` and run 2, each at his word. The live ruleset is not changed yet.
+**Status (3 December 2026):** **the gap is proven live** (run 1, below). The gate fix is **gate PR 44**, https://getai.ghe.com/GetAI-IP/factory-gates/pull/44, open, rebased onto gate PR 43 (`b264de4`), with `self-test` green (run 43169826). It waits for Boroon to merge. Then come the apply with `--only protected-paths` and run 2, each at his word. The live ruleset is not changed yet.
 
 ## Live results so far (3 December 2026, each step at Boroon's word)
 
 | Step | What happened | Rule insights |
 |---|---|---|
-| Gate push and PR | `gate-2526-protected-paths-subfolders` (`6620cf9`) pushed, no "bypassed rule" line; gate PR 44 opened; `self-test` green | |
+| Gate push and PR | `gate-2526-protected-paths-subfolders` (`6620cf9`) pushed, no "bypassed rule" line; gate PR 44 opened; `self-test` green. Rebased to `b264de4` after gate PR 43 merged | |
 | Seed push, Boroon in both teams | Branch `2526-push-rule-test` made from `main` (`c1d9a85`) at `9607ccc`, 41 files. Let through: "Bypassed rule violations ... Found 16 violations". **Ruby with both flags predicts exactly 16** for the old patterns, and 40 for `/**/*` | 8516136 `bypass` |
 | Boroon removed from both bypass teams by API | Read back: in neither. Each team kept its other member | |
 | Run 1: add `tests/acceptance/run1-direct.txt` | **Blocked**: "GH013: Repository rule violations ... File path is restricted ... Found 1 violation". Tip unchanged | 8516211 `fail`, `protected-paths` `fail` |
@@ -53,7 +53,7 @@ This is strong evidence, not proof. The proof is a blocked push from outside bot
 
 Boroon's word, 1 December 2026: "where a pattern sent to GitHub ends in /**, end it in /**/* instead ... Keep one list of protected paths in the gate." No better fix was found. `/**/*` is GitHub's own documented form.
 
-Local branch `gate-2526-protected-paths-subfolders`, commit `6620cf9`, from `release` at `9c0ed5b`. A copy is in the laptop's shared notes folder as `gate-2526-protected-paths-subfolders.bundle`.
+Branch `gate-2526-protected-paths-subfolders`, first commit `6620cf9` from `release` at `9c0ed5b`, now `b264de4`, rebased onto `05014e6` (see "Merge order"). A copy is in the laptop's shared notes folder as `gate-2526-protected-paths-subfolders.bundle`.
 
 - **One list, unchanged:** `PROTECTED_PATHS` in `check_protected_paths.py` is not touched, so `locks`, CODEOWNERS and `danger-rules.yml` read it as before. `make_rulesets.py` changes the form only when it writes the push ruleset (`github_form`). It refuses a `**` anywhere but the end, and `?`, `[`, `{` or `\`, so a new kind of pattern needs code and tests first.
 - **A parity check:** `make_rulesets.py check` now runs the sent patterns through a copy of Ruby's matcher (`github_fnmatch`, both flags), and the list through the gate's matcher. It uses the same samples for every pattern: a file directly in the folder, one deeper, a hidden file, a file in a hidden folder, one in a hidden folder deeper down, a hidden name for a `*` folder, and near misses. It fails if the two differ, and on GitHub's limits. The old test that should have caught the gap checked the ruleset with the gate's own matcher.
@@ -73,7 +73,8 @@ Local branch `gate-2526-protected-paths-subfolders`, commit `6620cf9`, from `rel
 
 - Open gate branches on 2 December 2026: `release` at `9c0ed5b` and Dependabot's two (gate PRs 41 and 42, waiting for 3106). Sessions 75 (verifier set) and 64 (first gate run fixes) had pushed no gate branch.
 - This change touches no workflow file. It can clash with the other two only in `scripts.sha256` (different lines) and in the README (both may add a finding 23).
-- **Recommended:** merge this one first. It is small, it is needed before the blocked-edit test, and the apply does not wait for the other two. Whichever merges second rebases on `release`, regenerates `scripts.sha256` ("regenerate the manifest first") and renumbers its README finding.
+- This session recommended merging this one first. **Boroon chose otherwise:** gate PR 43 (Session 77's first gate run fixes) merges before the other gate changes (his word, 2 December 2026, as Session 77 reported it). It merged on 3 December (`release` at `05014e6`, with README findings 23 and 24).
+- **So PR 44 was rebased locally onto `05014e6`** (`b264de4`, 3 December). The only conflict was the README findings list, and this change's finding is now 25. `scripts.sha256` merged cleanly and equals a fresh `manifest.py make`. 843 tests pass (815 on `release` plus 28 new), 4 skipped by design, and the manifest, hash and rulesets checks are clean. At Boroon's word (two separate questions, 3 December), the rebase was pushed to PR 44 with `--force-with-lease`, replacing `6620cf9` with no "bypassed rule" line. PR 44's description was then updated to say it is rebased, its finding is 25, and run 1 proved the gap.
 
 ## The live test plan (proposal; Boroon decides)
 

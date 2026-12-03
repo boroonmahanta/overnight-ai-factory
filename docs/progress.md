@@ -171,6 +171,7 @@ Done:
   - **Boroon removed from both bypass teams by API**, then **run 1 (4 pushes)**, all as predicted. A file directly in `tests/acceptance/` was **blocked** (GH013, rule insights 8516211 `fail` from `protected-paths`). `tests/acceptance/ui/`, `.github/workflows/` and `.specify/presets/getai/.composed/` were **allowed** (8516216, 8516221, 8516231 `pass`). **So the gap is proven live from outside both bypass teams.** Then he was added back to both as maintainer, and it was read back.
   - The block message offers a link to request a bypass. Recorded for story 1, and nothing was requested.
   - `main`, the PR 3 branch and the ruleset did not change. The raw evidence is `live-evidence.jsonl` in the shared notes folder. `push_rule_test.py` (the runner, tested offline first) is in the plan folder.
+  - **Gate PR 43 merged first** (Session 77's first gate run fixes; Boroon chose that order, as Session 77 reported). `release` is at `05014e6`. PR 44 was rebased onto it locally (`b264de4`). The only conflict was the README findings list, so this change is now finding 25. The manifest was unchanged by the rebase. 843 tests pass and all 30 breaks are caught. At his word (two separate questions), the rebase was pushed with `--force-with-lease` and PR 44's description updated.
 
 Decisions (Boroon, 1 December 2026, in one message):
 1. "I approve preparing the fix: where a pattern sent to GitHub ends in /**, end it in /**/* instead. Confirm the evidence first, and tell me if you find a better fix. Keep one list of protected paths in the gate." No better fix was found.
@@ -185,7 +186,7 @@ Also: he declined opening `getai.ghe.com` in the built-in browser. A permission 
 Files changed: `docs/plans/protected-paths-2526/` (new: `README.md`, `story-drafts.md`, `push_rule_test.py`), `docs/progress.md`, `CLAUDE.md` (a map row), `docs/plans/schedule.md` (2521's row). In `factory-gates`, the branch and gate PR 44. In `ai-factory-nwt`, the scratch branch `2526-push-rule-test` only. In `AI-Business-Solutions`, Boroon's membership of the two bypass teams, removed and restored. No ruleset, ADO state or date, Azure or Dataverse change. ADO: time and tokens in 2521's body.
 
 Open items, all for Boroon:
-- **Merge gate PR 44** (it changes three hashed files, and `scripts.sha256` changed with it and `self-test` is green). If `gate-2539-first-run-fixes` merges first, PR 44 is rebased and its manifest regenerated before it merges. Both add a README finding 23.
+- **Merge gate PR 44**: `self-test` is green on `b264de4` (run 43169826), and it is mergeable. It changes three hashed files, and `scripts.sha256` changed with it. It is already rebased onto gate PR 43.
 - After the merge: the apply with `--only protected-paths`, then run 2 (about 133 pushes, with him out of both teams again). Each is a separate yes. Then the capitals' results go to him to decide, and the scratch branch is deleted at his word.
 - Review the three story drafts. Correct 2526's description in ADO ("never less" is wrong) at his word.
 
