@@ -250,7 +250,7 @@ Open items, all for Boroon:
 - **AC-4:** choose one of the three options above. Session 75 is asking too, so one answer is enough.
 - **Do not merge pull request 3** until the verifier has run on it.
 - **First: start "64. Stage 1 - Fix - First gate run fixes (2539)".** Every gate run will stop at the SARIF upload until it is fixed. Northwind's first install can then include `--activate-plugins`. After the fix merges, Boroon decides about the rerun. Session 74 does not rerun anything.
-- After a later run installs Northwind, give the test user "Northwind Orders User" (exit test item 6). Not yet.
+- **Now:** give the test user "Northwind Orders User" (exit test item 6). Run 43168866 installed Northwind on 3 December. Then decide when to run again.
 - Decide about the ruleset gap (2526) before 2539's blocked-edit test. The fix has its own proposed session.
 - 2546 will probably miss its Wed 2 Dec date. DG9 is done only when its tests pass in `factory-test`. Before that, the upload fix must merge, a run must install Northwind, and the test user must get its role. A run after that can test the UI. The accessibility test comes later still.
 
@@ -260,11 +260,33 @@ Open items, all for Boroon:
 - **Boroon's answers, 3 December, asked together:** "Yes, confirmed" (the spec without AC-4, his ticks still standing) and "Yes, push it" (the push, and the new title and text for pull request 3). Commit `9b8025d` adds "Confirmed shared understanding: Boroon, 2026-12-03" in a new Clarifications session.
 - **Checked offline first,** against `release` at `05014e6`: all 21 steps pass on `2ea1f13` and on `9b8025d`, and the UI tests type-check and list. The pre-floor is 10 (77 protected paths), with two verifiers and 0 export findings.
 - **The push, 10:23 (UTC+11):** from `58555ef` to `9b8025d`, by name, with the pull request's state, the remote head and the commit checked in the same command. GitHub printed "Bypassed rule violations" and listed **3**: the deleted scenario, and the spec once for each of the two commits. It did not list the edited `tests/acceptance/api/api-order-number-01.yaml`. That is a second, separate sign of the subfolder gap (2526). Pull request 3 is now titled "Northwind orders: the first spec and three locked tests (ADO 2546)", with the new text.
-- **The second gate run,** 43168866, started at 10:23:30, five seconds after the push: https://getai.ghe.com/AI-Business-Solutions/ai-factory-nwt/actions/runs/43168866.
+- **The second gate run, 43168866, 10:23:30 to 10:37:53 (UTC+11): it failed at the UI tests, as expected. Northwind is now installed in `factory-test`.** https://getai.ghe.com/AI-Business-Solutions/ai-factory-nwt/actions/runs/43168866. Attempt 1, with the gate at `05014e6`. Boroon asked for this report ("report on run 43168866 but don't push, don't rerun, and don't merge pull request 3"). Nothing was pushed, rerun, cancelled or merged.
+
+| Check name on GitHub | Result |
+|---|---|
+| `lcp-gate / map lane` | Passed, 8 s |
+| `lcp-gate / protected paths and locked scenarios` | Passed, 9 s (the spec check too) |
+| `lcp-gate / generators, drift and pack (PR code, no credentials)` | Passed, 30 s |
+| `lcp-gate / trusted manifest check, export-diff plan and lints (no Dataverse credentials)` | Passed, 11 s |
+| `lcp-gate / import into Test, locked and held-out scenarios, evaluator` | **Failed, 13 min 29 s, at the UI tests** |
+| `lcp-gate / merge danger (deterministic floor, review agent may only raise)` | Skipped |
+
+- **Worked, mostly for the first time:**
+  - The sign-ins worked again, and the checker found nothing (35 s).
+  - **Northwind's first install into `factory-test`:** `solution_in_test.py` chose `install`, and the managed import with `--activate-plugins` took 7 min 25 s. It stays there.
+  - **AC-2's test passed** (`api-order-number-01`, 2.2 s), and it deleted the order it made. This is `run_workflow.py`'s first live run against Dataverse.
+  - **The app lookup worked:** `app_in_test.py` found `nwind_NorthwindOrdersModeldriven`, active and managed. Test's ID for it is in the run's evidence, not here.
+  - **The test user's certificate sign-in passed** in the gate (45 s). The canvas sign-in was skipped, as the project has no canvas app.
+  - The storage state was deleted, and 27 evidence files reached Blob, under `nwt/gate/nwt-20261202-none-lcp_evaluator-1/43168866-1/`. GitHub keeps its copy until 2 March 2027 (90 days).
+- **Failed: both UI tests** (`ui-order-form-01` and `ui-order-grid-01`), each on its first try and on its retry. The screenshots show Dynamics 365's error page: "You don't have permissions to these records or something may be wrong with the site map." The app never opened. `ui-order-grid-01` then failed with `$P_CRM is not defined`, because it called `Xrm.WebApi` on that error page. The test user has Basic User only, and the app is shared with "Northwind Orders User" (and the two admin roles). So **the test user's missing role is the likely cause** [inference, as expected]. Whether the tests' own steps work is still untested.
+- **Not reached:** the pre-floor, the verifiers and `danger`. No AI session started, so no AI credits were used.
+- **Next, for Boroon:** first, assign the role to the test user (`factory-test` README, step 7). Then decide when to run again, and whether to wait for the verifier set (Session 75). Session 77 says "Re-run all jobs" uses the `release` of that time. The next import will be an upgrade at the same version, which spike 0.10 found works.
 
 Next steps: done on 3 December: AC-4 moved out and the next run started (above). Before that, the plan was: the first gate run fixes and the verifier set (Session 75; Session 71 planned it), both merged in an order Boroon agrees, then a run at Boroon's word. After a run installs Northwind, the test user's role, then another run. 2526's ruleset gap needs a decision before 2539's blocked-edit test. 2539 is still Fri 4 Dec.
 
 Time and tokens (session `d39ee046`, up to the first gate run's result; measured before this commit; also in 2546's body): active time 0 h 49 min (gaps over 10 minutes not counted), from 01 Dec 11:20 to 01 Dec 16:44 (UTC+11). Tokens: 185,536 output; 40,829,369 processed in all, of which 39,116,836 were cache reads. From 1 local transcript. This includes the subagents that read web pages.
+
+Time and tokens (session `d39ee046`, the whole session up to the second gate run's report on 3 December; this replaces the line above, so do not add them; measured before the last commit; also in 2546's body): active time 1 h 33 min (gaps over 10 minutes not counted), from 01 Dec 11:20 to 03 Dec 11:11 (UTC+11). Tokens: 254,344 output; 76,152,983 processed in all, of which 73,487,827 were cache reads. From 1 local transcript. This includes the subagents that read web pages.
 
 ## Session 72, 2026-11-30 to 12-01, branch `claude/session-72-2539-copilot-step-fixes`
 

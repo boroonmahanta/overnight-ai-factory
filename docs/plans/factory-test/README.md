@@ -161,7 +161,7 @@ Boroon, 24 November 2026: the solution comes from Microsoft's page "Install Nort
   3. ran the gate's offline steps on it, from a worktree of `factory-gates` (findings 9 to 12);
   4. opened the source as pull request 1 in `ai-factory-nwt`, into `main`; **Boroon merged it on 25 November 2026**, and `integration` was made from `main` the same day;
   5. gate PR 29 in `factory-gates`: `projects/nwt/gate.json`, `projects/nwt/test.settings.json` (from `pac solution create-settings`; all lists empty) and the manifest check's new kinds; **Boroon merged it on 24 November 2026** (`release` read back: 659 tests, checks clean).
-- **Not imported into `factory-test`:** Northwind reaches Test only through the gate, as a managed import. The first gate run (1 December 2026, Session 74) failed at the SARIF upload, before the import, so it did not install Northwind.
+- **Not imported into `factory-test`:** Northwind reaches Test only through the gate, as a managed import. The first gate run (1 December 2026, Session 74) failed at the SARIF upload, before the import, so it did not install Northwind. **The second gate run installed it on 3 December 2026** (run 43168866, Session 74): managed, `NorthwindTraders` 1.0.0.6, with `--activate-plugins`, in 7 min 25 s, as the Test identity. The role is not assigned to the test user yet (section 1, step 7).
 - **Triage** (plan 4.5): when its workflow exists in `factory-gates`, Stage 2 or later.
 - **Spike 0.10 (2459, Wednesday 25 November)** needs to import into `factory-test`; if it runs from a scratch repo, that repo gets its own scratch credential on `getai-nwt-test`, deleted after the spike.
 
