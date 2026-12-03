@@ -322,7 +322,7 @@ Files changed: `CLAUDE.md` (the gate row), `docs/progress.md`, `docs/plans/sched
   - **8.2:** Playwright MCP is pinned by lockfile; `verifier_browser.py` is thin glue.
   - **B.3:** "Verifier finding without evidence" becomes the `NO_VERDICT` row.
   - **C.2:** the gate's agent file at `ffffb94`, word for word, after a short intro.
-  - **Appendix A's `verify-in-test`:** the install, the verifier step and the clean-up, with gate PR 40's lines for this job (Node `22.x`, no `COPILOT_OTEL_ENABLED`, one telemetry file per session, `--model` and `--disable-builtin-mcps`). Compared line by line, it matches `release` at `ffffb94` apart from comments, pins and the org names. One comment differs on purpose: two verifiers on one sign-in passed in run 43232961. `danger` is not changed (an open item).
+  - **Appendix A's `verify-in-test`:** the install, the verifier step and the clean-up, with gate PR 40's lines for this job (Node `22.x`, no `COPILOT_OTEL_ENABLED`, one telemetry file per session, `--model` and `--disable-builtin-mcps`). Compared line by line, it matches `release` at `ffffb94` apart from comments, pins and the org names; gate PR 46 (`release` at `1a90e08`, merged later the same day) does not change the workflow. One comment differs on purpose: two verifiers on one sign-in passed in run 43232961. `danger` is not changed (an open item).
   - **14.4:** a row, "The verifier set".
 - **`CLAUDE.md`:** the plan row, the gate row (the choices confirmed), the Appendix A row and the line table.
 - Not pushed, and no pull request: "Don't open the pull request until I say. 63's planning pull request goes first, then you update from main."
@@ -332,9 +332,11 @@ Open items, for Boroon:
 - Appendix A's `danger`: gate PR 40's lines and the team reader token.
 - The gate README's choices still say "to confirm": change in a later gate change.
 
-Next steps: once app title 63's planning pull request is merged, update this branch from `main`, then push and open its pull request at Boroon's word. After 63's case fix, Boroon will ask about 2539's leftovers: the `locks` half of the blocked-edit test, and the check names (2525). 2539 is still Fri 4 Dec.
+- **Then, at his word** ("PR 97 is merged. Update your branch from main now, keeping both sides of any conflicts ... open your planning pull request. Stop there and I'll merge it."): `main` at `e638e38` (Session 76's pull request 97, the case fix's records) was merged into this branch. One conflict, `CLAUDE.md`'s gate row, kept both sides. The branch was pushed and its planning pull request opened. Boroon merges it.
 
-Time and tokens (session `3e934b75`, measured before this commit, after the merge and read-back; also in comments on 2539): active time 2 h 03 min (gaps over 10 minutes not counted), from 01 Dec 14:44 to 03 Dec 11:36 (UTC+11). Tokens: 309,146 output; 77,082,871 processed in all, of which 74,767,477 were cache reads. From 1 local transcript.
+Next steps: Boroon merges this branch's planning pull request. After 63's case fix, Boroon will ask about 2539's leftovers: the `locks` half of the blocked-edit test, and the check names (2525). 2539 is still Fri 4 Dec.
+
+Time and tokens (session `3e934b75`, the whole session, up to the plan edits and the merge of `main`; this replaces the earlier line, so do not add them; measured before the last commit; also in a comment on 2539): active time 2 h 41 min (gaps over 10 minutes not counted), from 01 Dec 14:44 to 03 Dec 16:12 (UTC+11). Tokens: 373,669 output; 93,634,301 processed in all, of which 90,739,893 were cache reads. From 1 local transcript.
 
 ## Session 74, 2026-12-01 to 12-03, branch `claude/session-74-2546-northwind-pr-content`
 
