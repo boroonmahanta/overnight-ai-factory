@@ -21,6 +21,7 @@ Each push needs Boroon's word (one yes per listed run, 2 December 2026).
 Standard library only. Uses `git` and `gh` (signed in to getai.ghe.com).
 """
 import argparse
+import datetime
 import json
 import os
 import subprocess
@@ -198,10 +199,79 @@ def rule_suite(sha, timeout=90):
     return None
 
 
-def in_team(team):
-    login = json.loads(gh_api("user")[1])["login"]
+def me():
+    return json.loads(gh_api("user")[1])["login"]
+
+
+def membership(team, login):
     code, out = gh_api(f"orgs/{OWNER}/teams/{team}/memberships/{login}")
-    return code == 0 and json.loads(out).get("state") == "active"
+    return json.loads(out) if code == 0 else None
+
+
+def in_team(team):
+    found = membership(team, me())
+    return bool(found) and found.get("state") == "active"
+
+
+def gh_write(method, path, *fields):
+    args = ["gh", "api", "--hostname", HOST, "-X", method, path]
+    for field in fields:
+        args += ["-f", field]
+    result = subprocess.run(args, capture_output=True, text=True)
+    return result.returncode, (result.stdout + result.stderr).strip()
+
+
+def leave_teams():
+    """Take the pusher out of both bypass teams (Boroon's word for each run). Read back."""
+    login = me()
+    for team in BYPASS_TEAMS:
+        code, out = gh_write("DELETE", f"orgs/{OWNER}/teams/{team}/memberships/{login}")
+        if code:
+            raise RuntimeError(f"could not remove {login} from {team}: {out}")
+    still = [team for team in BYPASS_TEAMS if membership(team, login)]
+    if still:
+        raise RuntimeError(f"{login} is still in {still}")
+    print(f"teams: {login} removed from {', '.join(BYPASS_TEAMS)} (read back)")
+
+
+def rejoin_teams():
+    """Put the pusher back in both bypass teams as maintainer, whatever happened. Read back.
+    Returns the teams it could not restore."""
+    login = me()
+    failed = []
+    for team in BYPASS_TEAMS:
+        for _ in range(3):
+            gh_write("PUT", f"orgs/{OWNER}/teams/{team}/memberships/{login}", "role=maintainer")
+            found = membership(team, login)
+            if found and found.get("role") == "maintainer" and found.get("state") == "active":
+                break
+            time.sleep(5)
+        else:
+            failed.append(team)
+    if failed:
+        print(f"TEAMS NOT RESTORED: {failed}. Run, for each: gh api --hostname {HOST} -X PUT "
+              f"orgs/{OWNER}/teams/<team>/memberships/{login} -f role=maintainer")
+    else:
+        print(f"teams: {login} is maintainer of {', '.join(BYPASS_TEAMS)} again (read back)")
+    return failed
+
+
+def heads(repo, url):
+    out = git(repo, "ls-remote", "--heads", url)
+    return dict((ref, sha) for sha, ref in (line.split() for line in out.splitlines() if line))
+
+
+def pushes_since(start):
+    """Rule insights entries for this repo pushed at or after start, on any branch but the test branch."""
+    found = []
+    for page in range(1, 6):
+        code, out = gh_api(f"repos/{OWNER}/{REPO}/rulesets/rule-suites?time_period=day&per_page=100&page={page}")
+        rows = json.loads(out) if code == 0 else []
+        found += [s for s in rows if s.get("ref") != REF
+                  and datetime.datetime.fromisoformat(s["pushed_at"]) >= start]
+        if len(rows) < 100:
+            break
+    return found
 
 
 def outcome(rc, tip_before, tip_after, sha, suite):
@@ -226,8 +296,12 @@ def main(argv=None):
     parser.add_argument("--evidence", required=True)
     parser.add_argument("--yes", action="store_true")
     parser.add_argument("--offline-url")
+    parser.add_argument("--manage-teams", action="store_true",
+                        help="run1/run2 only: start in both bypass teams, leave them, run, and always rejoin")
     args = parser.parse_args(argv)
     repo, url, offline = args.repo_dir, args.offline_url or URL, bool(args.offline_url)
+    if args.manage_teams and (offline or args.run == "seed"):
+        raise SystemExit("--manage-teams is for run1 and run2 against GitHub only")
     cases = RUNS[args.run]()
 
     tip = remote_tip(repo, url)
@@ -242,10 +316,11 @@ def main(argv=None):
         raise SystemExit(f"{BRANCH} does not exist: seed it first")
     if not offline:
         teams = {team: in_team(team) for team in BYPASS_TEAMS}
-        want = args.run == "seed"
+        want = args.run == "seed" or args.manage_teams
         if any(v != want for v in teams.values()):
             raise SystemExit(f"bypass team membership is {teams}; {args.run} needs the pusher "
-                             f"{'in both' if want else 'in neither'}")
+                             f"{'in both' if want else 'in neither'}"
+                             f"{' (--manage-teams takes them out itself)' if args.manage_teams else ''}")
 
     print(f"{args.run}: {len(cases)} pushes to {REF} at {url}, from {tip[:7]}")
     for c in cases:
@@ -253,7 +328,32 @@ def main(argv=None):
     if not args.yes:
         print("Nothing sent. Add --yes to push.")
         return 2
+    if not args.manage_teams:
+        return run_cases(args, repo, url, offline, cases, tip)
 
+    before = heads(repo, url)
+    start = datetime.datetime.now(datetime.timezone.utc)
+    failed_teams = ["not attempted"]
+    rc = 1
+    try:
+        leave_teams()
+        rc = run_cases(args, repo, url, offline, cases, tip)
+    finally:
+        failed_teams = rejoin_teams()
+        after = heads(repo, url)
+        moved = {ref: (before.get(ref), sha) for ref, sha in after.items() if ref != REF and before.get(ref) != sha}
+        moved.update({ref: (sha, None) for ref, sha in before.items() if ref not in after})
+        others = pushes_since(start)
+        print(f"other branches changed during the run: {moved or 'none'}")
+        print(f"other pushes in rule insights during the run: "
+              f"{[(s['ref'], s['actor_name'], s['result'], s['pushed_at']) for s in others] or 'none'}")
+        with open(args.evidence, "a", encoding="utf-8") as log:
+            log.write(json.dumps({"run": args.run, "teams_not_restored": failed_teams, "other_branches_changed": moved,
+                                  "other_pushes": others, "start": start.isoformat()}) + "\n")
+    return 3 if failed_teams else rc
+
+
+def run_cases(args, repo, url, offline, cases, tip):
     surprises = 0
     with open(args.evidence, "a", encoding="utf-8") as log:
         for c in cases:
