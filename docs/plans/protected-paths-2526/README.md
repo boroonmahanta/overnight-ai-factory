@@ -2,7 +2,7 @@
 
 Session 76, 1 to 2 December 2026, on the laptop. App title "63. Stage 1 - Fix - Protected paths in subfolders (2526)".
 
-**Status (3 December 2026):** **the gap is proven live** (run 1, below). The fix, **gate PR 44** (https://getai.ghe.com/GetAI-IP/factory-gates/pull/44), was **merged by Boroon** (`release` at `aaa139f`) and **applied live at his word** with `--only protected-paths`. **Run 2 proved the fixed rule live** from outside both bypass teams, for every protected pattern: 128 blocked cases, each its own push and each blocked by `protected-paths`, and 5 normal pushes allowed. **GitHub ignores case:** all 6 capital-letter variants were blocked too. That is for Boroon to decide (below).
+**Status (3 December 2026):** **the gap is proven live** (run 1, below). The fix, **gate PR 44** (https://getai.ghe.com/GetAI-IP/factory-gates/pull/44), was **merged by Boroon** (`release` at `aaa139f`) and **applied live at his word** with `--only protected-paths`. **Run 2 proved the fixed rule live** from outside both bypass teams, for every protected pattern: 128 blocked cases, each its own push and each blocked by `protected-paths`, and 5 normal pushes allowed. **GitHub ignores case:** all 6 capital-letter variants were blocked too. **Boroon chose to make `locks` ignore case as well** ("Yes, both ignore case"). That change is built and tested on the local gate branch `gate-2526-ignore-case` (`1dedcad`, from `release` at `ffffb94`), not pushed: its pull request waits until session 61 reports its new gate run (his word). **The scratch branch is deleted** (3 December).
 
 ## Run 2 (3 December 2026, 11:32 to 11:36 UTC+11, at Boroon's word)
 
@@ -20,9 +20,20 @@ Before it, the three sessions that work on `ai-factory-nwt` (61, 62 and 64) were
 
 **Every one of the 128 blocks was the push rule's own:** git's exit code was not 0, GitHub's message was "GH013: Repository rule violations ... File path is restricted", the branch tip did not move, and rule insights shows `fail` from `protected-paths` and no other rule. No message mentions a missing permission, the `.github/workflows/` cases included. Boroon's sign-in has the `workflow` scope, and the seed push had written a workflow file with it. Moves count one violation, for the protected side.
 
-**Capitals (for Boroon to decide).** GitHub matches these paths without regard to case, as if Ruby's `FNM_CASEFOLD` were set. GitHub does not document this. So the push rule blocks more than `locks`, which is case sensitive. The gate's copy of GitHub's matcher (`github_fnmatch`) and the README's "Capitals" paragraph assume case sensitivity, so they are wrong on this point. It does no harm today, since the parity samples have no capitals. A capital-letter variant matters because a case-insensitive disk (macOS, Windows) checks `Tests/Acceptance/x` out into the same folder as `tests/acceptance/`. The options:
+**Capitals (decided by Boroon on 3 December 2026: option (a), "Yes, both ignore case").** GitHub matches these paths without regard to case, as if Ruby's `FNM_CASEFOLD` were set. GitHub does not document this. So the push rule blocks more than `locks`, which is case sensitive. The gate's copy of GitHub's matcher (`github_fnmatch`) and the README's "Capitals" paragraph assume case sensitivity, so they are wrong on this point. It does no harm today, since the parity samples have no capitals. A capital-letter variant matters because a case-insensitive disk (macOS, Windows) checks `Tests/Acceptance/x` out into the same folder as `tests/acceptance/`. The options:
 - **(a) Make `locks` case-insensitive too, and teach `github_fnmatch` the same (recommended).** Both locks then agree and fail closed. Add capital samples to the parity check, and correct the README. A small gate pull request. CODEOWNERS matching on GitHub is not tested for case.
 - (b) Leave `locks` case sensitive, and only correct `github_fnmatch` and the README. The push rule alone then guards capital variants.
+
+**The case change, built (3 December 2026), not pushed.** Local gate branch `gate-2526-ignore-case`, commit `1dedcad`, from `release` at `ffffb94`. A bundle copy is in the laptop's shared notes folder.
+- `locks` matches with `re.IGNORECASE`, through one function (`protected_matcher` in `check_protected_paths.py`) that the parity check uses too.
+- `github_fnmatch` folds A to Z only, as Ruby's `FNM_CASEFOLD` does. Checked on Ruby 2.6.10: an accented e does not match its capital, and `s` does not match the long s (U+017F). Python folds more letters, so `locks` may block more than GitHub, never less.
+- The parity check runs every sample as written, in capitals, in small letters and capitalised. So either lock going back to case sensitive fails `make_rulesets.py check`.
+- Ruby's recorded answers were recorded again with `FNM_CASEFOLD`: 3 of the 270 changed, all of them capitals, and 8 rows were added (run 2's capitals, and letters outside A to Z).
+- The patterns sent do not change, so `protected-paths.json` and the live ruleset stay as they are, and no apply is needed.
+- Hashed files changed: `lcp/check_protected_paths.py` and `lcp/make_rulesets.py`. `scripts.sha256` is regenerated, 128 files, and equals a fresh `manifest.py make`.
+- **Checks:** 917 tests pass (907 on `release` plus 10 new), 4 skipped by design, with the live Ruby cross-check. The manifest, hash and rulesets checks are clean. **Broken on purpose 13 ways, each caught** by a test that checks what it broke, and the unbroken copy passed.
+- **Not changed, on purpose:** the Merge Danger floor and the CODEOWNERS check still match case sensitively (`glob_to_regex` is unchanged). GitHub documents CODEOWNERS paths as case sensitive, so a capital-letter path has no code owner.
+- **Next, at Boroon's word, each asked separately:** push the branch, then open its gate pull request, once session 61 reports its new gate run. Never merge, and nothing goes into `release` by this session.
 
 The raw evidence for all 133 pushes is in `live-evidence.jsonl` in the laptop's shared notes folder.
 
@@ -132,7 +143,7 @@ Boroon, 1 December 2026: 2539 must not pass until the live rule is proven from o
 
 **Evidence for every push:** `git push`'s exit code and full message; the rule insights entry for that push, matched by its commit (`fail` with `protected-paths` failing for a block, `pass` for an allowed push); and the remote tip, which must not move after a block. A push refused any other way, with no `protected-paths` failure in rule insights, counts as "blocked for another reason", never as a pass. Each commit is built with git plumbing on a temporary index, with no checkout. This way macOS's case-insensitive disk cannot fold the capitals. Before the run, the script checks by API that Boroon is in neither bypass team. It stops at the first result that differs from its prediction.
 
-**Clean-up, at Boroon's word:** he rejoins both teams as maintainer, then the scratch branch is deleted. Rule insights keeps its entries.
+**Clean-up, at Boroon's word:** he rejoins both teams as maintainer, then the scratch branch is deleted. Rule insights keeps its entries. **Done:** he was added back after each run, and the branch was deleted on 3 December, after attempt 2 of session 61's gate run (checked first: at `539ba51`, no pull request from it; `DELETE` gave HTTP 204; the other branches did not move).
 
 **Decided by Boroon (2 December 2026):** the identity is A (he steps out of both bypass teams for each run); this session runs the tests; one yes covers a whole listed run. Each of these is still asked separately: the gate push, the gate pull request, the apply, the seed push, each run, each team change and the branch deletion.
 
@@ -142,7 +153,7 @@ Boroon, 1 December 2026: 2539 must not pass until the live rule is proven from o
 
 - ~~That GitHub blocks a push to a subfolder under the old patterns~~: proven not to, by run 1 (3 December 2026).
 - ~~That GitHub reads `/**/*` as Ruby does for every pattern, and blocks deletes and moves as well as adds and edits~~: proven by run 2. ~~What GitHub does with capitals~~: it blocks them (run 2).
-- Still open: CODEOWNERS matching for capital-letter paths, and the `locks` half of 2539's blocked-edit test (an agent branch).
+- Still open: CODEOWNERS matching for capital-letter paths (GitHub documents it as case sensitive; not tested live), the Merge Danger floor for them, and the `locks` half of 2539's blocked-edit test (an agent branch).
 - Earlier list, kept for the record:
 - That GitHub reads `/**/*` as Ruby does for every pattern, and blocks deletes and moves as well as adds and edits (run 2).
 - What GitHub does with capitals (run 2).
