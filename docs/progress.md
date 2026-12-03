@@ -250,7 +250,7 @@ Open items, all for Boroon:
 - **AC-4:** choose one of the three options above. Session 75 is asking too, so one answer is enough.
 - **Do not merge pull request 3** until the verifier has run on it.
 - **First: start "64. Stage 1 - Fix - First gate run fixes (2539)".** Every gate run will stop at the SARIF upload until it is fixed. Northwind's first install can then include `--activate-plugins`. After the fix merges, Boroon decides about the rerun. Session 74 does not rerun anything.
-- **Rerun, at Boroon's word ("Re-run all jobs" on run 43168866; "Never use 'Re-run failed jobs'"):** sent on 3 December at 11:42:12 (UTC+11) through GitHub's endpoint for re-running every job (`POST .../actions/runs/43168866/rerun`, HTTP 201), after checking that attempt 1 was complete and pull request 3 was still at `9b8025d`. **Attempt 2 uses `release` at `ffffb94`**, the newest gate. Since attempt 1, gate PR 44 (protected paths in subfolders) and gate PR 45 (the verifier set) had merged. So a rerun of all jobs does pick up the new `release`, as Session 77 said. Its result goes here once it is read.
+- **Rerun, at Boroon's word ("Re-run all jobs" on run 43168866; "Never use 'Re-run failed jobs'"):** sent on 3 December at 11:42:12 (UTC+11) through GitHub's endpoint for re-running every job (`POST .../actions/runs/43168866/rerun`, HTTP 201), after checking that attempt 1 was complete and pull request 3 was still at `9b8025d`. **Attempt 2 uses `release` at `ffffb94`**, the newest gate. Since attempt 1, gate PR 44 (protected paths in subfolders) and gate PR 45 (the verifier set) had merged. So a rerun of all jobs does pick up the new `release`, as Session 77 said. Its result is in the 3 December section below.
 - **Done:** the test user has "Northwind Orders User" (exit test item 6). Boroon assigned it on 3 December 2026, after run 43168866, with `pac admin assign-user` (pac reported "Successfully assigned"; not read back by the Web API). Next: decide when to run again. Use "Re-run all jobs", and wait for the verifier set if the verifiers should run.
 - Decide about the ruleset gap (2526) before 2539's blocked-edit test. The fix has its own proposed session.
 - 2546 will probably miss its Wed 2 Dec date. DG9 is done only when its tests pass in `factory-test`. Before that, the upload fix must merge, a run must install Northwind, and the test user must get its role. A run after that can test the UI. The accessibility test comes later still.
@@ -282,12 +282,35 @@ Open items, all for Boroon:
 - **Failed: both UI tests** (`ui-order-form-01` and `ui-order-grid-01`), each on its first try and on its retry. The screenshots show Dynamics 365's error page: "You don't have permissions to these records or something may be wrong with the site map." The app never opened. `ui-order-grid-01` then failed with `$P_CRM is not defined`, because it called `Xrm.WebApi` on that error page. The test user has Basic User only, and the app is shared with "Northwind Orders User" (and the two admin roles). So **the test user's missing role is the likely cause** [inference, as expected]. Whether the tests' own steps work is still untested.
 - **Not reached:** the pre-floor, the verifiers and `danger`. No AI session started, so no AI credits were used.
 - **Then:** Boroon assigned it on 3 December 2026, after run 43168866, with `pac admin assign-user` (pac reported "Successfully assigned"; not read back by the Web API). So the next run can test the UI. Still for Boroon: Then decide when to run again, and whether to wait for the verifier set (Session 75). Session 77 says "Re-run all jobs" uses the `release` of that time. The next import will be an upgrade at the same version, which spike 0.10 found works.
+- **Attempt 2 of run 43168866, 11:42:12 to 11:53:42 (UTC+11), with `release` at `ffffb94`: AC-2 and AC-3 passed. AC-1's UI test failed, because it looks for the Save command by a name that is too short.** Boroon asked for "Re-run all jobs" and then for this report ("Check the run"). Nothing was pushed, rerun again, cancelled or merged.
+
+| Check name on GitHub | Result |
+|---|---|
+| `lcp-gate / map lane` | Passed, 7 s |
+| `lcp-gate / protected paths and locked scenarios` | Passed, 8 s |
+| `lcp-gate / generators, drift and pack (PR code, no credentials)` | Passed, 26 s |
+| `lcp-gate / trusted manifest check, export-diff plan and lints (no Dataverse credentials)` | Passed, 10 s |
+| `lcp-gate / import into Test, locked and held-out scenarios, evaluator` | **Failed, 9 min 12 s, at AC-1's UI test** |
+| `lcp-gate / merge danger (deterministic floor, review agent may only raise)` | Skipped |
+
+- **Worked:**
+  - The checker found nothing again (35 s).
+  - **The first upgrade:** `solution_in_test.py` chose `upgrade`, from 1.0.0.6 to the same version, and the import took 1 min 31 s.
+  - **AC-2 passed again** (1.6 s), and deleted its order.
+  - The test user's certificate sign-in passed (34 s). Entra went to the certificate by itself.
+  - **AC-3 passed, the first UI test to pass in the gate** (`ui-order-grid-01`, 37 s). As the test user, it opened the app, searched the Orders list for a made-up order number, saw only that order and opened it. So the role Boroon assigned works.
+  - No trace was found in the evidence. 19 files reached Blob, under `nwt/gate/nwt-20261203-none-lcp_evaluator-2/43168866-2/`.
+- **Failed: AC-1** (`ui-order-form-01`), on its first try and on its retry. Each time the test typed the order number and notes, and the form's data held both. It then waited 60 s for a command named exactly "Save (CTRL+S)" and stopped. The page's snapshot shows the command's full name is "Save (CTRL+S) Save this Order.". Its description is part of its name, so an exact match on "Save (CTRL+S)" never finds it. **This answers the spec's open question,** and it is a fault in the test, not in Northwind. The order was never saved, so no row was left [inference].
+- **Not reached:** the held-out set, the pre-floor, the verifiers and `danger`. No AI session started, so no AI credits were used. **The verifiers have still not run on pull request 3.**
+- **The fix (not made; it needs Boroon's word to push):** in `ui-order-form-01.spec.ts`, look for "Save (CTRL+S) Save this Order." (line 52), and drop the header's "not run yet" note. In the spec, answer the open question and remove "(not confirmed yet, see Open questions)" from the testability contract. The push starts a new run.
 
 Next steps: done on 3 December: AC-4 moved out and the next run started (above). Before that, the plan was: the first gate run fixes and the verifier set (Session 75; Session 71 planned it), both merged in an order Boroon agrees, then a run at Boroon's word. After a run installs Northwind, the test user's role, then another run. 2526's ruleset gap needs a decision before 2539's blocked-edit test. 2539 is still Fri 4 Dec.
 
 Time and tokens (session `d39ee046`, up to the first gate run's result; measured before this commit; also in 2546's body): active time 0 h 49 min (gaps over 10 minutes not counted), from 01 Dec 11:20 to 01 Dec 16:44 (UTC+11). Tokens: 185,536 output; 40,829,369 processed in all, of which 39,116,836 were cache reads. From 1 local transcript. This includes the subagents that read web pages.
 
 Time and tokens (session `d39ee046`, the whole session up to the second gate run's report on 3 December; this replaces the line above, so do not add them; measured before the last commit; also in 2546's body): active time 1 h 33 min (gaps over 10 minutes not counted), from 01 Dec 11:20 to 03 Dec 11:11 (UTC+11). Tokens: 254,344 output; 76,152,983 processed in all, of which 73,487,827 were cache reads. From 1 local transcript. This includes the subagents that read web pages.
+
+Time and tokens (session `d39ee046`, the whole session up to the report on attempt 2 of run 43168866; this replaces both lines above, so do not add them; measured before the last commit; also in 2546's body): active time 1 h 54 min (gaps over 10 minutes not counted), from 01 Dec 11:20 to 03 Dec 12:58 (UTC+11). Tokens: 282,468 output; 98,757,897 processed in all, of which 95,912,636 were cache reads. From 1 local transcript. This includes the subagents that read web pages.
 
 ## Session 72, 2026-11-30 to 12-01, branch `claude/session-72-2539-copilot-step-fixes`
 
