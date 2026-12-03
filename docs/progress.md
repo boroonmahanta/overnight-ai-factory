@@ -182,6 +182,7 @@ Done:
   - **Not changed, on purpose:** the Merge Danger floor and the CODEOWNERS check still match case sensitively (`glob_to_regex` is unchanged). GitHub documents CODEOWNERS paths as case sensitive, so a capital-letter path has no code owner. Neither was tested for case.
   - **The scratch branch `2526-push-rule-test` is deleted** in `ai-factory-nwt`. Checked first: it was at `539ba51` and no pull request came from it. Then `DELETE`, HTTP 204. Read back: `main` (`c1d9a85`), `integration` and `2546-northwind-order-tests` are untouched. He said this once attempt 2 of session 61's gate run was over.
   - **The gate pull request waits:** do not open it until session 61 reports its new gate run. Never merge into `release`.
+  - **A slip in ADO, put right at once:** updating the time and tokens paragraph in 2521's body, a failed read left an empty value, and the update still ran, so **revision 17 blanked 2521's body** (02:28 UTC). Revision 18, a few minutes later, restored it from revision 16 with only that paragraph changed, and was read back equal. State and dates did not change. Revision 17 stays in the history. The fix for next time: one script with every step checked, and no shell substitution.
 
 Decisions (Boroon, 1 December 2026, in one message):
 1. "I approve preparing the fix: where a pattern sent to GitHub ends in /**, end it in /**/* instead. Confirm the evidence first, and tell me if you find a better fix. Keep one list of protected paths in the gate." No better fix was found.
