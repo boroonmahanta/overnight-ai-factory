@@ -154,7 +154,7 @@ Next steps:
 - **The two copies of the glossary and ADR formats now sit in two repos** (found in Session 18; the move came on 26 November 2026, not 4 December). The skill stays here (`.claude/skills/getai-domain-modeling/`) and the templates are in `GetAI-IP/factory-manifestos`. **Settled (Boroon, 26 November 2026, Session 57):** copies across two repos stay the same by two linked pull requests, one in each repo, merged the same day. The same rule covers the gate's two copies (`check_spec.py`, the scenario schema).
 - The Pocock v1.3 transcript ends mid-sentence at 14:28. The zip copy is the same, so the source itself is cut off.
 - **Credit funding: accepted (Boroon, 2 November 2026).** Builds for customers can be made on credits. Settled.
-- **Spike 0.1's exit test is met at Boroon's word** (Session 80, 7 December 2026, ADO 2427). The enterprise on `getai.ghe.com` is billed through an Azure subscription with SPD credits (its ID in ADO 2427), and GitHub's charges draw on the credits (Boroon knows it for a fact; no invoice was read). GET AI has SPD credits on other subscriptions too, about AUD 55,000 for the year; once they run out, it pays cash. Record: `docs/plans/spike-0.1/README.md`. 2427 is still Proposed in ADO; Done at his word.
+- **Spike 0.1's exit test is met at Boroon's word** (Session 80, 7 December 2026, ADO 2427). The enterprise on `getai.ghe.com` is billed through an Azure subscription with SPD credits (its ID in ADO 2427), and GitHub's charges draw on the credits (Boroon knows it for a fact; no invoice was read). GET AI has SPD credits on other subscriptions too, about AUD 55,000 for the year; once they run out, it pays cash. Record: `docs/plans/spike-0.1/README.md`. **2427 is Done** (7 December 2026, at his word), with tasks 2429 to 2431 closed as not needed.
 
 ## Log
 
@@ -175,7 +175,7 @@ Files changed: `docs/plans/spike-0.1/README.md` (new), `docs/progress.md`, `CLAU
 Open items (found along the way, not 2427's work):
 - Plan 9.1, 9.2, 11.1 (the 0.1 row) and risk 29 are out of step with what Boroon settled on 7 December 2026: GitHub draws on SPD credits, the enterprise bills to an SPD credit subscription, credits are on several subscriptions (about AUD 55,000 a year), and cash follows when they run out. 9.2's Mode B row ("a separate profile with no credits", "its own cost centre tied to the cash subscription") and 11.1's test cost centre no longer match.
 
-Next steps: 2427 is Done at Boroon's word, with tasks 2429 to 2431 closed as not needed. Its dates are not changed.
+Next steps: none for 2427. **Done in ADO on 7 December 2026, at Boroon's word**, with tasks 2429 to 2431 closed as not needed; its dates are not changed (schedule marked).
 
 ## Session 76, 2026-12-01 to 12-03, branches `claude/session-76-2526-protected-paths` and `claude/session-76-2526-ignore-case`
 

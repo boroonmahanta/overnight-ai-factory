@@ -11,7 +11,7 @@ Plan 9.1, 9.2 and the 0.1 row in 11.1. Tasks: 2428 (ruling, Closed), 2429 (Mode 
 - GitHub can use the credits, and so can other services. GET AI has SPD credits on other subscriptions too, about AUD 55,000 for the year.
 - Once the credits run out, GitHub and the rest are paid in cash.
 
-So the exit test is met at Boroon's word, not by an invoice read. Steps 2 to 7 below are not needed for it, and stay only as the record of the check.
+So the exit test is met at Boroon's word, not by an invoice read. **2427 is Done** (7 December 2026, at his word), and tasks 2429 to 2431 are closed as not needed. Steps 2 to 7 below stay only as the record of the check.
 
 No IDs here: this repo is public. Commands look the IDs up by name.
 
