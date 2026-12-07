@@ -154,7 +154,7 @@ Next steps:
 - **The two copies of the glossary and ADR formats now sit in two repos** (found in Session 18; the move came on 26 November 2026, not 4 December). The skill stays here (`.claude/skills/getai-domain-modeling/`) and the templates are in `GetAI-IP/factory-manifestos`. **Settled (Boroon, 26 November 2026, Session 57):** copies across two repos stay the same by two linked pull requests, one in each repo, merged the same day. The same rule covers the gate's two copies (`check_spec.py`, the scenario schema).
 - The Pocock v1.3 transcript ends mid-sentence at 14:28. The zip copy is the same, so the source itself is cut off.
 - **Credit funding: accepted (Boroon, 2 November 2026).** Builds for customers can be made on credits. Settled.
-- **Spike 0.1's billing half waits on access** (Session 80, 7 December 2026, ADO 2427). Boroon holds no Azure billing role and is not Owner of the credited subscription, so a tenant admin must give him both first. The seven steps, with commands: `docs/plans/spike-0.1/README.md`. Proposed: the invoice check on Mon 11 Jan 2027 (or Mon 8 Feb 2027); not in ADO or the schedule until he says.
+- **Spike 0.1's exit test is met at Boroon's word** (Session 80, 7 December 2026, ADO 2427). The enterprise on `getai.ghe.com` is billed through an Azure subscription with SPD credits (its ID in ADO 2427), and GitHub's charges draw on the credits (Boroon knows it for a fact; no invoice was read). GET AI has SPD credits on other subscriptions too, about AUD 55,000 for the year; once they run out, it pays cash. Record: `docs/plans/spike-0.1/README.md`. 2427 is still Proposed in ADO; Done at his word.
 
 ## Log
 
@@ -165,6 +165,7 @@ Done (ADO 2427, spike 0.1, read only; nothing changed in Azure, GitHub or ADO):
 - Checked by `az` and `gh` what exists. Boroon has no Azure billing role, so billing profiles, credits and invoices are hidden from him. The credited subscription is probably "GET AI - BP C - AI Managed Services Operations" (`az` caches its old name, "GET AI - Operations - SPD Benefit"); "BP C" is Microsoft's label for the profile holding the Solutions Partner Azure credit and the GitHub Copilot credit (via Azure). Boroon is Owner of `rg-getai-factory-aue` only; the subscription has one Owner, a tenant admin account. GitHub's Azure validation app has had tenant-wide consent since 22 September 2026. The enterprise has no cost centres; whether it is billed through Azure has no API, and the browser pane is not signed in by SSO.
 - Read GitHub's Azure billing and cost centre pages and Microsoft's partner credits page. A cost centre gets its own Azure subscription only if the enterprise is already billed through Azure, and only in the UI. AI credits follow the user, not the repository.
 - Wrote `docs/plans/spike-0.1/README.md`: what exists, what the docs say, the seven steps left (code first; three UI steps where GitHub has no API, and one portal step because `az` cannot assign billing roles), and the proposed dates.
+- **Boroon settled the rest the same day.** The enterprise is already billed through Azure, by a subscription with SPD credits, "GET AI - BP C - Azure & Github Copilot" (its ID in ADO 2427; not the one guessed). He has had Owner on it since the same day, and its billing property, read as him, is on the MCA billing account "Get AI Pty Ltd", billing profile "GET AI - BP C - Azure & Github Copilot", invoice section "PartnerBenefits". Its Cost Management, read as him, shows GitHub's meters (AI credits, seats, package storage) from 2 December 2026 and none before, all at AUD 0.00 so far; so November's GitHub usage was paid GitHub's usual way. GitHub's charges draw on the credits: he knows it for a fact. Other services may use the credits too, and GET AI has SPD credits on other subscriptions, about AUD 55,000 for the year. Once they run out, it pays cash. So the exit test is met at his word, not by an invoice read, and steps 2 to 7 are not needed.
 
 Decisions:
 - **A session's job ends when its story's acceptance criteria are met and recorded (Boroon, 7 December 2026).** Anything else it finds, including plan edits to match merged code, goes in this file as one open item, not as a question. Added to `CLAUDE.md`, "How Boroon likes to work".
@@ -172,12 +173,9 @@ Decisions:
 Files changed: `docs/plans/spike-0.1/README.md` (new), `docs/progress.md`, `CLAUDE.md` (a map row and the rule above).
 
 Open items (found along the way, not 2427's work):
-- Plan 9.2 is out of step with the credit ruling. Its Mode B funding row says "Cash, unless the ruling allows credits", and the ruling does; so its Azure row's "separate profile with no credits" matters only once credits run out or a client wants its own bill. Step 4 follows the plan as written.
+- Plan 9.1, 9.2, 11.1 (the 0.1 row) and risk 29 are out of step with what Boroon settled on 7 December 2026: GitHub draws on SPD credits, the enterprise bills to an SPD credit subscription, credits are on several subscriptions (about AUD 55,000 a year), and cash follows when they run out. 9.2's Mode B row ("a separate profile with no credits", "its own cost centre tied to the cash subscription") and 11.1's test cost centre no longer match.
 
-Next steps (2427's own work, `docs/plans/spike-0.1/README.md`):
-- Boroon: step 1 (is the enterprise billed through Azure, and by which subscription) and step 2 (a tenant admin gives him Owner on the credited subscription and Billing account contributor).
-- Then a session runs steps 3, 4 and 6 by code, and Boroon does the UI fields in steps 5 and 6. If the enterprise has no Azure subscription yet, step 5 needs his pick of its default first (plan 9.2: the Mode B cash one).
-- The finish date for 2427 and 2431: proposed Mon 11 Jan 2027 (or Mon 8 Feb 2027), set in ADO and the schedule at Boroon's word. 2427 is Done when the invoice shows "Azure credits applied" against GitHub lines and that is recorded.
+Next steps: 2427 is Done at Boroon's word, with tasks 2429 to 2431 closed as not needed. Its dates are not changed.
 
 ## Session 76, 2026-12-01 to 12-03, branches `claude/session-76-2526-protected-paths` and `claude/session-76-2526-ignore-case`
 

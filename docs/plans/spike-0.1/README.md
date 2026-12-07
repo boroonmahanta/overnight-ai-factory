@@ -2,7 +2,16 @@
 
 Plan 9.1, 9.2 and the 0.1 row in 11.1. Tasks: 2428 (ruling, Closed), 2429 (Mode A and Mode B billing profiles), 2430 (the credited subscription on a test cost centre), 2431 (the invoice check).
 
-**Status, 7 December 2026 (Session 80):** the ruling is done (2 November 2026: builds for customers can be made on credits). The billing half is not started. This session checked, read only, what exists, and changed nothing in Azure, GitHub or ADO. The next step waits on access from a tenant admin (step 2 below).
+**Status, 7 December 2026 (Session 80):** the ruling is done (2 November 2026: builds for customers can be made on credits). This session checked, read only, what exists, and changed nothing in Azure, GitHub or ADO.
+
+**Settled by Boroon the same day:**
+- The enterprise is already billed through Azure, by a subscription with Solutions Partner (SPD) credits: "GET AI - BP C - Azure & Github Copilot" (its ID in ADO 2427, not here). It is not the "BP C - AI Managed Services Operations" subscription guessed below. Boroon has had Owner on it since 7 December 2026, and its billing property (read as him the same day) is: billing account "Get AI Pty Ltd", Microsoft Customer Agreement; billing profile "GET AI - BP C - Azure & Github Copilot", Active; invoice section "PartnerBenefits"; Microsoft Azure Plan.
+- Cost Management on that subscription (read as Boroon, 7 December 2026, actual cost, AUD, by day and meter): GitHub's meters start on 2 December 2026 (AI Credit GAC, Business User, Enterprise User, Packages Storage Overage). There are none before that; November has only Key Vault. So GitHub's metered usage has gone to this subscription since about 1 December 2026, and November's was paid GitHub's usual way. Every line shows AUD 0.00 so far. At the subscription scope that does not show whether credits paid it; only the billing profile shows credits.
+- GitHub's charges draw on the credits. Boroon knows this for a fact, so no invoice read is needed to show it.
+- GitHub can use the credits, and so can other services. GET AI has SPD credits on other subscriptions too, about AUD 55,000 for the year.
+- Once the credits run out, GitHub and the rest are paid in cash.
+
+So the exit test is met at Boroon's word, not by an invoice read. Steps 2 to 7 below are not needed for it, and stay only as the record of the check.
 
 No IDs here: this repo is public. Commands look the IDs up by name.
 
