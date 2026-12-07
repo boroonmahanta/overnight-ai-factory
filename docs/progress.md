@@ -175,9 +175,9 @@ Done:
 - **2521 is Done** at his word (rev 21, from Building). Of its tasks, 2522, 2523, 2524, 2526 and 2527 are Closed, 2525 is under 2539, and 2528 is under 2576. Its body has this session's time and tokens.
 - **The schedule:** 2521's Finish Date in ADO had been Mon 7 Dec since revision 20 (3 December), but `schedule.md` still said Thu 3 Dec. The row now matches ADO and says Done.
 
-Decisions (Boroon, 7 December 2026): the four answers above, each the recommended option. Then "Close both": 2527 Closed and 2521 Done.
+Decisions (Boroon, 7 December 2026): the four answers above, each the recommended option. Then "Close both": 2527 Closed and 2521 Done. Then a working rule, now in `CLAUDE.md`: a session's job ends when its story's acceptance criteria are met and recorded, and anything else it finds, including plan edits to match merged code, goes in this log as one open item, not as a question.
 
-Files changed: `docs/progress.md` and `docs/plans/schedule.md`. ADO: 2527 (description, Closed), 2528 (parent, title, tags, description) and 2521 (Done, time and tokens). No gate, ruleset, Azure or Dataverse change. `CLAUDE.md` and the main plan are not changed.
+Files changed: `docs/progress.md`, `docs/plans/schedule.md` and `CLAUDE.md` (the rule above, in "How Boroon likes to work"). ADO: 2527 (description, Closed), 2528 (parent, title, tags, description) and 2521 (Done, time and tokens). No gate, ruleset, Azure or Dataverse change. The main plan is not changed.
 
 Open items (one line each, not chased):
 - The gate README's `integration-gate` bullet still says "Confirm with Boroon that the evening reset is still wanted". Change it in the next gate pull request that touches the README.
