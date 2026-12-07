@@ -46,7 +46,7 @@ Next steps:
   - `--max-ai-credits` turns tools off at 90% and ends with exit 1.
 
   **Billing identity: the job token** (Boroon, 26 November 2026). Application Insights waits on Azure access (as 3060). Nine proposed plan edits wait on him.
-- **Spike 0.7's exit test is met, on old data** (Session 81, 7 December 2026, ADO 2432, state at Boroon's word; record `docs/plans/spike-0.7/README.md`): the two verifier sessions of gate run 43232961 sum to 52.006750 credits, and the bill for `ai-factory-nwt` on 3 December is 52.00675. No subagent ran. The CLI's cost from telemetry is the billed cost.
+- **Spike 0.7's exit test is met, on old data** (Session 81, 7 December 2026, ADO 2432, **Done** the same day at Boroon's word; record `docs/plans/spike-0.7/README.md`): the two verifier sessions of gate run 43232961 sum to 52.006750 credits, and the bill for `ai-factory-nwt` on 3 December is 52.00675. No subagent ran. The CLI's cost from telemetry is the billed cost.
 - **The Ignite re-check is done** (Session 33, 23 November 2026, ADO 3024): `docs/analysis/ignite-2026-recheck.md`. No rename, nothing GA for the night lane's tools, Copilot residency still US and EU only; nine GA items touch the plan, **edited into the plan the same day at Boroon's word**.
 - **ADO matches `docs/plans/schedule.md`** (checked read only by Session 59, 26 November 2026): the state, Start Date and Finish Date of every story from 2427 to 3106 in the schedule's order table.
 - PR 9 (Session 4) and PR 10 (Session 5) are merged.
@@ -169,15 +169,14 @@ Done: **spike 0.7 (ADO 2432) is run, on old data only, and its exit test is met.
 - **Subagents:** none ran, and the verifiers' 20 tools include none that starts one, so nothing was counted twice. The script sums `chat` spans only.
 - So the CLI's cost from telemetry is the billed cost, not an estimate.
 
-Decisions: none. Boroon moves 2432's state.
-Files changed: `docs/plans/spike-0.7/README.md` and `sum_nano_aiu.py` (new), `docs/progress.md`, `CLAUDE.md` (one map row).
+Decisions: **2432 is Done** (Boroon, 7 December 2026: "Yes, move to Done"), on its date. ADO and the schedule match.
+Files changed: `docs/plans/spike-0.7/README.md` and `sum_nano_aiu.py` (new), `docs/progress.md`, `docs/plans/schedule.md` (2432's row), `CLAUDE.md` (one map row).
 Open items:
-- **2432's state** (Proposed) moves only at Boroon's word.
 - **Not answered:** whether a subagent's model calls show as `chat` spans, and whether the parent's `nano_aiu` includes them. Only matters if an agent gets a tool that starts subagents. A new run would cost about 5 to 15 AI credits (USD 0.05 to 0.15) plus a scratch repository. Not started.
 - **Spike 0.6's proposed edit 5 needs narrowing:** the bill reconciles per day, organisation and repository, not per model. The by-model endpoint is organisation-wide and ignores `repository=` (spike 0.7 finding 1).
 - `AI-Business-Solutions`' included seat credits seem to have run out on 2 December, so its gate usage is paid from 3 December [inference] (spike 0.7 finding 2).
 
-Next steps: none for 2432 beyond its state.
+Next steps: none for 2432.
 
 Time and tokens (session `d59e8cd1`, measured before the commit; also in 2432's body): active time 0 h 13 min (gaps over 10 minutes not counted), from 07 Dec 13:06 to 07 Dec 13:19 (UTC+11). Tokens: 25,910 output; 5,178,900 processed in all, of which 4,997,015 were cache reads. From 1 local transcript(s).
 
