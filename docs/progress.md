@@ -154,8 +154,28 @@ Next steps:
 - **The two copies of the glossary and ADR formats now sit in two repos** (found in Session 18; the move came on 26 November 2026, not 4 December). The skill stays here (`.claude/skills/getai-domain-modeling/`) and the templates are in `GetAI-IP/factory-manifestos`. **Settled (Boroon, 26 November 2026, Session 57):** copies across two repos stay the same by two linked pull requests, one in each repo, merged the same day. The same rule covers the gate's two copies (`check_spec.py`, the scenario schema).
 - The Pocock v1.3 transcript ends mid-sentence at 14:28. The zip copy is the same, so the source itself is cut off.
 - **Credit funding: accepted (Boroon, 2 November 2026).** Builds for customers can be made on credits. Settled.
+- **Spike 0.1's billing half waits on access** (Session 80, 7 December 2026, ADO 2427). Boroon holds no Azure billing role and is not Owner of the credited subscription, so a tenant admin must give him both first. The seven steps, with commands: `docs/plans/spike-0.1/README.md`. Proposed: the invoice check on Mon 11 Jan 2027 (or Mon 8 Feb 2027); not in ADO or the schedule until he says.
 
 ## Log
+
+## Session 80, 2026-12-07, branch `claude/session-80-2427-spike-0-1`
+
+Done (ADO 2427, spike 0.1, read only; nothing changed in Azure, GitHub or ADO):
+- Read `CLAUDE.md`, this file, the schedule, ADO 2427 and its tasks 2428 to 2431, plan 9.1, 9.2 and the 0.1 row.
+- Checked by `az` and `gh` what exists. Boroon has no Azure billing role, so billing profiles, credits and invoices are hidden from him. The credited subscription is probably "GET AI - BP C - AI Managed Services Operations" (`az` caches its old name, "GET AI - Operations - SPD Benefit"); "BP C" is Microsoft's label for the profile holding the Solutions Partner Azure credit and the GitHub Copilot credit (via Azure). Boroon is Owner of `rg-getai-factory-aue` only; the subscription has one Owner, a tenant admin account. GitHub's Azure validation app has had tenant-wide consent since 22 September 2026. The enterprise has no cost centres; whether it is billed through Azure has no API, and the browser pane is not signed in by SSO.
+- Read GitHub's Azure billing and cost centre pages and Microsoft's partner credits page. A cost centre gets its own Azure subscription only if the enterprise is already billed through Azure, and only in the UI. AI credits follow the user, not the repository.
+- Wrote `docs/plans/spike-0.1/README.md`: what exists, what the docs say, the seven steps left (code first; three UI steps where GitHub has no API, and one portal step because `az` cannot assign billing roles), and the proposed dates.
+
+Decisions: none.
+
+Files changed: `docs/plans/spike-0.1/README.md` (new), `docs/progress.md`, `CLAUDE.md` (a map row).
+
+Open items:
+- Boroon: step 1 (is the enterprise billed through Azure, and by which subscription) and step 2 (ask a tenant admin for Owner on the credited subscription and Billing account contributor).
+- If the enterprise has no Azure subscription yet, Boroon picks its default (plan 9.2: the Mode B cash one) before the test cost centre can point at credits.
+- The finish date for 2427 and 2431: proposed Mon 11 Jan 2027, at Boroon's word.
+
+Next steps: once Boroon has the two roles, a session runs steps 3, 4 and 6 by code, and he does the UI fields in steps 5 and 6.
 
 ## Session 76, 2026-12-01 to 12-03, branches `claude/session-76-2526-protected-paths` and `claude/session-76-2526-ignore-case`
 
