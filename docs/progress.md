@@ -159,6 +159,13 @@ Next steps:
 
 ## Log
 
+## Side session (dashboard and sequencing), 2026-12-07, branch `claude/rule-session-ends-at-acceptance`
+Done: a new standing rule in `CLAUDE.md`, "How Boroon likes to work", in his words.
+Decisions: **a session ends at its acceptance criteria** (Boroon, 7 December 2026). "A session's job ends when its story's acceptance criteria are met and recorded. Anything else it finds, including plan edits to match merged code, goes in progress as one open item, not as a question." Why: after 2539's criteria were met, its session kept asking for the 5.7 and B.1 plan edits.
+Files changed: `CLAUDE.md`, `docs/progress.md`.
+Open items: none from this session.
+Next steps: plan catch-up edits (5.7 for gate PR 47, B.1 for gate PR 48) wait for a batch session Boroon chooses to start.
+
 ## Session 78, 2026-12-03 to 12-07, branch `claude/session-78-2539-locks-check-names`
 
 ADO 2539, the Stage 1 exit test. On the laptop. Boroon's request (3 December): in one gate pull request from `release` at `1a90e08`, (1) the `locks` half of the blocked-edit test, (2) the check names (2525) and (3) the seven verifier choices marked as confirmed; show each change before writing it; check no gate run is going before a push; open the pull request and stop. Once it is merged and read back, ask whether the Merge Danger floor and the CODEOWNERS check should treat capital-letter paths as protected. The app was quit once mid-session, which wiped the scratchpad. The unpushed work was rebuilt with the same hashes in `~/factory-scratch/session-78/`, with a git bundle kept there.
