@@ -166,16 +166,18 @@ Done (ADO 2427, spike 0.1, read only; nothing changed in Azure, GitHub or ADO):
 - Read GitHub's Azure billing and cost centre pages and Microsoft's partner credits page. A cost centre gets its own Azure subscription only if the enterprise is already billed through Azure, and only in the UI. AI credits follow the user, not the repository.
 - Wrote `docs/plans/spike-0.1/README.md`: what exists, what the docs say, the seven steps left (code first; three UI steps where GitHub has no API, and one portal step because `az` cannot assign billing roles), and the proposed dates.
 
-Decisions: none.
+Decisions:
+- **A session's job ends when its story's acceptance criteria are met and recorded (Boroon, 7 December 2026).** Anything else it finds, including plan edits to match merged code, goes in this file as one open item, not as a question. Added to `CLAUDE.md`, "How Boroon likes to work".
 
-Files changed: `docs/plans/spike-0.1/README.md` (new), `docs/progress.md`, `CLAUDE.md` (a map row).
+Files changed: `docs/plans/spike-0.1/README.md` (new), `docs/progress.md`, `CLAUDE.md` (a map row and the rule above).
 
-Open items:
-- Boroon: step 1 (is the enterprise billed through Azure, and by which subscription) and step 2 (ask a tenant admin for Owner on the credited subscription and Billing account contributor).
-- If the enterprise has no Azure subscription yet, Boroon picks its default (plan 9.2: the Mode B cash one) before the test cost centre can point at credits.
-- The finish date for 2427 and 2431: proposed Mon 11 Jan 2027, at Boroon's word.
+Open items (found along the way, not 2427's work):
+- Plan 9.2 is out of step with the credit ruling. Its Mode B funding row says "Cash, unless the ruling allows credits", and the ruling does; so its Azure row's "separate profile with no credits" matters only once credits run out or a client wants its own bill. Step 4 follows the plan as written.
 
-Next steps: once Boroon has the two roles, a session runs steps 3, 4 and 6 by code, and he does the UI fields in steps 5 and 6.
+Next steps (2427's own work, `docs/plans/spike-0.1/README.md`):
+- Boroon: step 1 (is the enterprise billed through Azure, and by which subscription) and step 2 (a tenant admin gives him Owner on the credited subscription and Billing account contributor).
+- Then a session runs steps 3, 4 and 6 by code, and Boroon does the UI fields in steps 5 and 6. If the enterprise has no Azure subscription yet, step 5 needs his pick of its default first (plan 9.2: the Mode B cash one).
+- The finish date for 2427 and 2431: proposed Mon 11 Jan 2027 (or Mon 8 Feb 2027), set in ADO and the schedule at Boroon's word. 2427 is Done when the invoice shows "Azure credits applied" against GitHub lines and that is recorded.
 
 ## Session 76, 2026-12-01 to 12-03, branches `claude/session-76-2526-protected-paths` and `claude/session-76-2526-ignore-case`
 

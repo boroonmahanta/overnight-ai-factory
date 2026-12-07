@@ -36,6 +36,7 @@ End:
   - **Short answers.** Answer first, then only the detail he needs to decide or act. If he asks for a yes or no, give just that, unless it would mislead.
   - **Code before click-ops.** Look for a safe way to do it by code before giving manual steps. If there is none, say why. This is not a go-ahead to make changes: ask first, as above.
   - **Say where things are.** Name the host and repo, link each pull request, and say which folder or repo to start from.
+- **A session's job ends when its story's acceptance criteria are met and recorded (Boroon, 7 December 2026).** Anything else it finds, including plan edits to match merged code, goes in `docs/progress.md` as one open item, not as a question.
 - **"Regenerate the manifest first" (Boroon, 23 November 2026).** Until the second reviewer is in place (ADO 2520 and 2529), whenever a pull request to `GetAI-IP/factory-gates` changes a hashed file (one listed in `scripts.sha256`, such as a Dependabot pull request for Copilot CLI in `tools/copilot/`), prompt him with those words before he merges it, unless `scripts.sha256` changed with it and `self-test` is green. Gate PR 18 was merged red and broke `release` until gate PR 19.
 
 ## What is in the repo
