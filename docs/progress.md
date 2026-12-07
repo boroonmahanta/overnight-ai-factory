@@ -65,22 +65,24 @@ Next steps:
 
 ## Open items
 
+- ~~Is 2539 Done?~~ **2539 is Done** (Boroon, 7 December 2026, "Yes, mark it Done"; ADO rev 40, with a closing note). So Stage 1's exit test has passed, and Stage 2 starts with 2448 on Mon 11 Jan (`docs/plans/schedule.md`). Every item of plan 11.2's Stage 1 exit test has passed (Session 78's entry has the table). He accepted two points: `danger`'s merge policy step is red on a human pull request by design (a human merge needs another person's approval), and the full run on pull request 3 (43232961) was on `release` at `ffffb94`, before gate PRs 46 to 48 (none changes the import, the tests or the verifiers; a re-run is optional).
+- **Plan 5.7 is still out of date in two places** (found in Session 78, not edited): both branch rulesets list "merge queue", which gate PR 39 took out (GitHub does not accept it in an organisation ruleset); and the `protected-paths` bullet does not mention `/**/*` (gate PR 44) or that it ignores case (gate PR 46). A plan edit, for Boroon's word.
 - **The first gate run fixes for 2539: gate PR 43, merged by Boroon on 3 December 2026** (Session 77, `release` at `05014e6`, read back clean): no SARIF upload, `--activate-plugins` on the import in both modes, and 90 days for the evidence artifact (Boroon, 2 December 2026). The plan matches. The caller dropped `security-events: write` in `AI-Business-Solutions/ai-factory-gate-caller` pull request 1, merged by Boroon the same day (`main` at `bcae784`). The next run, 43168866 from Session 74's AC-4 push, **installed Northwind in `factory-test`** with `--activate-plugins`, then failed at the UI suite before the verifiers; Session 74 reports on it. Never use "Re-run failed jobs" on run 42618941: it keeps the old workflow and stops at the upload again.
 - **The verifier set for 2539 is gate PR 45** (Session 75, 1 to 3 December 2026), https://getai.ghe.com/GetAI-IP/factory-gates/pull/45, from the gate branch `gate-2539-verifier-set` at `d0ba495`, on `release` at `aaa139f`. **Merged on 3 December 2026** at Boroon's word (`release` at `ffffb94`; read back clean). AC-4 is out of Northwind's spec (Boroon, 3 December 2026; Session 75's entry). As approved (Boroon, 30 November 2026, Session 71: "Yes, all three"): It is one gate pull request under 2539, with no new story. It starts from `release` once the Copilot step fixes (exit test item 3 below) are merged, and must be merged before the rerun on Thu 3 Dec. **They are merged, so it starts from `9c0ed5b`** (30 November 2026, Session 72). Boroon is asked again before it is opened.
   - **In it:** the `lcp-evaluator` agent (no `shell` tool until `lcp-verify` exists), `prompts/lcp-evaluate.md`, and the acceptance and exploratory prompts; a pinned Playwright MCP with only the browser tools it needs, and corrected permission rules; trusted copies of the spec and gate results for the verifier to read; a check that stops the step if an agent or prompt file is missing or empty; a `PASS` that needs screenshots that exist, with one for every criterion in the acceptance focus; tracing blocked, and a clean-up that catches trace files of any name; the sign-in file out of the verifier's reach.
   - **Not in it:** `lcp-verify` (2566), the regression prompt (nothing starts it until the inventory exists), the rubrics, and the review's agent and prompts (2592, Stage 3). So 2539 won't prove that AI can review a PR or raise its score.
-  - **Traces:** screenshots only. **The plan edits for the set are made** (Session 75, 3 December 2026, at Boroon's word): 5.7, 5.9, 8.2, B.3, C.2, Appendix A's `verify-in-test` and a 14.4 row. **Boroon confirmed the seven choices** in the gate README the same day. The README still says "to confirm"; change that in a later gate change, one at a time.
+  - **Traces:** screenshots only. **The plan edits for the set are made** (Session 75, 3 December 2026, at Boroon's word): 5.7, 5.9, 8.2, B.3, C.2, Appendix A's `verify-in-test` and a 14.4 row. **Boroon confirmed the seven choices** in the gate README the same day. ~~The README still says "to confirm"~~: gate PR 47 marks them confirmed (Session 78, merged 7 December 2026).
   - This closes the two open items Session 68 found (the gate's missing AI files, and traces). Both are removed from this list, and the trace note in `docs/plans/spike-0.11/README.md` is updated.
 - **Decide the no-spec case before Stage 3** (the verifier set's choice 1; Boroon, 3 December 2026). The verifiers check the specs a human pull request changes, or an agent pull request's own locked spec. So a human pull request that changes no spec (docs only, say) cannot pass them, and neither can a merge queue run of an agent pull request, which has no lane. Decide before the night lane. The answer will need a gate change.
 - **Appendix A's `danger` lags the gate** (found by Session 75, 3 December 2026; Boroon asked for this item). It lacks gate PR 40's lines (Node `22.x`, no `COPILOT_OTEL_ENABLED`, one telemetry file per review, `--model claude-sonnet-5.5` and `--disable-builtin-mcps`) and the team reader App's token for the merge policy (gate README finding 19, ADO 2537). `verify-in-test` has gate PR 40's lines since Session 75. A plan edit, for Boroon's word.
-- **What the Stage 1 exit test (2539, now Fri 4 Dec; was Fri 27 Nov) still needs** (gathered by Session 59 on 26 November 2026; brought up to date by Session 61 on 27 November 2026, 05:45 UTC, with ADO read the same day). 2539's own test: a human PR on Northwind runs the full gate in Test and posts evidence, and a seeded `tests/acceptance/` or `scripts/` edit is blocked by the push ruleset and by `locks`. ADO: 2539 Proposed, due Fri 4 Dec.
+- **What the Stage 1 exit test (2539, now Fri 4 Dec; was Fri 27 Nov) still needs** (gathered by Session 59 on 26 November 2026; brought up to date by Session 61 on 27 November 2026, 05:45 UTC, with ADO read the same day). 2539's own test: a human PR on Northwind runs the full gate in Test and posts evidence, and a seeded `tests/acceptance/` or `scripts/` edit is blocked by the push ruleset and by `locks`. ADO: 2539 Proposed, due Fri 4 Dec. **Done on 7 December 2026 (Session 78), at Boroon's word.**
   - **Done today:** the first-install import (gate PR 35, `solution_in_test.py`, merged, `release` at `860907a`); the test user's sign-in (2447 Done; gate PR 34, merged); the test user's Northwind access as a role in the solution ("Northwind Orders User", `ai-factory-nwt` pull request 2, merged); 2541 Done; **the gate's Playwright step** (gate PR 36, https://getai.ghe.com/GetAI-IP/factory-gates/pull/36, Session 62, **merged by Boroon on 27 November 2026, 11:40 UTC**, `release` at `93b68b8`, its tree the same as the tested head `846105b`; read back by Session 61: 802 tests, 4 skipped by design, manifest, hash and rulesets checks clean, 119 hashed files, `pending-scripts.txt` 2). Boroon chose `gate.json` for its settings and a lookup of the app's ID in Test after the import (`app_in_test.py`). It reads the settings before the import, adds a second `azure/login` right before the tests, uses spike 0.11's six variables, runs the tests with `--trace=off`, and deletes `.auth/` before any evidence is uploaded. Not run in a gate job yet, and the app ID lookup waits on Northwind being in `factory-test`.
   1. **The rulesets: 2520, 2529, 2521** (**2521: the four rulesets are live on `AI-Business-Solutions` since 30 November**, applied from `release` at `0f46ce4` at Boroon's word, after gate PRs 38 and 39 (Session 69); **2521 is Done** (Mon 7 Dec, Session 79, at Boroon's word: 2526 and 2527 Closed, 2528 moved to Stage 3 under 2576, 2525 moved to 2539); 2520 is Building, with a placeholder date of Mon 31 May 2027; **2529 is turned on, and Done**; Boroon, org admin). They are `main-gate` (55991), `integration-gate` (55996) and `factory-required-workflows` (56006) in Evaluate, and `protected-paths` (56001) active. The first gate run was on 1 December (Session 74), so Evaluate does start the gate. Neither half of the blocked edit has been tested. **`protected-paths` probably misses files in subfolders** (2526, Session 74's entry). Decide on this before the blocked-edit test. **2520 is on hold and counts as passed** (Boroon, 30 November 2026, Session 66), so 2521 and 2539 do not wait on it. 2529 did not need to wait for it: see the `self-test` bullet below.
      - **Modes (Boroon, 30 November 2026, Session 69):** `main-gate`, `integration-gate` and `factory-required-workflows` stay in Evaluate until he says otherwise, after 2539 too. `protected-paths` is active.
-     - **`protected-paths` misses every subfolder of a protected folder** (2526, Session 76, `docs/plans/protected-paths-2526/`). GitHub reads a final `/**` as the folder's own files only. **Proven live by run 1 on 3 December 2026.** The fix (send `/**/*`) is gate PR 44, merged and **applied on 3 December**. **Run 2 then proved the fixed rule live** from outside both bypass teams, for every pattern and every kind of change (128 blocks). GitHub also blocks capital-letter variants. Boroon chose that `locks` follows (3 December 2026): gate PR 46, merged. **2539 must not pass until the live rule is proven from outside both bypass teams, by an identity that can push normal files, for every protected pattern, with each blocked case in its own push** (Boroon, 1 December 2026). The test plan there waits on his choices.
+     - **`protected-paths` misses every subfolder of a protected folder** (2526, Session 76, `docs/plans/protected-paths-2526/`). GitHub reads a final `/**` as the folder's own files only. **Proven live by run 1 on 3 December 2026.** The fix (send `/**/*`) is gate PR 44, merged and **applied on 3 December**. **Run 2 then proved the fixed rule live** from outside both bypass teams, for every pattern and every kind of change (128 blocks). GitHub also blocks capital-letter variants. Boroon chose that `locks` follows (3 December 2026): gate PR 46, merged. **2539 must not pass until the live rule is proven from outside both bypass teams, by an identity that can push normal files, for every protected pattern, with each blocked case in its own push** (Boroon, 1 December 2026). The test plan there waits on his choices. **Met by run 2 (Session 76).**
      - **Expect one red step in 2539:** the last step in `danger` (`merge_policy.py`) needs a merge reviewer's approval, and authors cannot approve their own pull requests. In Evaluate it should not block the merge. Proposed: accept it as expected and record why.
-     - **Test the blocked edit in two parts:** `locks` checks agent branches only, so push the edit to one, such as `agent/fl1/2539-1`, and open the pull request (`fl1` must be in `LCP_LANES`. On 30 November 2026 it was not set on `ai-factory-nwt` or as an org variable that repo can read. Set it first, or `map` fails the agent branch as an unknown lane. Whether a ruleset run reads the project repo's variables is not tested). For the push ruleset, the push must come from outside both bypass teams. Try a workflow's job token (untested), with one person's push as the backup.
-     - **The check names (2525, under 2539 since Session 73):** the first gate run confirmed `lcp-gate / <job name>`, such as `lcp-gate / map lane`. No check is called just `lcp-gate`, the name both branch rulesets pin. Change that before either one is active. 2525 is still New in ADO.
+     - **Done: both halves passed.** The push ruleset in run 2 (Session 76), and `locks` on 3 December (Session 78: runs 43373731 and 43373736 failed `locks` on `agent/fl1/2539-1` and `agent/fl1/2539-2`, and the project repo's `vars` reached the gate). The plan as it was: **Test the blocked edit in two parts:** `locks` checks agent branches only, so push the edit to one, such as `agent/fl1/2539-1`, and open the pull request (`fl1` must be in `LCP_LANES`. On 30 November 2026 it was not set on `ai-factory-nwt` or as an org variable that repo can read. Set it first, or `map` fails the agent branch as an unknown lane. Whether a ruleset run reads the project repo's variables is not tested). For the push ruleset, the push must come from outside both bypass teams. Try a workflow's job token (untested), with one person's push as the backup.
+     - **The check names (2525, under 2539 since Session 73):** the first gate run confirmed `lcp-gate / <job name>`, such as `lcp-gate / map lane`. No check is called just `lcp-gate`, the name both branch rulesets pin. Change that before either one is active. 2525 is still New in ADO. **Done (Session 78):** gate PR 47 pins all six, merged 7 December; both rulesets applied the same day at Boroon's word, still in Evaluate; 2525 Closed.
   2. **3060, the evidence storage** (**Done** on its date, Mon 30 Nov, at Boroon's word): **built on 30 November 2026** (Session 68; `factory-test` README, section 2b). `stgetaifactoryaue`, its `nwt` container, the 400-day rule and the roles exist, and `EVIDENCE_ACCOUNT` is set. The Test identity writes the evidence (Boroon). `LCP_KEYVAULT` is not needed: since gate PR 36 the vault's name is in `gate.json`. **Gate PR 37** (https://getai.ghe.com/GetAI-IP/factory-gates/pull/37) signs in again before the copy and gives each workflow run and attempt its own folder. Boroon merged it the same day, 03:48 UTC (`release` at `d7379c8`, read back clean). The first gate run tested it: five files reached Blob as the Test identity (Session 74). GitHub's own copy is kept for 90 days, the repo's limit, not 400.
   3. **The Copilot step fixes from spike 0.6: done** (Session 72). Gate PR 40, https://getai.ghe.com/GetAI-IP/factory-gates/pull/40, **merged by Boroon on 30 November 2026, 08:14 UTC** (`release` at `9c0ed5b`, its tree the same as the tested head `448bd54`, read back clean: 813 tests). Both jobs use Node `22.x`, and both AI steps pass `--model claude-sonnet-5.5` and `--disable-builtin-mcps` and give each session its own telemetry file. Not run in a gate job. **`danger`'s telemetry is still lost when the job ends** (gate README finding 20). The upload step is left for 2592 (Boroon, "Yes, open as is"). `lcp-evaluator` gets `shell` only once `lcp-verify` exists, as agreed for the verifier set.
   3a. **The verifier set (Session 75): gate PR 45**, https://getai.ghe.com/GetAI-IP/factory-gates/pull/45. **Merged on 3 December 2026** at Boroon's word (`release` at `ffffb94`, its tree the same as the tested head `d0ba495`; read back in a fresh clone: 907 tests, 4 skipped by design, manifest, hash and rulesets checks clean, 128 hashed files, `pending-scripts.txt` 2). **AC-4 is out of Northwind's spec** (Boroon, 3 December 2026), so its three criteria can each be shown in the app. Not run in a gate job yet. **Run 43232961 (3 December) ran it on pull request 3: both verifiers PASS** (Session 74's entry).
@@ -175,18 +177,104 @@ Done:
 - **2521 is Done** at his word (rev 21, from Building). Of its tasks, 2522, 2523, 2524, 2526 and 2527 are Closed, 2525 is under 2539, and 2528 is under 2576. Its body has this session's time and tokens.
 - **The schedule:** 2521's Finish Date in ADO had been Mon 7 Dec since revision 20 (3 December), but `schedule.md` still said Thu 3 Dec. The row now matches ADO and says Done.
 
-Decisions (Boroon, 7 December 2026): the four answers above, each the recommended option. Then "Close both": 2527 Closed and 2521 Done. Then a working rule, now in `CLAUDE.md`: a session's job ends when its story's acceptance criteria are met and recorded, and anything else it finds, including plan edits to match merged code, goes in this log as one open item, not as a question.
+Decisions (Boroon, 7 December 2026): the four answers above, each the recommended option. Then "Close both": 2527 Closed and 2521 Done. Then a working rule: a session's job ends when its story's acceptance criteria are met and recorded, and anything else it finds, including plan edits to match merged code, goes in this log as one open item, not as a question. This branch added it to `CLAUDE.md`, but pull request 100 had already put it on `main` in its own words, so the merge of `main` kept `main`'s wording and dropped this branch's copy.
 
-Files changed: `docs/progress.md`, `docs/plans/schedule.md` and `CLAUDE.md` (the rule above, in "How Boroon likes to work"). ADO: 2527 (description, Closed), 2528 (parent, title, tags, description) and 2521 (Done, time and tokens). No gate, ruleset, Azure or Dataverse change. The main plan is not changed.
+Files changed: `docs/progress.md` and `docs/plans/schedule.md`. `main` was merged into this branch before its pull request, keeping both sides in `progress.md` and `schedule.md`. ADO: 2527 (description, Closed), 2528 (parent, title, tags, description) and 2521 (Done, time and tokens). No gate, ruleset, Azure or Dataverse change. The main plan is not changed.
 
 Open items (one line each, not chased):
 - The gate README's `integration-gate` bullet still says "Confirm with Boroon that the evening reset is still wanted". Change it in the next gate pull request that touches the README.
 - Plan V3.1 does not say how `integration` stays in step with `main` after a release pull request (a reset or a merge back). Decide in Stage 3.
-- Session 78's branch is not on `main` yet. When both are merged, keep both entries.
 
-Next steps: Boroon decides whether 2539 is Done (Session 78). Then Stage 2, from January.
+Next steps: Stage 2, from January (`docs/plans/schedule.md`). 2539 is Done (Session 78).
 
 Time and tokens (session `daaabf2b`, measured before the commit; also in 2521's body): active time 0 h 14 min (gaps over 10 minutes not counted), from 07 Dec 13:06 to 07 Dec 13:20 (UTC+11). Tokens: 30,513 output; 8,540,258 processed in all, of which 8,270,290 were cache reads. From 1 local transcript(s).
+
+## Side session (dashboard and sequencing), 2026-12-07, branch `claude/rule-session-ends-at-acceptance`
+Done: a new standing rule in `CLAUDE.md`, "How Boroon likes to work", in his words.
+Decisions: **a session ends at its acceptance criteria** (Boroon, 7 December 2026). "A session's job ends when its story's acceptance criteria are met and recorded. Anything else it finds, including plan edits to match merged code, goes in progress as one open item, not as a question." Why: after 2539's criteria were met, its session kept asking for the 5.7 and B.1 plan edits.
+Files changed: `CLAUDE.md`, `docs/progress.md`.
+Open items: none from this session.
+Next steps: plan catch-up edits (5.7 for gate PR 47, B.1 for gate PR 48) wait for a batch session Boroon chooses to start.
+
+## Session 78, 2026-12-03 to 12-07, branch `claude/session-78-2539-locks-check-names`
+
+ADO 2539, the Stage 1 exit test. On the laptop. Boroon's request (3 December): in one gate pull request from `release` at `1a90e08`, (1) the `locks` half of the blocked-edit test, (2) the check names (2525) and (3) the seven verifier choices marked as confirmed; show each change before writing it; check no gate run is going before a push; open the pull request and stop. Once it is merged and read back, ask whether the Merge Danger floor and the CODEOWNERS check should treat capital-letter paths as protected. The app was quit once mid-session, which wiped the scratchpad. The unpushed work was rebuilt with the same hashes in `~/factory-scratch/session-78/`, with a git bundle kept there.
+
+Done:
+- **The `locks` half of the blocked-edit test passed (3 December),** each live step at his word.
+  - `LCP_LANES` was set to `fl1` on `ai-factory-nwt` (10:14 UTC).
+  - Boroon's sign-in pushed two agent branches from `main` at `39e082d`. He is in both bypass teams, so the push ruleset did not apply to him, which stands in for "the ruleset off". `agent/fl1/2539-1` (`59b690c`) adds one line to `tests/acceptance/ui/ui-order-form-01.spec.ts`. `agent/fl1/2539-2` (`53a2259`) adds `scripts/seeded-edit.sh`; `scripts/**` was shown to be on the protected list first. Each push went through as a bypass of `protected-paths`, "Found 1 violation" (rule insights 8670686 and 8670691).
+  - On pull requests 4 and 5, runs 43373731 and 43373736 called the gate at `release` `1a90e08`. `map lane` passed (`ALLOWED: fl1`). `protected paths and locked scenarios` failed with "An agent PR changed a protected path. Failing." and the one path. `build` passed, and `static`, `verify-in-test` and `danger` were skipped, so nothing reached Test and no AI session started. All six check names appeared from app 106, even for the skipped jobs. The runs also showed the project repo's `vars` reach the gate, which the gate README listed as untested.
+  - Boroon closed both pull requests unmerged on 6 December, and both branches are gone. `LCP_LANES` was removed on 7 December and read back. `main` and `integration` (`8056437`) did not move.
+- **Gate PR 47:** https://getai.ghe.com/GetAI-IP/factory-gates/pull/47, branch `gate-2539-check-names-locks`, `d516727` from `1a90e08`.
+  - `make_rulesets.py`'s `GATE_CHECKS` lists the six `lcp-gate / <job name>` checks, and both branch rulesets pin them at app 106. `integration-gate` still adds `lane/drift` once its App has an ID. A new test in `test_caller.py` holds the pins to the workflow's and the caller's job names.
+  - The README records the `locks` result (step 7, "Proven live", Callers), the seven verifier choices as confirmed, and finding 31.
+  - 918 tests pass, the checks are clean, 3 hashed files changed (128 in all), and a copy broken 12 ways was caught each time. `self-test` passed (run 44045171, required).
+  - **Merged by Boroon on 7 December** (`release` at `b2f4b8a`). Read back in a fresh clone: the tree equals the tested head, 918 tests pass, and the checks are clean.
+- **Capitals (Boroon, 7 December): "Ignore case, only to raise" for the floor, and "Keep it, add a test" for CODEOWNERS.** **Gate PR 48:** https://getai.ghe.com/GetAI-IP/factory-gates/pull/48, branch `gate-2539-capitals`, `5e390cf` from `b2f4b8a`.
+  - `merge_danger_floor.py` matches each path as spelt and ignoring case, and takes the higher row: a higher floor, then a stricter rung, then the row as spelt. `src/**` stays case sensitive. `docs/ADR/x` was 0 and `Tests/Acceptance/x` and `certs/x.PFX` were 3; all three are now 10. `Docs/x` and `Agents/x` stay unlisted at 3, `never`.
+  - `danger-rules.yml` gets a comment only.
+  - Four new tests. One holds that no path row with a higher floor has a looser rung. Another holds that every capital spelling of every protected sample has no CODEOWNERS owner, as on GitHub.
+  - In the README: the Capitals bullets, finding 32, and the test count (it still said 907).
+  - 922 tests pass, the checks are clean, 2 hashed files changed, and a copy broken 10 ways was caught each time. `self-test` passed.
+  - **Merged by Boroon on 7 December** (`release` at `0bef98a`). Read back: 922 tests, the checks are clean, 128 hashed files.
+- **Applied live at his word (7 December):** `main-gate` (55991) and `integration-gate` (55996), each with `apply --yes --only`, from `release` at `0bef98a`.
+  - Read back: both pin the six checks at app 106, and both are still in Evaluate. Every field sent equals live.
+  - `plan` still says `update` for these two, only because GitHub adds `allowed_merge_methods`, `require_extra_approval_for_unattributed_changes` and `required_reviewers`. The other two read `unchanged`. The bypass audit is clean.
+  - Not yet seen: a pull request running through the new names.
+- **ADO, at his word:** 2539 is in Building, with this session's notes and time and tokens (rev 39; the old body kept). 2525 is Closed (rev 2, reason Completed), with its answer. **Then 2539 is Done** (rev 40), with a closing note on what passed and the two points he accepted.
+- **Plan edits, each shown first, at his word ("Yes, write them"):**
+  - 5.7's `main-gate` and `integration-gate` bullets pin every gate job's check.
+  - Appendix B.1 has a paragraph on capitals.
+  - Two 14.4 rows: "The gate's check names" and "Capitals in path rules".
+- **The exit test, checked against plan 11.2** (Stage 1), for Boroon to decide whether 2539 is Done. Every item has passed:
+
+| Exit test item | Result | Evidence |
+|---|---|---|
+| A seeded edit blocked by the push ruleset | Passed | Run 2, 3 December: 128 blocks from outside both bypass teams (Session 76) |
+| ...and, with the ruleset off, by `locks` | Passed | This session: runs 43373731 and 43373736 |
+| A component with missing files fails the manifest check | Passed, by tests | `check_manifest.py` on a real export, broken 17 ways (2538); not a seeded live run |
+| A spec with an open marker or no scenarios cannot become Factory Eligible | Passed, by tests | The spec check's fixtures (2544, Done); `locks` runs the check |
+| A human PR runs the full gate in Test and posts evidence | Passed, with one red step | Run 43232961 on pull request 3, `release` at `ffffb94`: five jobs passed, both verifiers PASS, 36 files to Blob; `danger`'s merge policy red |
+| 20 sessions mined | Passed | 2548, Done |
+
+  Two things for him to accept first:
+  - The merge policy step is red by design: a human merge needs an approval from `ai-factory-merge-reviewers`, and he cannot approve his own pull request.
+  - The full run predates gate PRs 46 to 48, none of which changes the import, the tests or the verifiers. A re-run on pull request 3 is optional (about 12 minutes and 52 AI credits).
+
+Decisions (Boroon):
+- **3 December:**
+  - Write items 2 and 3 as drafted.
+  - Run the `locks` test, asking before each live step.
+  - Show that `scripts/` is protected before pushing `agent/fl1/2539-2`.
+  - Leave the ruleset apply and 5.7 until after the merge.
+  - Set `LCP_LANES`; push both branches; open both pull requests.
+- **6 December:** he closed both pull requests.
+- **7 December:**
+  - For gate PR 47: write the README record, push, and open the pull request. He merged it.
+  - Capitals as above: write, push, and open gate PR 48. He merged it.
+  - Apply both rulesets.
+  - ADO: 2539 to Building with notes, and close 2525.
+  - Write the 5.7 and B.1 edits.
+  - "Yes, mark it Done": 2539 is Done, accepting the red merge policy step and the full run on the older gate.
+
+Files changed: `docs/sources/plan-v3.1.md` (5.7, B.1, two 14.4 rows), `docs/progress.md`, `CLAUDE.md` (the plan and gate rows), `docs/plans/schedule.md` (2539's row and a dated note). Elsewhere:
+- **`factory-gates`:** gate PRs 47 and 48, both merged.
+- **`ai-factory-nwt`:** two scratch branches and pull requests 4 and 5, closed unmerged and gone; `LCP_LANES`, set and removed.
+- **`AI-Business-Solutions`:** `main-gate` and `integration-gate` updated.
+- **ADO:** 2539 (notes, then Done) and 2525 (Closed).
+- No Azure or Dataverse change.
+
+Open items:
+- ~~Is 2539 Done?~~ Done at his word, 7 December 2026.
+- Plan 5.7 is still out of date in two places (Open items above).
+- The verifier set's no-spec case, before Stage 3 (unchanged).
+- The three story drafts from Session 76 still wait for his review.
+- A planning pull request for this branch only when he asks.
+
+Next steps: Stage 2, from 2448 on Mon 11 Jan (`docs/plans/schedule.md`). The open items above.
+
+Time and tokens (session `3aa35359`, the whole session up to these records, measured before the commit; 2539's body has an earlier reading, taken before the plan edits): active time 1 h 58 min (gaps over 10 minutes not counted), from 03 Dec 16:17 to 07 Dec 13:05 (UTC+11). Tokens: 180,548 output; 57,600,245 processed in all, of which 55,674,337 were cache reads. From 1 local transcript.
 
 ## Session 76, 2026-12-01 to 12-03, branches `claude/session-76-2526-protected-paths` and `claude/session-76-2526-ignore-case`
 
