@@ -67,6 +67,7 @@ Next steps:
 ## Open items
 
 - ~~Is 2539 Done?~~ **2539 is Done** (Boroon, 7 December 2026, "Yes, mark it Done"; ADO rev 40, with a closing note). So Stage 1's exit test has passed, and Stage 2 starts with 2448 on Mon 11 Jan (`docs/plans/schedule.md`). Every item of plan 11.2's Stage 1 exit test has passed (Session 78's entry has the table). He accepted two points: `danger`'s merge policy step is red on a human pull request by design (a human merge needs another person's approval), and the full run on pull request 3 (43232961) was on `release` at `ffffb94`, before gate PRs 46 to 48 (none changes the import, the tests or the verifiers; a re-run is optional).
+- **3059's two after-2539 items** (3059 Done at Boroon's word, 8 December 2026; from its ADO body): `workflow_ref` in the federated credential's subject template for `ai-factory-nwt`, and `plan_from_export.py` counting the app and site map twice, once per `_managed.xml` of a `Both` unpack. Neither blocks anything; pick them up in a gate session.
 - **Plan 5.7 is still out of date in two places** (found in Session 78, not edited): both branch rulesets list "merge queue", which gate PR 39 took out (GitHub does not accept it in an organisation ruleset); and the `protected-paths` bullet does not mention `/**/*` (gate PR 44) or that it ignores case (gate PR 46). A plan edit, for Boroon's word.
 - **The first gate run fixes for 2539: gate PR 43, merged by Boroon on 3 December 2026** (Session 77, `release` at `05014e6`, read back clean): no SARIF upload, `--activate-plugins` on the import in both modes, and 90 days for the evidence artifact (Boroon, 2 December 2026). The plan matches. The caller dropped `security-events: write` in `AI-Business-Solutions/ai-factory-gate-caller` pull request 1, merged by Boroon the same day (`main` at `bcae784`). The next run, 43168866 from Session 74's AC-4 push, **installed Northwind in `factory-test`** with `--activate-plugins`, then failed at the UI suite before the verifiers; Session 74 reports on it. Never use "Re-run failed jobs" on run 42618941: it keeps the old workflow and stops at the upload again.
 - **The verifier set for 2539 is gate PR 45** (Session 75, 1 to 3 December 2026), https://getai.ghe.com/GetAI-IP/factory-gates/pull/45, from the gate branch `gate-2539-verifier-set` at `d0ba495`, on `release` at `aaa139f`. **Merged on 3 December 2026** at Boroon's word (`release` at `ffffb94`; read back clean). AC-4 is out of Northwind's spec (Boroon, 3 December 2026; Session 75's entry). As approved (Boroon, 30 November 2026, Session 71: "Yes, all three"): It is one gate pull request under 2539, with no new story. It starts from `release` once the Copilot step fixes (exit test item 3 below) are merged, and must be merged before the rerun on Thu 3 Dec. **They are merged, so it starts from `9c0ed5b`** (30 November 2026, Session 72). Boroon is asked again before it is opened.
@@ -229,6 +230,13 @@ Open items:
 Next steps: none for 2432.
 
 Time and tokens (session `d59e8cd1`, measured before the commit; also in 2432's body): active time 0 h 13 min (gaps over 10 minutes not counted), from 07 Dec 13:06 to 07 Dec 13:19 (UTC+11). Tokens: 25,910 output; 5,178,900 processed in all, of which 4,997,015 were cache reads. From 1 local transcript(s).
+
+## Side session (dashboard and sequencing), 2026-12-08, branch `claude/close-3059-move-2465`
+Done, at Boroon's word ("close 3059 and move 2465 to January"): **3059 Done** in ADO (rev 10, with a note); **2465 (spike 0.15) moved to Tue 19 Jan 2027** in ADO (rev 6), after 2460. Both read back.
+Decisions: Stage 1 is over (2539 Done, 7 December); the remaining Stage 0 spikes run before the first build that needs them (plan 11.1), so none is needed to end Stage 1.
+Files changed: `docs/plans/schedule.md` (2465's row and the change log), `docs/progress.md` (this entry and an open item for 3059's two after-2539 items).
+Open items: 3059's two after-2539 items (in Open items).
+Next steps: 3106 on Wed 9 Dec and 2455 on Thu 10 Dec, unless Boroon moves them.
 
 ## Side session (dashboard and sequencing), 2026-12-07, branch `claude/rule-session-ends-at-acceptance`
 Done: a new standing rule in `CLAUDE.md`, "How Boroon likes to work", in his words.
