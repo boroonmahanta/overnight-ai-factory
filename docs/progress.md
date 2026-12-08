@@ -231,6 +231,12 @@ Next steps: none for 2432.
 
 Time and tokens (session `d59e8cd1`, measured before the commit; also in 2432's body): active time 0 h 13 min (gaps over 10 minutes not counted), from 07 Dec 13:06 to 07 Dec 13:19 (UTC+11). Tokens: 25,910 output; 5,178,900 processed in all, of which 4,997,015 were cache reads. From 1 local transcript(s).
 
+## Side session (dashboard and sequencing), 2026-12-08, branch `claude/date-stages-3-4`
+Done, at Boroon's word ("date Stage 3 and 4 stories and update the dashboard"): **26 Stage 3 and 4 stories dated in ADO** (`docs/plans/schedule.md`, "Stages 3 and 4"). Stage 3 runs Thu 14 Jan to its exit test on **Mon 8 to Tue 9 Mar** (nights Wed 3 to Fri 5 Mar); Stage 4 runs Wed 10 Mar to its exit test on **Mon 5 to Wed 7 Apr**. Off Tue 26 Jan, Fri 26 Mar and Mon 29 Mar. The dashboard's top line now names the next stage exit test, and its chart marks all three (`EXITS` in the page's script, as no exit test is an ADO story); its plan order follows the schedule.
+Files changed: `docs/plans/schedule.md`, `docs/plans/progress-dashboard.md`, `docs/progress.md`.
+Open items: 2604's ADO description still says `factory-holdout` is not created (it exists since 24 November 2026, empty); its history now says so.
+Next steps: 2448 (spike 0.13) on Wed 9 Dec.
+
 ## Side session (dashboard and sequencing), 2026-12-08, branch `claude/close-3059-move-2465`
 Done, at Boroon's word ("close 3059 and move 2465 to January"): **3059 Done** in ADO (rev 10, with a note); **2465 (spike 0.15) moved to Tue 19 Jan 2027** in ADO (rev 6), after 2460. Both read back.
 Decisions: Stage 1 is over (2539 Done, 7 December); the remaining Stage 0 spikes run before the first build that needs them (plan 11.1), so none is needed to end Stage 1.
