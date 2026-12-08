@@ -237,7 +237,8 @@ Decisions: Stage 1 is over (2539 Done, 7 December); the remaining Stage 0 spikes
 Files changed: `docs/plans/schedule.md` (2465's row and the change log), `docs/progress.md` (this entry and an open item for 3059's two after-2539 items).
 Open items: 3059's two after-2539 items (in Open items).
 Later the same day, at his word: **3106 moved to Wed 20 Jan** (ADO rev 7) and **2455 to Thu 21 Jan** (ADO rev 6). Nothing is scheduled for the rest of 2026.
-Next steps: Stage 2 starts Mon 11 Jan with 2448 (spike 0.13), then 2457, 2460, 2465, 3106 and 2455. 3282 stays undated.
+Later again, at his word: **the holiday plan** (`docs/plans/schedule.md`, "Holiday plan"). Stage 2 runs Wed 9 Dec to its exit test on **Wed 6 Jan**, with spikes 0.4 (2457) and 0.16 (2455) before he is away (7 to 13 Jan), so Stage 3 starts Thu 14 Jan with 2572. 17 stories dated or moved in ADO; **2558 Done** (the internal project exists). Boroon's holiday pull requests make up the exit test's week of human PRs: from Fri 18 Dec, human PRs to `ai-factory-nwt` carrying `AB#<id>`.
+Next steps: 2448 (spike 0.13) on Wed 9 Dec. **Boroon's choice before Mon 14 Dec (2559): which ADO project Northwind's pull requests move states in** (none exists for it; plan 6.4 says one per engagement).
 
 ## Side session (dashboard and sequencing), 2026-12-07, branch `claude/rule-session-ends-at-acceptance`
 Done: a new standing rule in `CLAUDE.md`, "How Boroon likes to work", in his words.

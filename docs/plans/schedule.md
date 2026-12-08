@@ -60,13 +60,24 @@ Made 7 November 2026 (Session 16), at Boroon's word, starting Monday 9 November 
 | Fri 27 Nov | Fri 27 Nov | 2738 | Spike 0.20: time and tokens on each story, every engine (not needed by 2539, but it is in the Stage 1 epic, so Stage 1 closes with it; was Mon 30 Nov) | Laptop C | 2451 | **Run Thu 26 Nov**, a day early (Session 55; `docs/plans/spike-0.20/`): every engine tried lands in one place under its story, the desktop app by its branch; telemetry reads above the transcript tool (side calls); VS Code Copilot Chat's token spans not seen; Application Insights waits on Azure access. **Done in ADO 26 Nov** at Boroon's word |
 | Mon 7 Dec | Mon 7 Dec (was Tue 1 Dec) | 2432 | Spike 0.7: nano AIU against billing (was Fri 4 Dec; not needed by 2539) | Laptop | 2451 (a day of runs) | **Done Mon 7 Dec, at Boroon's word**, on its date (Session 81): exit test met on run 43232961's data, no new run |
 | Mon 7 Dec | Mon 7 Dec | 2427 | Spike 0.1: credit ruling, the invoice check (not needed by 2539; date unchanged, it waits on the subscription) | Boroon | The credited subscription connected to a cost centre | **Done 7 Dec** (Session 80; `docs/plans/spike-0.1/`): the exit test is met at Boroon's word, not by an invoice read; the enterprise already bills to an SPD credit subscription. Tasks 2429 to 2431 closed as not needed. **Done in ADO 7 Dec** at his word |
-| Mon 11 Jan | Tue 12 Jan | 2448 | Spike 0.13: ADO and GHE.com (**Stage 2 starts**) | Laptop | 2539 | |
-| Wed 13 Jan | Thu 14 Jan | 2457 | Spike 0.4: `pac copilot` under federated login | Laptop | The Ignite re-check | |
-| Fri 15 Jan | Mon 18 Jan | 2460 | Spike 0.12: Copilot Studio evaluation from code | Laptop | The Ignite re-check | |
-| Tue 19 Jan | Tue 19 Jan (was Tue 8 Dec) | 2465 | Spike 0.15: redaction and Universe (was Mon 7 Dec; not needed by 2539; needed before Stage 2's trace work, plan 11.1) | Laptop | 2451 | Moved to January on Tue 8 Dec, at Boroon's word |
-| Wed 20 Jan | Wed 20 Jan (was Wed 9 Dec) | 3106 | A1 pin round 1: move the kits checked in 2740's first pass (pac, Copilot CLI, Playwright with axe, Spec Kit, codeql-action), and add Dependabot coverage (new, Session 57; dates at Boroon's word, 26 Nov) | Laptop | 2539, 2739, 2740 | pac's part done early for 2539: 2.4.1 to 2.15.1 by gate PR 33 (Session 58, Thu 26 Nov). The round may still move pac to the newest Copilot CLI's part done too: 1.0.116, gate PR 42. Moved to January on Tue 8 Dec, at Boroon's word |
-| Thu 21 Jan | Thu 21 Jan (was Thu 10 Dec) | 2455 | Spike 0.16: parallel sessions in one gate job (was Mon 14 Dec; not needed by 2539) | Laptop | 2451, 2447 | Needed before Stage 3 (plan 11.1). Moved to January on Tue 8 Dec, at Boroon's word |
-| Not dated | Not dated | 3282 | Northwind: AC-4 (sample order status) and the accessibility test, in their own pull request (new, Session 74, Thu 3 Dec, at Boroon's word; both were part of 2546) | Laptop | 2546 | **Proposed** in ADO, with no dates. First, Boroon chooses how an AI verifier can check AC-4, as no Orders form shows the sample-data status |
+| Wed 9 Dec | Thu 10 Dec (was Mon 11 to Tue 12 Jan) | 2448 | Spike 0.13: ADO and GHE.com (**Stage 2 starts**) | Laptop | 2539 | Holiday plan (Boroon, 8 Dec) |
+| Fri 11 Dec | Fri 11 Dec | 2554 | Reconcile Agile build v1 with plan Appendix D.2 | Laptop | | Holiday plan (Boroon, 8 Dec). 2558 (the internal ADO project) **Done 8 Dec**: it has existed since 7 Nov |
+| Sat 12 Dec | Sat 12 Dec | 2553 | Custom fields from Appendix D, with the Wayfinder and triage fields | Laptop | 2554 | Holiday plan (Boroon, 8 Dec); a Saturday, to fit the holidays |
+| Mon 14 Dec | Mon 14 Dec | 2559 | Project manifest per engagement (`project.json`) | Laptop | | Holiday plan (Boroon, 8 Dec). Northwind has no ADO project yet: map it to one (Boroon's choice) before the orchestrator goes live, so its pull requests move states |
+| Tue 15 Dec | Thu 17 Dec | 2552 | Orchestrator Function and the ADO state map | Laptop | 2448, 2553, 2559 | Holiday plan (Boroon, 8 Dec). Live by Thu 17 Dec, so the week of human pull requests starts Fri 18 Dec |
+| Fri 18 Dec | Fri 18 Dec | 2562 | `run_id` on every run | Laptop | | Holiday plan (Boroon, 8 Dec) |
+| Fri 18 Dec | Fri 18 Dec | 2560 | PR body template | Laptop | | Holiday plan (Boroon, 8 Dec) |
+| Mon 21 Dec | Mon 21 Dec (was Tue 19 Jan) | 2465 | Spike 0.15: redaction and Universe (before traces and evidence reach Blob) | Laptop | 2451 | Holiday plan (Boroon, 8 Dec) |
+| Tue 22 Dec | Wed 23 Dec | 2563 | Ledger v0: `fact_run`, provisional lines, evidence to Blob | Laptop | 2562, 2465 | Holiday plan (Boroon, 8 Dec) |
+| Thu 24 Dec | Thu 24 Dec | 2564 | OpenTelemetry on day sessions through managed settings | Laptop | 2465 | Holiday plan (Boroon, 8 Dec); Christmas Eve, kept light |
+| Tue 29 Dec | Tue 29 Dec (was Fri 15 to Mon 18 Jan) | 2460 | Spike 0.12: Copilot Studio evaluation from code (before `lcp-verify agent`) | Laptop | The Ignite re-check | Holiday plan (Boroon, 8 Dec) |
+| Wed 30 Dec | Wed 30 Dec (was Wed 13 to Thu 14 Jan) | 2457 | Spike 0.4: `pac copilot` under federated login (needed by Stage 3) | Laptop | The Ignite re-check | Holiday plan (Boroon, 8 Dec) |
+| Thu 31 Dec | Mon 4 Jan | 2566 | Build `lcp-verify` v0 and the first verify profile (Thu 31 Dec, Sat 2 Jan, Mon 4 Jan) | Laptop | 2460 | Holiday plan (Boroon, 8 Dec) |
+| Tue 5 Jan | Tue 5 Jan (was Thu 21 Jan) | 2455 | Spike 0.16: parallel sessions in one gate job (needed by Stage 3) | Laptop | 2451, 2447 | Holiday plan (Boroon, 8 Dec) |
+| Wed 6 Jan | Wed 6 Jan | | **Stage 2 exit test** (plan 11.2), checked against the holiday pull requests | Laptop | Every Stage 2 story | Holiday plan (Boroon, 8 Dec). Not an ADO story |
+| Thu 14 Jan | Thu 14 Jan | 2572 | Finish bootstrapping `factory-lane-1` with its lane test user (**Stage 3 starts**, the day Boroon is back) | Laptop | Stage 2's exit test | Holiday plan (Boroon, 8 Dec) |
+| Fri 15 Jan | Fri 15 Jan (was Wed 20 Jan) | 3106 | A1 pin round 1: move the kits checked in 2740's first pass, and add Dependabot coverage. Copilot CLI's part done (1.0.116, gate PR 42), and pac's (2.15.1, gate PR 33) | Laptop | 2539, 2739, 2740 | Holiday plan (Boroon, 8 Dec) |
+| Mon 18 Jan | Tue 19 Jan | 3282 | Northwind: AC-4 (sample order status) and the accessibility test, in their own pull request | Laptop | 2546 | Holiday plan (Boroon, 8 Dec). First, Boroon chooses how an AI verifier can check AC-4 |
 
 ### This week, in order: Mon 30 Nov to Fri 4 Dec
 
@@ -80,7 +91,28 @@ Start each one only when what it needs is done. The next week is below it, then 
 | Thu 3 | Fix what the first run finds; run again. 2521's last three tasks (2526, 2527, 2528) are due. 2526: the gate pull request, the apply with `--only protected-paths` and the live test pushes, each at Boroon's word. The verifier set's gate PR: **gate PR 45, merged Thu 3** at Boroon's word, before the rerun (Session 75). AC-4 is out of Northwind's spec (Boroon, Thu 3). **Session 74:** run 43168866 installed Northwind; after the role, its attempt 2 passed AC-2 and AC-3, and **run 43232961 passed all three locked tests and both AI verifiers** (AC-1's test fixed first, at Boroon's word). **2546 Done**; AC-4 and the accessibility test moved to **3282** (Boroon, Thu 3) | | |
 | Fri 4 | **2539, the exit test** | | |
 
-Then: 2432 and 2427 on Mon 7 Dec (**both done**). Nothing else this year: 2465, 3106 and 2455 moved to Tue 19, Wed 20 and Thu 21 Jan (Boroon, Tue 8 Dec). Stage 2 still starts Mon 11 Jan, with 2448.
+Then: 2432 and 2427 on Mon 7 Dec (**both done**), and the holiday plan below.
+
+### Holiday plan: Wed 9 Dec to Wed 6 Jan (Boroon, Tue 8 Dec)
+
+Boroon works through the holidays to close Stage 2 by Wed 6 Jan, a month earlier than planned. Off: weekends (except Sat 12 Dec and Sat 2 Jan), Fri 25 Dec, Mon 28 Dec (the Boxing Day holiday, as the 26th is a Saturday), Fri 1 Jan, Thu 7 to Wed 13 Jan (away) and Tue 26 Jan. Paced to his past weekly use: his busiest week, from 23 Nov, was 21.6 active hours and 2.6M output tokens; no week here has more than five build days, and the largest stories sit beside a lighter day.
+
+| Week | Build days | Stories |
+|---|---|---|
+| Wed 9 to Sat 12 Dec | 4 | 2448 (spike 0.13), 2554, 2553 |
+| Mon 14 to Fri 18 Dec | 5 (the heaviest) | 2559, 2552 (the orchestrator, live Thu 17), 2562, 2560 |
+| Mon 21 to Thu 24 Dec | 4 | 2465 (spike 0.15), 2563 (ledger v0), 2564 |
+| Tue 29 Dec to Sat 2 Jan | 4 | 2460 (spike 0.12), 2457 (spike 0.4), 2566 days 1 and 2 |
+| Mon 4 to Wed 6 Jan | 3 | 2566 day 3, 2455 (spike 0.16), **the Stage 2 exit test** |
+
+**The holiday pull requests are the exit test's "week of human PRs"** (plan 11.2: branch, PR and merge events move ADO states correctly for a week of human PRs; every run has a `run_id` and a cost row; every story has time and tokens from its day sessions; evidence for each PR is in Blob). So, from Fri 18 Dec to Wed 6 Jan:
+
+- **At least one human pull request on most build days to `AI-Business-Solutions/ai-factory-nwt`**, the repo the gate runs on, so its evidence reaches Blob. Each carries `AB#<id>` of a Northwind story in the ADO project 2559 maps it to, from a day branch that carries the ID. Small real changes count (a label, a view column, a test), each with its own story.
+- **Pull requests to `GetAI-IP/factory-gates` also carry `AB#<id>`** of their story in `getai-overnight-ai-factory`, for the state moves; the gate does not run on them, so they add no evidence.
+- The planning repo is on github.com, so its pull requests count only if spike 0.13 links github.com too.
+- From Thu 24 Dec (the ledger and day-session telemetry live), every run and story should show a `run_id`, a cost row, and time and tokens. Pull requests from Fri 18 to Wed 23 Dec prove the state moves only.
+
+Stage 3 starts Thu 14 Jan with 2572, the day Boroon is back. Its spikes 0.4 and 0.16 are done before he leaves.
 
 ### Last week, Tue 24 to Fri 27 Nov (Stage 1's 14 open stories, plus the three Stage 0 spikes 2539 needs)
 
@@ -177,3 +209,4 @@ Date them when Stage 4 ends.
 - **7 December 2026 (Session 79, laptop, at Boroon's word).** 2521 is Done on Mon 7 Dec, its Finish Date in ADO (moved there from Thu 3 Dec in revision 20, on 3 December; this file still said Thu 3 Dec). Its last open task, 2527, is answered and Closed, with no gate change. 2528, the identity register check, moved to Stage 3 as a task under 2576 (lane lock and preflight), where the nightly audit runs; its live audit half had already run clean. No other date, state or link changes.
 - **7 December 2026 (Session 80, laptop).** 2427 (spike 0.1) is Done on its date, at Boroon's word: the enterprise on `getai.ghe.com` already bills to an Azure subscription with SPD credits, and GitHub's charges draw on them. Tasks 2429 to 2431 are closed as not needed. No date moves.
 - **8 December 2026 (side session, laptop, at Boroon's word: "close 3059 and move 2465 to January").** 3059, the Northwind project repo, is Done (ADO rev 10; it had no dates); its two after-2539 items are an open item in `docs/progress.md`. 2465 (spike 0.15) moves from Tue 8 Dec to Tue 19 Jan, after 2460, as Stage 0 spikes run before the first build that needs them (plan 11.1) and Stage 2's trace work needs it, not Stage 1 (ADO rev 6). Later the same day, also at his word ("move 3106 and 2455 to January too"): 3106 (the pin round) moves from Wed 9 Dec to Wed 20 Jan (ADO rev 7), and 2455 (spike 0.16, needed before Stage 3) from Thu 10 Dec to Thu 21 Jan (ADO rev 6), after Stage 2's must-do spikes 2448, 2460 and 2465. No other date, state or link changes.
+- **8 December 2026 (side session, laptop, at Boroon's word: "fold in the two spikes and apply it", "Stage 2 closed by 6 Jan", "make my holiday pull requests make up the week of state changes").** The holiday plan: Stage 2 runs Wed 9 Dec to its exit test on Wed 6 Jan, with Sat 12 Dec and Sat 2 Jan worked; off 25 and 28 Dec, 1 Jan, 7 to 13 Jan and 26 Jan. 17 stories dated or moved in ADO, each with a note: 2448, 2554, 2553, 2559, 2552, 2562, 2560, 2465, 2563, 2564, 2460, 2457, 2566, 2455, 2572, 3106 and 3282. 2558 is Done (the internal project has existed since 7 Nov). Spikes 0.4 (2457) and 0.16 (2455) move before he is away, so Stage 3 starts Thu 14 Jan with 2572. Predecessor links not changed.
