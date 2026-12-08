@@ -78,6 +78,34 @@ Made 7 November 2026 (Session 16), at Boroon's word, starting Monday 9 November 
 | Thu 14 Jan | Thu 14 Jan | 2572 | Finish bootstrapping `factory-lane-1` with its lane test user (**Stage 3 starts**, the day Boroon is back) | Laptop | Stage 2's exit test | Holiday plan (Boroon, 8 Dec) |
 | Fri 15 Jan | Fri 15 Jan (was Wed 20 Jan) | 3106 | A1 pin round 1: move the kits checked in 2740's first pass, and add Dependabot coverage. Copilot CLI's part done (1.0.116, gate PR 42), and pac's (2.15.1, gate PR 33) | Laptop | 2539, 2739, 2740 | Holiday plan (Boroon, 8 Dec) |
 | Mon 18 Jan | Tue 19 Jan | 3282 | Northwind: AC-4 (sample order status) and the accessibility test, in their own pull request | Laptop | 2546 | Holiday plan (Boroon, 8 Dec). First, Boroon chooses how an AI verifier can check AC-4 |
+| Wed 20 Jan | Wed 20 Jan | 2573 | Keep or replace the lane's allowed MCP client entry by code | Laptop | 2572 | Dated 8 Dec, at Boroon's word |
+| Wed 20 Jan | Wed 20 Jan | 2574 | Decide MCP's night role for fact lookups and writes (Boroon's decision) | Laptop | 2572 | Dated 8 Dec, at Boroon's word |
+| Thu 21 Jan | Fri 22 Jan | 2576 | Execution workflow: lane lock and preflight | Laptop | 2572 | Dated 8 Dec, at Boroon's word |
+| Mon 25 Jan | Thu 28 Jan | 2577 | `reset_environment.py`: reset with leftover removal and proof (Mon 25, Wed 27, Thu 28; Tue 26 off) | Laptop | 2576 | Dated 8 Dec, at Boroon's word |
+| Fri 29 Jan | Fri 29 Jan | 2843 | Human check when the reset finds a table or column outside the lane solution | Laptop | 2577 | Dated 8 Dec, at Boroon's word |
+| Mon 1 Feb | Wed 3 Feb | 2578 | Copilot CLI executor building live, with `lcp-verify` and TDD | Laptop | 2576, 2577, 2566 | Dated 8 Dec, at Boroon's word |
+| Thu 4 Feb | Fri 5 Feb | 2582 | Driver export and push: `export_lane.py` | Laptop | 2578 | Dated 8 Dec, at Boroon's word |
+| Mon 8 Feb | Mon 8 Feb | 2583 | Driver spec: non-PARK stop checkpoint and transcript location | Laptop | 2582 | Dated 8 Dec, at Boroon's word |
+| Tue 9 Feb | Tue 9 Feb | 2588 | Driver inventories, gate regeneration check and value lint | Laptop | 2582 | Dated 8 Dec, at Boroon's word |
+| Wed 10 Feb | Thu 11 Feb | 2584 | Lane drift check, and `lane/drift` back in `integration-gate` | Laptop | 2582 | Dated 8 Dec, at Boroon's word |
+| Mon 15 Feb | Tue 16 Feb | 2590 | PARK protocol with facts first | Laptop | 2578 | Dated 8 Dec, at Boroon's word |
+| Wed 17 Feb | Thu 18 Feb | 2591 | Verifiers scaled by the pre-floor | Laptop | 2455 | Dated 8 Dec, at Boroon's word |
+| Mon 22 Feb | Tue 23 Feb | 2592 | Two-axis review with Merge Danger; no auto-merge | Laptop | 2591 | Dated 8 Dec, at Boroon's word |
+| Wed 24 Feb | Wed 24 Feb | 2593 | Trace reviewer | Laptop | 2465, 2563 | Dated 8 Dec, at Boroon's word |
+| Thu 25 Feb | Thu 25 Feb | 2595 | Research tickets | Laptop | 2578 | Dated 8 Dec, at Boroon's word |
+| Mon 1 Mar | Tue 2 Mar | 2596 | 05:41 digest and the 09:00 to 10:00 review | Laptop | 2582, 2592 | Dated 8 Dec, at Boroon's word |
+| Wed 3 Mar | Wed 3 Mar | 2597 | Start the weekly routine (the exit test's three nights: Wed 3, Thu 4, Fri 5 Mar) | Laptop | 2596 | Dated 8 Dec, at Boroon's word |
+| Mon 8 Mar | Tue 9 Mar | | **Stage 3 exit test** (plan 11.2), on the nights of Wed 3 to Fri 5 Mar and the seeded tests | Laptop | Every Stage 3 story | Dated 8 Dec, at Boroon's word. Not an ADO story |
+| Wed 10 Mar | Thu 11 Mar | 2600 | Bootstrap lanes 2 and 3 (**Stage 4 starts**) | Laptop | Stage 3's exit test | Dated 8 Dec, at Boroon's word |
+| Mon 15 Mar | Tue 16 Mar | 2601 | Test queue with `queue: max`; a second Test environment if needed | Laptop | 2600 | Dated 8 Dec, at Boroon's word |
+| Wed 17 Mar | Wed 17 Mar | 2602 | NEEDS_WORK re-queue and RESTART | Laptop | 2601 | Dated 8 Dec, at Boroon's word |
+| Thu 18 Mar | Thu 18 Mar | 2604 | The held-out set in `factory-holdout` (the repo exists since 24 Nov, empty) | Laptop |  | Dated 8 Dec, at Boroon's word |
+| Mon 22 Mar | Mon 22 Mar | 2605 | Day-3 reconciliation | Laptop | 2563 | Dated 8 Dec, at Boroon's word |
+| Tue 23 Mar | Wed 24 Mar | 2606 | Matrix v1 with the Power Platform page | Laptop | 2605 | Dated 8 Dec, at Boroon's word |
+| Thu 25 Mar | Thu 25 Mar | 2607 | Weekly seeded-violation tests | Laptop |  | Dated 8 Dec, at Boroon's word |
+| Tue 30 Mar | Wed 31 Mar | 2609 | Gardening scans and the findings list (Mon 29 off) | Laptop |  | Dated 8 Dec, at Boroon's word |
+| Thu 1 Apr | Fri 2 Apr | 2610 | Outer-loop pilot for one AI Managed Services client (can slip to Stage 8) | Laptop | 2566 | Dated 8 Dec, at Boroon's word |
+| Mon 5 Apr | Wed 7 Apr | | **Stage 4 exit test** (plan 11.2): a night of nine stories across three lanes, ten verdicts graded blind, reconciliation, the matrix, the findings list, ten client reports | Laptop | Every Stage 4 story | Dated 8 Dec, at Boroon's word. Not an ADO story |
 
 ### This week, in order: Mon 30 Nov to Fri 4 Dec
 
@@ -113,6 +141,23 @@ Boroon works through the holidays to close Stage 2 by Wed 6 Jan, a month earlier
 - From Thu 24 Dec (the ledger and day-session telemetry live), every run and story should show a `run_id`, a cost row, and time and tokens. Pull requests from Fri 18 to Wed 23 Dec prove the state moves only.
 
 Stage 3 starts Thu 14 Jan with 2572, the day Boroon is back. Its spikes 0.4 and 0.16 are done before he leaves.
+
+### Stages 3 and 4: Thu 14 Jan to Wed 7 Apr (Boroon, Tue 8 Dec)
+
+About four build days a week, as in the holiday plan. Off: weekends, Tue 26 Jan (Australia Day), Fri 26 Mar (Good Friday) and Mon 29 Mar (Easter Monday). The plan's estimates (1.5 to 2 weeks for Stage 3, 2.5 weeks for Stage 4) assume two engineers; one person takes about twice that.
+
+| Weeks | Stories |
+|---|---|
+| Thu 14 to Fri 22 Jan | 2572, 3106, 3282, 2573 and 2574, 2576 |
+| Mon 25 Jan to Fri 5 Feb | 2577, 2843, 2578 (the executor), 2582 |
+| Mon 8 to Thu 18 Feb | 2583, 2588, 2584, 2590, 2591 |
+| Mon 22 Feb to Wed 3 Mar | 2592, 2593, 2595, 2596, 2597; the exit-test nights Wed 3 to Fri 5 Mar |
+| Mon 8 to Tue 9 Mar | **Stage 3 exit test** |
+| Wed 10 to Thu 25 Mar | 2600 (**Stage 4 starts**), 2601, 2602, 2604, 2605, 2606, 2607 |
+| Tue 30 Mar to Fri 2 Apr | 2609, 2610 (can slip to Stage 8) |
+| Mon 5 to Wed 7 Apr | **Stage 4 exit test** |
+
+Predecessor links are not set in ADO; the "Needs first" column above holds the order.
 
 ### Last week, Tue 24 to Fri 27 Nov (Stage 1's 14 open stories, plus the three Stage 0 spikes 2539 needs)
 
@@ -210,3 +255,4 @@ Date them when Stage 4 ends.
 - **7 December 2026 (Session 80, laptop).** 2427 (spike 0.1) is Done on its date, at Boroon's word: the enterprise on `getai.ghe.com` already bills to an Azure subscription with SPD credits, and GitHub's charges draw on them. Tasks 2429 to 2431 are closed as not needed. No date moves.
 - **8 December 2026 (side session, laptop, at Boroon's word: "close 3059 and move 2465 to January").** 3059, the Northwind project repo, is Done (ADO rev 10; it had no dates); its two after-2539 items are an open item in `docs/progress.md`. 2465 (spike 0.15) moves from Tue 8 Dec to Tue 19 Jan, after 2460, as Stage 0 spikes run before the first build that needs them (plan 11.1) and Stage 2's trace work needs it, not Stage 1 (ADO rev 6). Later the same day, also at his word ("move 3106 and 2455 to January too"): 3106 (the pin round) moves from Wed 9 Dec to Wed 20 Jan (ADO rev 7), and 2455 (spike 0.16, needed before Stage 3) from Thu 10 Dec to Thu 21 Jan (ADO rev 6), after Stage 2's must-do spikes 2448, 2460 and 2465. No other date, state or link changes.
 - **8 December 2026 (side session, laptop, at Boroon's word: "fold in the two spikes and apply it", "Stage 2 closed by 6 Jan", "make my holiday pull requests make up the week of state changes").** The holiday plan: Stage 2 runs Wed 9 Dec to its exit test on Wed 6 Jan, with Sat 12 Dec and Sat 2 Jan worked; off 25 and 28 Dec, 1 Jan, 7 to 13 Jan and 26 Jan. 17 stories dated or moved in ADO, each with a note: 2448, 2554, 2553, 2559, 2552, 2562, 2560, 2465, 2563, 2564, 2460, 2457, 2566, 2455, 2572, 3106 and 3282. 2558 is Done (the internal project has existed since 7 Nov). Spikes 0.4 (2457) and 0.16 (2455) move before he is away, so Stage 3 starts Thu 14 Jan with 2572. Predecessor links not changed.
+- **8 December 2026 (side session, laptop, at Boroon's word: "date Stage 3 and 4 stories and update the dashboard").** 26 Stage 3 and 4 stories dated in ADO, each with a note (2572 was already Thu 14 Jan): Stage 3 from Thu 14 Jan to its exit test on Mon 8 to Tue 9 Mar, Stage 4 from Wed 10 Mar to its exit test on Mon 5 to Wed 7 Apr. Off Tue 26 Jan, Fri 26 Mar and Mon 29 Mar. No predecessor links set. 3106 and 3282 keep their dates.

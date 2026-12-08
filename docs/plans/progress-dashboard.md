@@ -4,9 +4,9 @@ The page: **Factory build progress**, https://claude.ai/artifact/DraME5jmLBvouXu
 
 ## What it shows
 
-- One line at the top: scheduled stories done out of all scheduled, the day Stage 1's exit test (ADO 2539) closed, Stage 2's exit test date with the days left, and how many stories are past their finish date. Stage 2's exit test has no ADO story, so its date, Wed 6 Jan 2027 (the holiday plan, Boroon, 8 December 2026), is one constant, `STAGE2_EXIT`, in the page's script; change it there if the date moves (since 8 December 2026).
+- One line at the top: scheduled stories done out of all scheduled, the day Stage 1's exit test (ADO 2539) closed, the next stage exit test's date with the days left, and how many stories are past their finish date. No stage exit test after Stage 1 is an ADO story, so their dates (Stage 2 Wed 6 Jan, Stage 3 Tue 9 Mar, Stage 4 Wed 7 Apr 2027; Boroon, 8 December 2026) are one list, `EXITS`, in the page's script; change it there if a date moves.
 - A **Sync** button.
-- Scheduled stories done against the plan, by day: planned by finish date, done by the day each was closed. It has a line for today and one for Stage 2's exit test.
+- Scheduled stories done against the plan, by day: planned by finish date, done by the day each was closed. It has a line for today and one for each stage exit test in `EXITS`.
 - Next up: the next six open scheduled stories.
 - Past their finish date: open scheduled stories whose finish date has gone.
 - Stories per stage: done, in progress and not started, for stages 0 to 9 and Planning.
