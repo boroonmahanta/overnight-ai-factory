@@ -63,7 +63,7 @@ Made 7 November 2026 (Session 16), at Boroon's word, starting Monday 9 November 
 | Wed 9 Dec | Thu 10 Dec (was Mon 11 to Tue 12 Jan) | 2448 | Spike 0.13: ADO and GHE.com (**Stage 2 starts**) | Laptop | 2539 | Holiday plan (Boroon, 8 Dec) |
 | Fri 11 Dec | Fri 11 Dec | 2554 | Reconcile Agile build v1 with plan Appendix D.2 | Laptop | | Holiday plan (Boroon, 8 Dec). 2558 (the internal ADO project) **Done 8 Dec**: it has existed since 7 Nov |
 | Sat 12 Dec | Sat 12 Dec | 2553 | Custom fields from Appendix D, with the Wayfinder and triage fields | Laptop | 2554 | Holiday plan (Boroon, 8 Dec); a Saturday, to fit the holidays |
-| Mon 14 Dec | Mon 14 Dec | 2559 | Project manifest per engagement (`project.json`) | Laptop | | Holiday plan (Boroon, 8 Dec). Northwind has no ADO project yet: map it to one (Boroon's choice) before the orchestrator goes live, so its pull requests move states |
+| Mon 14 Dec | Mon 14 Dec | 2559 | Project manifest per engagement (`project.json`) | Laptop | | Holiday plan (Boroon, 8 Dec). Northwind maps to `getai-overnight-ai-factory` (Boroon, 8 Dec: no Northwind project of its own), before the orchestrator goes live, so its pull requests move states |
 | Tue 15 Dec | Thu 17 Dec | 2552 | Orchestrator Function and the ADO state map | Laptop | 2448, 2553, 2559 | Holiday plan (Boroon, 8 Dec). Live by Thu 17 Dec, so the week of human pull requests starts Fri 18 Dec |
 | Fri 18 Dec | Fri 18 Dec | 2562 | `run_id` on every run | Laptop | | Holiday plan (Boroon, 8 Dec) |
 | Fri 18 Dec | Fri 18 Dec | 2560 | PR body template | Laptop | | Holiday plan (Boroon, 8 Dec) |
@@ -107,7 +107,7 @@ Boroon works through the holidays to close Stage 2 by Wed 6 Jan, a month earlier
 
 **The holiday pull requests are the exit test's "week of human PRs"** (plan 11.2: branch, PR and merge events move ADO states correctly for a week of human PRs; every run has a `run_id` and a cost row; every story has time and tokens from its day sessions; evidence for each PR is in Blob). So, from Fri 18 Dec to Wed 6 Jan:
 
-- **At least one human pull request on most build days to `AI-Business-Solutions/ai-factory-nwt`**, the repo the gate runs on, so its evidence reaches Blob. Each carries `AB#<id>` of a Northwind story in the ADO project 2559 maps it to, from a day branch that carries the ID. Small real changes count (a label, a view column, a test), each with its own story.
+- **At least one human pull request on most build days to `AI-Business-Solutions/ai-factory-nwt`**, the repo the gate runs on, so its evidence reaches Blob. Each carries `AB#<id>` of a Northwind story in `getai-overnight-ai-factory` (Boroon, 8 Dec), from a day branch that carries the ID. Small real changes count (a label, a view column, a test), each with its own story.
 - **Pull requests to `GetAI-IP/factory-gates` also carry `AB#<id>`** of their story in `getai-overnight-ai-factory`, for the state moves; the gate does not run on them, so they add no evidence.
 - The planning repo is on github.com, so its pull requests count only if spike 0.13 links github.com too.
 - From Thu 24 Dec (the ledger and day-session telemetry live), every run and story should show a `run_id`, a cost row, and time and tokens. Pull requests from Fri 18 to Wed 23 Dec prove the state moves only.
