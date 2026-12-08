@@ -236,7 +236,8 @@ Done, at Boroon's word ("close 3059 and move 2465 to January"): **3059 Done** in
 Decisions: Stage 1 is over (2539 Done, 7 December); the remaining Stage 0 spikes run before the first build that needs them (plan 11.1), so none is needed to end Stage 1.
 Files changed: `docs/plans/schedule.md` (2465's row and the change log), `docs/progress.md` (this entry and an open item for 3059's two after-2539 items).
 Open items: 3059's two after-2539 items (in Open items).
-Next steps: 3106 on Wed 9 Dec and 2455 on Thu 10 Dec, unless Boroon moves them.
+Later the same day, at his word: **3106 moved to Wed 20 Jan** (ADO rev 7) and **2455 to Thu 21 Jan** (ADO rev 6). Nothing is scheduled for the rest of 2026.
+Next steps: Stage 2 starts Mon 11 Jan with 2448 (spike 0.13), then 2457, 2460, 2465, 3106 and 2455. 3282 stays undated.
 
 ## Side session (dashboard and sequencing), 2026-12-07, branch `claude/rule-session-ends-at-acceptance`
 Done: a new standing rule in `CLAUDE.md`, "How Boroon likes to work", in his words.
