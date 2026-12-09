@@ -2216,6 +2216,42 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund --no-update-notifier
           npx playwright install --with-deps chromium
           npx playwright test --config playwright.lcp.config.ts --reporter=html,junit --trace=off
+      # lcp-verify (ADO 2566, task 2568; section 5.9, two copies): the gate's trusted, hash-checked
+      # copy runs each verify profile the project holds, its smoke list, against the build just
+      # imported. Evidence only: its result is not in the verdict (wiring it to the verifiers is
+      # ADO 2591). It signs in by certificate on its own copy of the kit, so it never touches the
+      # locked suite's storage state in gate/playwright/.auth, and the copy, sign-in and all, is
+      # deleted before the step ends, pass or fail. The suite installed the kit; without that
+      # there is nothing to copy.
+      - name: lcp-verify smoke (trusted copy, evidence only)
+        if: ${{ !cancelled() && steps.settings.outputs.ui == 'true' && hashFiles('pr/tests/acceptance/verify/*.profile.yml') != '' }}
+        continue-on-error: true
+        env:
+          MS_AUTH_EMAIL: ${{ steps.settings.outputs.test_user }}
+          MS_AUTH_CREDENTIAL_TYPE: certificate
+          MS_AUTH_CREDENTIAL_PROVIDER: azure-keyvault
+          MS_AUTH_KEYVAULT_ENDPOINT: https://${{ steps.settings.outputs.keyvault }}.vault.azure.net/
+          MS_AUTH_KEYVAULT_SECRET_NAME: ${{ steps.settings.outputs.test_user_cert }}
+        run: |
+          set -euo pipefail
+          kit="$RUNNER_TEMP/lcp-verify-kit"
+          trap 'rm -rf "$kit"' EXIT
+          if [ ! -f gate/playwright/node_modules/@playwright/test/cli.js ]; then
+            echo "::warning::lcp-verify did not run: the locked suite did not install the Playwright kit"
+            exit 1
+          fi
+          mkdir -p "$kit" evidence/lcp-verify
+          cp -R gate/playwright/. "$kit/"
+          rm -rf "$kit/.auth" "$kit/.playwright-ms-auth" "$kit/test-results"
+          status=0
+          for profile in pr/tests/acceptance/verify/*.profile.yml; do
+            name="$(basename "$profile" .profile.yml)"
+            solution="$(sed -n 's/^solution:[[:space:]]*//p' "$profile" | head -n 1 | tr -d "\"' \r")"
+            python3 -I gate/lcp/verify/lcp_verify.py smoke --auth oidc --env "$TEST_ENV_URL" \
+              ${solution:+--solution "$solution"} --profile "$profile" --kit "$kit" \
+              --out "evidence/lcp-verify/$name/evidence.json" || status=1
+          done
+          exit "$status"
       - name: Locked Copilot Studio conversations (Direct Line runner)
         if: steps.settings.outputs.agents == 'true'
         run: |
