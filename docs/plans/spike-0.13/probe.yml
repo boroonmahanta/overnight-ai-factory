@@ -1,0 +1,106 @@
+# Spike 0.13 (plan 11.1, ADO 2448): the orchestrator identity on the Azure DevOps REST API.
+# Published as .github/workflows/probe.yml in AI-Business-Solutions/boards-probe (private,
+# scratch), next to probe/boards_probe.py.
+#
+# Hand start only (workflow_dispatch), and only from main: no pull request code runs
+# (rule 5). One job, as the orchestrator identity only, in environment orch-probe, signed
+# in by GitHub OIDC with no secret. The tenant ID, app ID and ADO names are repository
+# variables of this scratch repo, so the IDs stay out of the public planning repo.
+# Inputs reach the script as environment variables, never as shell text. Nothing is
+# uploaded: the job's log is the record.
+name: boards-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: whoami, create, move, link, comment, read or connections
+        type: choice
+        options: [whoami, create, move, link, comment, read, connections]
+        default: whoami
+      id:
+        description: work item number (move, link, comment, read)
+        type: string
+        default: ""
+      states:
+        description: states to walk, separated by ';' (move)
+        type: string
+        default: ""
+      titles:
+        description: titles of the scratch stories to make, separated by ';' (create)
+        type: string
+        default: ""
+      url:
+        description: a URL to add as a Hyperlink (link)
+        type: string
+        default: ""
+      artifact:
+        description: a vstfs:/// URI to add as an ArtifactLink (link)
+        type: string
+        default: ""
+      artifact_name:
+        description: the link type's name for the artifact (link)
+        type: string
+        default: GitHub Pull Request
+      text:
+        description: comment text (comment)
+        type: string
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: boards-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    environment: orch-probe
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      ADO_ORG: ${{ vars.ADO_ORG }}
+      ADO_PROJECT: ${{ vars.ADO_PROJECT }}
+      PROBE_ID: ${{ inputs.id }}
+      PROBE_STATES: ${{ inputs.states }}
+      PROBE_TITLES: ${{ inputs.titles }}
+      PROBE_URL: ${{ inputs.url }}
+      PROBE_ARTIFACT: ${{ inputs.artifact }}
+      PROBE_ARTIFACT_NAME: ${{ inputs.artifact_name }}
+      PROBE_TEXT: ${{ inputs.text }}
+    steps:
+      - name: Refuse any ref but main
+        run: '[ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::run this from main only"; exit 1; }'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the variables
+        run: |
+          missing=""
+          for v in TENANT_ID ORCH_APP_ID ADO_ORG ADO_PROJECT; do
+            [ -n "${!v:-}" ] || missing="$missing $v"
+          done
+          [ -z "$missing" ] || { echo "::error::repository variables not set:$missing"; exit 1; }
+          echo "variables set"
+        env:
+          TENANT_ID: ${{ vars.TENANT_ID }}
+          ORCH_APP_ID: ${{ vars.ORCH_APP_ID }}
+      - name: Sign in to Azure as the orchestrator identity (OIDC, no secret)
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.ORCH_APP_ID }}
+          tenant-id: ${{ vars.TENANT_ID }}
+          allow-no-subscriptions: true
+      - name: Call Azure DevOps as the orchestrator identity
+        run: python3 -I probe/boards_probe.py "$MODE"
+        env:
+          MODE: ${{ inputs.mode }}
+      - name: Sign out
+        if: always()
+        run: |
+          az logout 2>/dev/null || true
+          az account clear 2>/dev/null || true
+          echo "Azure signed out"
