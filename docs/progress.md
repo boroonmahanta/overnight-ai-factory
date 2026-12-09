@@ -49,6 +49,7 @@ Next steps:
 - **Spike 0.7's exit test is met, on old data** (Session 81, 7 December 2026, ADO 2432, **Done** the same day at Boroon's word; record `docs/plans/spike-0.7/README.md`): the two verifier sessions of gate run 43232961 sum to 52.006750 credits, and the bill for `ai-factory-nwt` on 3 December is 52.00675. No subagent ran. The CLI's cost from telemetry is the billed cost.
 - **Spike 0.13 passed** (Session 82, 9 December 2026, ADO 2448, **Done** the same day at Boroon's word; record `docs/plans/spike-0.13/README.md`). The orchestrator identity `getai-factory-orchestrator` (kept for 2552), as Stakeholder and by GitHub OIDC from `getai.ghe.com`, makes, moves, comments on and links stories on the REST API, with a revision guard. Azure Boards `AB#` links work from GHE.com once the app is installed on the org and the project connected (now `AI-Business-Solutions`, `boards-probe` only). **`Fixes AB#<id>` merged into `main` moves a story straight to Done, by the app**, so "only the orchestrator moves states" needs a guard. The identity can also write the PR link itself. **Edited into the plan and cleaned up the same day, at Boroon's word** (5.3, 5.11, 6.4, 11.1, 14.4, 15.1, C.7). The connection stays, with no repos: the app's install went with the scratch repo, so 2552 installs it again for `ai-factory-nwt`.
 - **The factory project is on "Factory Builds"** (Session 83, 9 December 2026, ADO 2554 and 2553, **Done** the same day). A process inherited from Agile, made by code, for the factory project and future factory projects (Boroon): plan D.2's 14 states on User Story and Bug, a Finding type (New, Decided, Done), and D.1's 36 fields. The 19 client projects stay on "Agile build v1", unchanged. Factory User Stories not started are now in New, not Proposed.
+- **Northwind's `project.json` is on `release`** (gate PR 56, ADO 2559, merged by Boroon on 9 December 2026, `release` at `747cb42` with gate PRs 53 and 55): Northwind maps to `getai-overnight-ai-factory`, `fl1`, `lcp`, **residency tier T1** (Boroon, 9 December 2026). **A new gate rule waits in 2591** (Boroon, 9 December 2026): a pull request that changes no solution files runs no AI checkers, decided by script from the changed files, before `main-gate` goes active; plan 5.9 and Appendix B need an edit with it.
 - **The Ignite re-check is done** (Session 33, 23 November 2026, ADO 3024): `docs/analysis/ignite-2026-recheck.md`. No rename, nothing GA for the night lane's tools, Copilot residency still US and EU only; nine GA items touch the plan, **edited into the plan the same day at Boroon's word**.
 - **ADO matches `docs/plans/schedule.md`** (checked read only by Session 59, 26 November 2026): the state, Start Date and Finish Date of every story from 2427 to 3106 in the schedule's order table.
 - PR 9 (Session 4) and PR 10 (Session 5) are merged.
@@ -195,7 +196,32 @@ Open items:
 
 Next steps: 2559 (Stage 2), then 2552 from Tue 15 Dec.
 
-Time and tokens (measured before the last commit; also in 2554's and 2553's bodies): the parent, sessions `6ab40dbc` and `85af438b` (`--root` the main folder's transcripts), active time 0 h 30 min, from 09 Dec 15:17 to 09 Dec 15:48 (UTC+11), 39,510 output, 9,207,252 processed, of which 8,864,577 were cache reads; the child, session `31bee896` (`--root` this worktree's transcripts), active time 0 h 31 min, from 09 Dec 15:48 to 09 Dec 16:18, 46,600 output, 15,860,977 processed, of which 15,620,843 were cache reads. Together 1 h 01 min. The session prefix `bd755a0c` is the app's ID for the parent, not a transcript's, so the tool does not find it.
+**Later on 9 December (the child session, branch `claude/session-83-records-2559-2591`), at Boroon's word:**
+- **Reviewed gate PR 56** (ADO 2559, David's `project.json`), read only: all four acceptance criteria met. The full suite on its head passed (967 tests, 4 skipped by design). Four points, none blocking, are in the open item below.
+- **Northwind's residency tier is T1** (Boroon, 9 December 2026). Posted on 2559 at his word. Gate PR 56 already set T1.
+- **Boroon merged gate PRs 51, 56, 53 and 55 the same evening.** 51 is Dependabot's Copilot CLI 1.0.120, with its manifest regenerated. 56 is `project.json`, 53 is `lcp-verify`'s skill text and 55 is the trusted `lcp-verify smoke` in Test, evidence only. `release` is at `747cb42`. 53 and 55 merged after 56 with no fresh `self-test` on the combination, so `release` was read back from a download of that commit:
+  - the manifest, rulesets and project checks are clean;
+  - 968 tests ran: 967 pass (4 skipped by design), 1 fails;
+  - the failure is gate PR 55's new test, which also fails on 55's own commit on this Mac (macOS bash 3.2), while its `self-test` on Linux was green. So it is a Mac-only failure.
+- **David's ten questions** (on gate PR 55, for 2566, 2559 and 2560): answers drafted in the session, **not posted** ("Not yet", Boroon). Facts found while drafting:
+  - the lane test user that `lcp-verify app` needs at night is story 2572;
+  - ai-factory-nwt pull requests 6 and 7 show a red gate check only because neither changes a spec ("no acceptance criterion to check");
+  - the PR template in factory-manifestos pull request 3 says `AB#<id>` alone, never `Fixes`.
+- **New gate rule (Boroon, 9 December 2026):** a pull request that changes no solution files (only tests, templates or `.github/`) runs no AI checkers. A script decides this from the changed files, never the AI, so pull requests like ai-factory-nwt 6 and 7 stop going red. **Added as an acceptance criterion on 2591** ("Verifiers scaled by the pre-floor"; read first, rev 6, dates not changed). It lands before `main-gate` goes from Evaluate to active. Plan 5.9 and Appendix B need an edit as part of 2591, as they say one to three checkers, never zero.
+
+Later open item (one):
+- **After gate PRs 55 and 56:**
+  - (a) Four points from the PR 56 review:
+    - two `project.json` files can claim the same repo (2552 should check each repo appears once, ignoring case);
+    - the shared schema checker in `run_workflow.py` lets a trailing newline pass a pattern;
+    - a project folder without `project.json` is skipped by design;
+    - the vault records the ADO organisation as a URL, the manifest as a bare name.
+  - (b) Gate PR 55's new test fails on any Mac (bash 3.2).
+  - (c) Plan Appendix A's `verify-in-test` lacks gate PR 55's smoke step (a plan edit to match merged code).
+  - (d) 2559 is still Awaiting review in ADO, with its criteria met and its PR merged.
+  - (e) David's questions wait for Boroon's answers.
+
+Time and tokens (measured before the last commit; also in 2554's and 2553's bodies): the parent, sessions `6ab40dbc` and `85af438b` (`--root` the main folder's transcripts), active time 0 h 30 min, from 09 Dec 15:17 to 09 Dec 15:48 (UTC+11), 39,510 output, 9,207,252 processed, of which 8,864,577 were cache reads; the child, session `31bee896` (`--root` this worktree's transcripts), active time 0 h 31 min, from 09 Dec 15:48 to 09 Dec 16:18, 46,600 output, 15,860,977 processed, of which 15,620,843 were cache reads. Together 1 h 01 min. The session prefix `bd755a0c` is the app's ID for the parent, not a transcript's, so the tool does not find it. **Measured again before the records commit:** the child, active time 0 h 43 min, from 09 Dec 15:48 to 09 Dec 16:52, 56,957 output, 19,929,880 processed, of which 19,664,328 were cache reads. Its transcript holds nothing after 16:52, so the evening's work (the PR 56 review, the read-backs, the records) is not counted: a floor, not the total.
 
 ## Session 82, 2026-12-08 to 12-09, branch `claude/session-82-2448-ado-ghe`
 
