@@ -72,10 +72,15 @@ def stage_of(title):
     return "Planning", 10
 
 
+# Not started: plan Appendix D.2's first three User Story states, in "Factory Builds"
+# since 9 December 2026 (Session 83), and Epic and Feature's "Proposed".
+NOT_STARTED = ("New", "Refining", "Ready to build", "Proposed")
+
+
 def category(state):
     if state in ("Done", "Closed"):
         return "done"
-    if state == "Proposed":
+    if state in NOT_STARTED:
         return "proposed"
     return "active"
 
