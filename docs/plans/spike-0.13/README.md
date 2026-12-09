@@ -2,7 +2,7 @@
 
 Plan section 11.1, row 0.13 (ADO 2448, parent 2434). Session 82 (app title "69. Stage 0 - Spike - ADO and GHE.com (2448)"), from Tuesday 8 December 2026, on the laptop. Dated Wednesday 9 to Thursday 10 December (the holiday plan). The first Stage 2 story. 2552 (the orchestrator Function, Tuesday 15 to Thursday 17 December) depends on it.
 
-**Status: passed, 9 December 2026 (proposed; the verdict is Boroon's).** All three parts ran that morning. The identity made, moved, commented on and linked stories by the REST API as Stakeholder, and `AB#` links came from GHE.com. **The clash is real:** `Fixes AB#<id>` merged into `main` moved a story from Proposed straight to Done, by the Azure Boards app. The fallback works too: the identity wrote a GitHub Pull Request link in the app's own form. The scratch is not cleaned up yet (waits on Boroon's word). Boroon's words on 9 December: "make the app, its ADO entry, the test repo and the credential, and run Part 1"; then he made the connection, and said "You merge them" for Part 2's three scratch PRs.
+**Status: passed, 9 December 2026 (proposed; the verdict is Boroon's).** All three parts ran that morning. The identity made, moved, commented on and linked stories by the REST API as Stakeholder, and `AB#` links came from GHE.com. **The clash is real:** `Fixes AB#<id>` merged into `main` moved a story from Proposed straight to Done, by the Azure Boards app. The fallback works too: the identity wrote a GitHub Pull Request link in the app's own form. **Edited into the plan and cleaned up the same day, at Boroon's word** ("update docs with these findings and progress.md file too and then clean up"). Boroon's words on 9 December: "make the app, its ADO entry, the test repo and the credential, and run Part 1"; then he made the connection, and said "You merge them" for Part 2's three scratch PRs.
 
 **Exit test (plan 11.1):** the orchestrator service principal changes states and writes links on the Azure DevOps REST API, and Azure Boards `AB#` links work from GHE.com. **If the `AB#` links fail:** the orchestrator Function writes the links itself. Plan 6.4: every engagement PR carries `AB#<id>`, and only the orchestrator service principal moves states.
 
@@ -55,7 +55,7 @@ Made at Boroon's word on 9 December 2026, except the connection (his portal step
 | Repo `AI-Business-Solutions/boards-probe` (private, scratch), with `.github/workflows/probe.yml`, `probe/boards_probe.py` (copies here), an `integration` branch and four repository variables (`TENANT_ID`, `ORCH_APP_ID`, `ADO_ORG`, `ADO_PROJECT`) | `getai.ghe.com` | `gh`, as Boroon (files by the contents API) | Made 9 December | Deleted. No `factory` property, so no org ruleset and no gate run applies to it |
 | GitHub environment `orch-probe` | that repo | the first run | | Deleted with the repo |
 | Federated credential `boards-probe-orch` on the app, subject `repo:AI-Business-Solutions@<org-id>/boards-probe@<repo-id>:environment:orch-probe` | the app | `az ad app federated-credential create`, as Boroon | Made 9 December, 01:07 UTC | Deleted |
-| The GitHub connection to `AI-Business-Solutions`, with `boards-probe` only, and the Azure Boards app on that repo only | the project, and the GHE.com org | **Boroon, in the portal** | Made 9 December, about 02:16 UTC (app installed for selected repos; connection read back by the identity: one connection, `boards-probe` only) | Boroon's choice at the end: keep it for Northwind's holiday PRs (swap `boards-probe` for `ai-factory-nwt`), or remove it |
+| The GitHub connection to `AI-Business-Solutions`, with `boards-probe` only, and the Azure Boards app on that repo only | the project, and the GHE.com org | **Boroon, in the portal** | Made 9 December, about 02:16 UTC (app installed for selected repos; connection read back by the identity: one connection, `boards-probe` only) | The connection is kept, now with no repos; the app's install went with the repo (finding 20). 2552 installs the app for `ai-factory-nwt` and adds it to the connection |
 | Scratch User Stories A, B, C ("Spike 0.13 scratch ...") | `getai-overnight-ai-factory` | the identity | Made in Part 1: 3418, 3419, 3420 | Set to Removed by the identity (the dashboard skips Removed stories), then deleted at Boroon's word |
 | Scratch PRs 1 to 3 (merged by Claude as Boroon, at his word) and PR 4 (open, not to be merged), with branches `spike-a` to `spike-d` | `boards-probe` | `gh`, as Boroon | Made 9 December | Deleted with the repo |
 
@@ -126,14 +126,22 @@ PR 4 into `main` names no work item (left open, not merged). Run 44685261, as th
 
 The exit test is met. As `getai-factory-orchestrator`, by GitHub OIDC from a `getai.ghe.com` job with Stakeholder access, the identity changed states (with a revision guard) and wrote links on the REST API. Azure Boards `AB#` links work from GHE.com once the app is installed and the project connected. The fallback (the orchestrator writes the PR link itself) also works.
 
-## Proposed plan edits (not made; Boroon's word)
+## Plan edits (made 9 December 2026, at Boroon's word)
 
-1. **11.1, row 0.13:** passed, 9 December 2026, with the results above.
-2. **6.4:** add how "only the orchestrator moves states" is kept (finding 17), and that an engagement project's connection needs the Azure Boards app on that org, for selected repos only (finding 15).
-3. **5.3 (identities):** the orchestrator identity is `getai-factory-orchestrator`, Stakeholder in each engagement project's Contributors, added by the Service Principal Entitlements API (findings 10 and 11).
-4. **Appendix C.7 (PR body):** `AB#<id>` alone, with no state word before it, and accept the app's rewritten link (finding 16).
-5. **14.4:** one row for spike 0.13's verdict and the guard.
+Edited into `docs/sources/plan-v3.1.md`:
 
-## Clean-up
+1. **5.3:** a paragraph on the orchestrator identity: `getai-factory-orchestrator`, Stakeholder in each project's Contributors, added by the Service Principal Entitlements API; OIDC from a GHE.com job tested, the Azure Function's sign-in left to 2552 (findings 10 to 12).
+2. **5.11:** the opening paragraph's "[unverified]" and "not researched" replaced with the results; new paragraphs on links (the app, the orchestrator's own link with the repo GUID, the artifact query) and on the app moving states, with the guard still to choose (findings 14 and 16 to 19).
+3. **6.4:** `AB#<id>` alone in the PR description; the app installed per org for the project's repos only, and the connection; the orchestrator-only rule needs a guard (findings 15 and 17).
+4. **11.1, row 0.13** and **15.1:** passed, 9 December 2026.
+5. **14.4:** a row, "ADO and GHE.com".
+6. **C.7:** `AB#<id>` alone in the PR body.
 
-Not started. Waits on Boroon's word: delete the repo `boards-probe` (with its PRs, branches and environment) and the credential `boards-probe-orch`; set 3418 to 3420 to Removed by the identity; keep or remove the connection and the app on `AI-Business-Solutions` (the table above). The app registration and its ADO entry stay for 2552.
+## Clean-up (9 December 2026, at Boroon's word)
+
+- **3418, 3419 and 3420 set to Removed by the identity** (runs 44689411, 44718826 and 44720016; from Testing, Done and Proposed). Each move also checked the revision guard again (HTTP 412 on the stale write). Removed stories stay in ADO; the dashboard skips them.
+- **The credential `boards-probe-orch` deleted** (the app now has 0 federated credentials).
+- **The repo `AI-Business-Solutions/boards-probe` deleted** (read back: 404), with its PRs, branches, environment and variables. The copies here are the only record of the probe.
+- **Kept for 2552:** the Entra app `getai-factory-orchestrator` and its ADO entry (Stakeholder, Contributors).
+
+20. **Deleting the only selected repo removed the Azure Boards app's install from the org,** and the project's GitHub connection was left with no repos (read back: one connection, 0 repos; the app no longer in `AI-Business-Solutions`' installations). So before Northwind's PRs carry `AB#` (Fri 18 Dec), the app is installed again on `AI-Business-Solutions` for `ai-factory-nwt` only, and the connection gets that repo, or is removed and made again. Portal steps, as above; for 2552.
