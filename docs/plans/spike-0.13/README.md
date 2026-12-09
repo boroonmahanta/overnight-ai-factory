@@ -2,7 +2,7 @@
 
 Plan section 11.1, row 0.13 (ADO 2448, parent 2434). Session 82 (app title "69. Stage 0 - Spike - ADO and GHE.com (2448)"), from Tuesday 8 December 2026, on the laptop. Dated Wednesday 9 to Thursday 10 December (the holiday plan). The first Stage 2 story. 2552 (the orchestrator Function, Tuesday 15 to Thursday 17 December) depends on it.
 
-**Status: passed, 9 December 2026 (proposed; the verdict is Boroon's).** All three parts ran that morning. The identity made, moved, commented on and linked stories by the REST API as Stakeholder, and `AB#` links came from GHE.com. **The clash is real:** `Fixes AB#<id>` merged into `main` moved a story from Proposed straight to Done, by the Azure Boards app. The fallback works too: the identity wrote a GitHub Pull Request link in the app's own form. **Edited into the plan and cleaned up the same day, at Boroon's word** ("update docs with these findings and progress.md file too and then clean up"). Boroon's words on 9 December: "make the app, its ADO entry, the test repo and the credential, and run Part 1"; then he made the connection, and said "You merge them" for Part 2's three scratch PRs.
+**Status: passed, 9 December 2026. ADO 2448 is Done** (Boroon, 9 December 2026: "mark 2448 Done"). All three parts ran that morning. The identity made, moved, commented on and linked stories by the REST API as Stakeholder, and `AB#` links came from GHE.com. **The clash is real:** `Fixes AB#<id>` merged into `main` moved a story from Proposed straight to Done, by the Azure Boards app. The fallback works too: the identity wrote a GitHub Pull Request link in the app's own form. **Edited into the plan and cleaned up the same day, at Boroon's word** ("update docs with these findings and progress.md file too and then clean up"). Boroon's words on 9 December: "make the app, its ADO entry, the test repo and the credential, and run Part 1"; then he made the connection, and said "You merge them" for Part 2's three scratch PRs.
 
 **Exit test (plan 11.1):** the orchestrator service principal changes states and writes links on the Azure DevOps REST API, and Azure Boards `AB#` links work from GHE.com. **If the `AB#` links fail:** the orchestrator Function writes the links itself. Plan 6.4: every engagement PR carries `AB#<id>`, and only the orchestrator service principal moves states.
 
@@ -122,7 +122,7 @@ PR 4 into `main` names no work item (left open, not merged). Run 44685261, as th
 18. **The fallback works, with one catch.** The identity can write a GitHub Pull Request link that ADO treats like the app's own (same form, same artifact query result). But the `<repo-guid>` in the link is internal to the connection: the documented `githubconnections/{id}/repos` API returns only the repo's URL. It can be read from any link the app has already made for that repo. So the orchestrator would keep one GUID per connected repo, read once.
 19. **The artifact query finds a PR's stories** without reading the PR body: `artifacturiquery` with `vstfs:///GitHub/PullRequest/<repo-guid>%2f<number>`. It needs the same GUID.
 
-## Verdict (proposed: passed)
+## Verdict: passed
 
 The exit test is met. As `getai-factory-orchestrator`, by GitHub OIDC from a `getai.ghe.com` job with Stakeholder access, the identity changed states (with a revision guard) and wrote links on the REST API. Azure Boards `AB#` links work from GHE.com once the app is installed and the project connected. The fallback (the orchestrator writes the PR link itself) also works.
 
