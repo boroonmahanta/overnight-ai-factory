@@ -262,6 +262,15 @@ Next steps: none for 2432.
 
 Time and tokens (session `d59e8cd1`, measured before the commit; also in 2432's body): active time 0 h 13 min (gaps over 10 minutes not counted), from 07 Dec 13:06 to 07 Dec 13:19 (UTC+11). Tokens: 25,910 output; 5,178,900 processed in all, of which 4,997,015 were cache reads. From 1 local transcript(s).
 
+## Side session (dashboard and sequencing), 2026-12-08, branch `claude/northwind-holiday-stories`
+Done, at Boroon's word:
+- **The help for Stage 2.** A second engineer joins Stage 2 for three days this week and next (name in ADO, not here, as this repo is public). He has Write on `GetAI-IP/factory-gates` and `factory-manifestos` and System Administrator in `factory-lane-1`. 2559, 2560 and 2566 (with tasks 2567 to 2569) carry full briefs and acceptance criteria, and 2566 a note from Boroon that it can start as soon as the earlier stories are done; no dates moved.
+- **The project wiki** `getai-overnight-ai-factory.wiki` exists, with one page, "Starter brief for engineers joining the factory", linked from 2559, 2560 and 2566.
+- **The Northwind holiday stories:** Feature 3412 and stories 3413 to 3417 (Fri 18 Dec to Mon 4 Jan), each with a brief and acceptance criteria, in the schedule and on the dashboard.
+Files changed: `docs/plans/schedule.md`, `docs/progress.md`.
+Open items: who builds and who writes the locked tests for each of 3413 to 3417 (they swap; the second engineer is available to Fri 18 Dec).
+Next steps: 2448 (spike 0.13) on Wed 9 Dec.
+
 ## Side session (dashboard and sequencing), 2026-12-08, branch `claude/date-stages-3-4`
 Done, at Boroon's word ("date Stage 3 and 4 stories and update the dashboard"): **26 Stage 3 and 4 stories dated in ADO** (`docs/plans/schedule.md`, "Stages 3 and 4"). Stage 3 runs Thu 14 Jan to its exit test on **Mon 8 to Tue 9 Mar** (nights Wed 3 to Fri 5 Mar); Stage 4 runs Wed 10 Mar to its exit test on **Mon 5 to Wed 7 Apr**. Off Tue 26 Jan, Fri 26 Mar and Mon 29 Mar. The dashboard's top line now names the next stage exit test, and its chart marks all three (`EXITS` in the page's script, as no exit test is an ADO story); its plan order follows the schedule.
 Files changed: `docs/plans/schedule.md`, `docs/plans/progress-dashboard.md`, `docs/progress.md`.
