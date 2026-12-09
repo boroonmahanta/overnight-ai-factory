@@ -2,7 +2,7 @@
 
 Plan section 11.1, row 0.13 (ADO 2448, parent 2434). Session 82 (app title "69. Stage 0 - Spike - ADO and GHE.com (2448)"), from Tuesday 8 December 2026, on the laptop. Dated Wednesday 9 to Thursday 10 December (the holiday plan). The first Stage 2 story. 2552 (the orchestrator Function, Tuesday 15 to Thursday 17 December) depends on it.
 
-**Status: planned, not run.** Nothing is made yet. The scratch list below waits on Boroon's word.
+**Status: Part 1 passed (9 December 2026); Part 2 waits on Boroon's portal step.** Boroon's word on 9 December: "make the app, its ADO entry, the test repo and the credential, and run Part 1". All four were made that morning, by code as Boroon (the table below). Part 2 waits on his portal step.
 
 **Exit test (plan 11.1):** the orchestrator service principal changes states and writes links on the Azure DevOps REST API, and Azure Boards `AB#` links work from GHE.com. **If the `AB#` links fail:** the orchestrator Function writes the links itself. Plan 6.4: every engagement PR carries `AB#<id>`, and only the orchestrator service principal moves states.
 
@@ -46,17 +46,17 @@ Three parts, in one sitting where possible. The probe job runs on `getai.ghe.com
 
 ## What gets made
 
-Proposed names. Nothing here is made until Boroon says so.
+Made at Boroon's word on 9 December 2026, except the connection (his portal step) and the scratch stories (Part 1). The app's IDs are in ADO 2448, not here.
 
-| Thing | Where | Made by | After the spike |
-|---|---|---|---|
-| Entra app `getai-factory-orchestrator` and its service principal | GET AI tenant | `az`, as Boroon | **Kept** for 2552, the orchestrator (like `getai-fl1-exec` after spike 0.2) |
-| Its entry in Azure DevOps: Stakeholder, Contributors in `getai-overnight-ai-factory` | `getai` organisation | the Service Principal Entitlements API, as Boroon | **Kept** for 2552. Basic only if Stakeholder fails a step |
-| Repo `AI-Business-Solutions/boards-probe` (private, scratch), with `probe.yml`, `probe/boards_probe.py`, an `integration` branch and four repository variables | `getai.ghe.com` | `gh` and `git`, as Boroon | Deleted. No `factory` property, so no org ruleset and no gate run applies to it |
-| GitHub environment `orch-probe` | that repo | the first run | Deleted with the repo |
-| Federated credential `boards-probe-orch` on the app, subject `repo:AI-Business-Solutions@703381/boards-probe@<repo-id>:environment:orch-probe` | the app | `az`, as Boroon | Deleted |
-| The GitHub connection to `AI-Business-Solutions`, with `boards-probe` only, and the Azure Boards app on that repo only | the project, and the GHE.com org | **Boroon, in the portal** | Boroon's choice at the end: keep it for Northwind's holiday PRs (swap `boards-probe` for `ai-factory-nwt`), or remove it |
-| Scratch User Stories A, B, C ("Spike 0.13 scratch ...") | `getai-overnight-ai-factory` | the identity | Set to Removed by the identity (the dashboard skips Removed stories), then deleted at Boroon's word |
+| Thing | Where | Made by | State | After the spike |
+|---|---|---|---|---|
+| Entra app `getai-factory-orchestrator` and its service principal (single tenant, no secret, no certificate, no API permissions) | GET AI tenant | `az ad app create`, `az ad sp create`, as Boroon | Made 9 December, about 01:00 UTC | **Kept** for 2552, the orchestrator (like `getai-fl1-exec` after spike 0.2) |
+| Its entry in Azure DevOps: **Stakeholder**, in `[getai-overnight-ai-factory]\Contributors` | `getai` organisation | `POST .../_apis/serviceprincipalentitlements` (7.1-preview.1), as Boroon | Made 9 December; read back: descriptor kind `aadsp`, the one group | **Kept** for 2552. Basic only if Stakeholder fails a step |
+| Repo `AI-Business-Solutions/boards-probe` (private, scratch), with `.github/workflows/probe.yml`, `probe/boards_probe.py` (copies here), an `integration` branch and four repository variables (`TENANT_ID`, `ORCH_APP_ID`, `ADO_ORG`, `ADO_PROJECT`) | `getai.ghe.com` | `gh`, as Boroon (files by the contents API) | Made 9 December | Deleted. No `factory` property, so no org ruleset and no gate run applies to it |
+| GitHub environment `orch-probe` | that repo | the first run | | Deleted with the repo |
+| Federated credential `boards-probe-orch` on the app, subject `repo:AI-Business-Solutions@<org-id>/boards-probe@<repo-id>:environment:orch-probe` | the app | `az ad app federated-credential create`, as Boroon | Made 9 December, 01:07 UTC | Deleted |
+| The GitHub connection to `AI-Business-Solutions`, with `boards-probe` only, and the Azure Boards app on that repo only | the project, and the GHE.com org | **Boroon, in the portal** | Not made | Boroon's choice at the end: keep it for Northwind's holiday PRs (swap `boards-probe` for `ai-factory-nwt`), or remove it |
+| Scratch User Stories A, B, C ("Spike 0.13 scratch ...") | `getai-overnight-ai-factory` | the identity | Part 1 | Set to Removed by the identity (the dashboard skips Removed stories), then deleted at Boroon's word |
 
 Cost: Stakeholder is free; a few minutes of Actions; no AI credits.
 
@@ -75,7 +75,30 @@ Only after Part 1, when the scratch repo exists. Browser, signed in as you on bo
 
 ## Results
 
-Not run yet.
+### Part 1: the identity on the REST API (9 December 2026): passed
+
+Six runs of `probe.yml` in `AI-Business-Solutions/boards-probe`, from `main`, about 01:09 to 01:35 UTC, each signed in by GitHub OIDC as `getai-factory-orchestrator` (the subject claim as above). The first run was about 2 minutes after the credential was made, and its sign-in worked. Azure DevOps answers below are as the probe printed them.
+
+| Step | Run | What happened |
+|---|---|---|
+| 1 `whoami` | 44660841 | `connectionData` 200: authenticated as `getai-factory-orchestrator`, descriptor kind `aadsp`. The project read back as private, and a WIQL query counted 153 User Stories |
+| 2 `create` | 44671781 | Three User Stories made, 200 each: **3418 (A), 3419 (B), 3420 (C)**, "Spike 0.13 scratch A (delete after)" and so on, each at rev 1 in Proposed, `System.CreatedBy` the identity |
+| 3 `move` | 44672011 | A went Proposed, Ready to build, Building, Testing, 200 each, at revs 2 to 4, `System.ChangedBy` the identity, reason "Moved out of state ..." each time. The fourth write carried `test /rev = 1` on rev 4 and was **refused: HTTP 412, `TestPatchOperationFailedException`, `VS403351`**, so the orchestrator's revision guard works |
+| 4 `comment` | 44675691 | A comment on A, 200, by the identity |
+| 4 `link` | 44675876 | A Hyperlink to the repo's `integration` branch on A, 200, read back in A's relations |
+| 5 `connections` | 44677631 | `githubconnections` 200 with no connections: the identity can read the project's GitHub connections. (The script now prints the count) |
+| read A | 44679716 | A at rev 6 in Testing. All six updates by the identity: four state changes, the comment (rev 5) and the Hyperlink (rev 6) |
+
+**Findings from Part 1:**
+
+10. **Stakeholder is enough for the orchestrator's writes.** Make, move, comment on and link a User Story, as a service principal with Stakeholder access (free) in the project's Contributors. Basic was not needed. Tags were not tried (point 2: a Stakeholder can't add a new tag name in a private project; the orchestrator should use existing tags only).
+11. **The service principal entry takes one API call,** `POST https://vsaex.dev.azure.com/getai/_apis/serviceprincipalentitlements?api-version=7.1-preview.1` with the Enterprise app's object ID, `accountLicenseType: stakeholder` and `groupType: projectContributor`. Its reply listed no project groups, but the Graph memberships API showed it in `[getai-overnight-ai-factory]\Contributors`. Its access shows as "pending" until it first signs in. 2552 can make each engagement's entry the same way.
+12. **ADO writes the identity's display name as the changer,** "getai-factory-orchestrator", so the board shows who moved a story. Its unique name is `<tenant-id>\<object-id>`.
+13. **A new GHE.com credential worked about 2 minutes after it was made.** Spike 0.2 said to wait about 5.
+
+### Part 2 and Part 3
+
+Not run yet. Part 2 waits on Boroon's portal step above.
 
 ## Clean-up
 

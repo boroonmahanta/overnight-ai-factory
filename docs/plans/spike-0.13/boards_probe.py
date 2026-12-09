@@ -257,6 +257,7 @@ def connections():
     status, data = call("GET", f"{PBASE}/_apis/githubconnections?api-version={API}-preview", expect_fail=True)
     if status != 200:
         return 0  # recorded: the caller may not read connections
+    print(f"  GitHub connections in the project: {len(data.get('value', []))}")
     for conn in data.get("value", []):
         print(f"  connection {conn.get('id')}: {conn.get('name')} ({conn.get('authorizationType', '')})")
         s, repos = call("GET", f"{PBASE}/_apis/githubconnections/{conn.get('id')}/repos?api-version={API}-preview",
