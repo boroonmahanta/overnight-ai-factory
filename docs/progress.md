@@ -47,6 +47,7 @@ Next steps:
 
   **Billing identity: the job token** (Boroon, 26 November 2026). Application Insights waits on Azure access (as 3060). Nine proposed plan edits wait on him.
 - **Spike 0.7's exit test is met, on old data** (Session 81, 7 December 2026, ADO 2432, **Done** the same day at Boroon's word; record `docs/plans/spike-0.7/README.md`): the two verifier sessions of gate run 43232961 sum to 52.006750 credits, and the bill for `ai-factory-nwt` on 3 December is 52.00675. No subagent ran. The CLI's cost from telemetry is the billed cost.
+- **Spike 0.13 passed (proposed)** (Session 82, 9 December 2026, ADO 2448, Building; record `docs/plans/spike-0.13/README.md`). The orchestrator identity `getai-factory-orchestrator` (kept for 2552), as Stakeholder and by GitHub OIDC from `getai.ghe.com`, makes, moves, comments on and links stories on the REST API, with a revision guard. Azure Boards `AB#` links work from GHE.com once the app is installed on the org and the project connected (now `AI-Business-Solutions`, `boards-probe` only). **`Fixes AB#<id>` merged into `main` moves a story straight to Done, by the app**, so "only the orchestrator moves states" needs a guard. The identity can also write the PR link itself. The scratch is not cleaned up yet.
 - **The Ignite re-check is done** (Session 33, 23 November 2026, ADO 3024): `docs/analysis/ignite-2026-recheck.md`. No rename, nothing GA for the night lane's tools, Copilot residency still US and EU only; nine GA items touch the plan, **edited into the plan the same day at Boroon's word**.
 - **ADO matches `docs/plans/schedule.md`** (checked read only by Session 59, 26 November 2026): the state, Start Date and Finish Date of every story from 2427 to 3106 in the schedule's order table.
 - PR 9 (Session 4) and PR 10 (Session 5) are merged.
@@ -162,6 +163,34 @@ Next steps:
 - **Spike 0.1's exit test is met at Boroon's word** (Session 80, 7 December 2026, ADO 2427). The enterprise on `getai.ghe.com` is billed through an Azure subscription with SPD credits (its ID in ADO 2427), and GitHub's charges draw on the credits (Boroon knows it for a fact; no invoice was read). GET AI has SPD credits on other subscriptions too, about AUD 55,000 for the year; once they run out, it pays cash. Record: `docs/plans/spike-0.1/README.md`. **2427 is Done** (7 December 2026, at his word), with tasks 2429 to 2431 closed as not needed.
 
 ## Log
+
+## Session 82, 2026-12-08 to 12-09, branch `claude/session-82-2448-ado-ghe`
+
+App title "69. Stage 0 - Spike - ADO and GHE.com (2448)". ADO 2448, spike 0.13, the first Stage 2 story. On the laptop, in its own worktree from `main` at `359928c`. Record: `docs/plans/spike-0.13/README.md`.
+
+Done:
+- **8 December:** desk checks (nine points) and the plan, the probe workflow and script. Nothing made.
+- **9 December, at Boroon's word** ("make the app, its ADO entry, the test repo and the credential, and run Part 1"), all by code as him:
+  - the Entra app `getai-factory-orchestrator` and its service principal (no secret, no permissions); **kept for 2552**;
+  - its ADO entry, **Stakeholder** in `getai-overnight-ai-factory` Contributors, by the Service Principal Entitlements API; **kept for 2552**;
+  - the scratch repo `AI-Business-Solutions/boards-probe` (private, no `factory` property) and the credential `boards-probe-orch`.
+- **Part 1 passed:** by GitHub OIDC from `getai.ghe.com`, as Stakeholder, the identity read the project, made three scratch stories (3418 to 3420), moved one through four states (a stale revision refused, HTTP 412), commented, added a Hyperlink, and read the project's GitHub connections.
+- **Boroon connected the project** to `AI-Business-Solutions`, `boards-probe` only. The org was not listed until the Azure Boards app was installed on it first (selected repos only).
+- **Part 2:** `AB#` links work from GHE.com (commit, PR and merge commit, within seconds, by "Azure Boards"). **`Fixes AB#` merged into `main` moved a story from Proposed straight to Done**; into `integration`, nothing. Boroon said "You merge them" for the three scratch PRs, so Claude merged them as him.
+- **Part 3 passed:** the identity wrote a GitHub Pull Request link in the app's own form, and the artifact query indexes it the same.
+- 2448 moved to **Building** in ADO, with the IDs in its body (kept out of this public repo).
+
+Decisions: none beyond the go-aheads above. The verdict (passed) and five plan edits are proposed in the README, not made.
+
+Files changed: `docs/plans/spike-0.13/` (new: `README.md`, `probe.yml`, `boards_probe.py`), `docs/progress.md`, `docs/plans/schedule.md` (2448's row and a change line), `CLAUDE.md` (a map row).
+
+Open items:
+- **Boroon's holiday pull requests to `ai-factory-nwt` (from Fri 18 Dec) must say `AB#<id>` alone,** never `Fixes AB#<id>` or a state name before it, or the app moves the Northwind story to Done when the PR merges into `main` (finding 17). The guard for this (a gate check or a process rule) belongs with 2552, 2554 or 2560.
+- `tools/session_usage.py` run from a worktree looks only in the worktree's transcript folder, so it missed this session's second day. Pass `--root ~/.claude/projects/-Users-Local-VS-Code-10-overnight-ai-factory` (as here).
+
+Next steps: Boroon's word on the clean-up (delete the scratch repo and credential, the scratch stories to Removed, keep or swap the connection) and on Done. Then 2554 on Fri 11 Dec.
+
+Time and tokens (session `e70e889a`, measured before the commit; also in 2448's body): active time 1 h 18 min (gaps over 10 minutes not counted), from 08 Dec 17:51 to 09 Dec 13:31 (UTC+11). Tokens: 103,001 output; 32,131,171 processed in all, of which 31,058,780 were cache reads. From 1 local transcript(s).
 
 ## Session 80, 2026-12-07, branch `claude/session-80-2427-spike-0-1`
 

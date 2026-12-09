@@ -2,7 +2,7 @@
 
 Plan section 11.1, row 0.13 (ADO 2448, parent 2434). Session 82 (app title "69. Stage 0 - Spike - ADO and GHE.com (2448)"), from Tuesday 8 December 2026, on the laptop. Dated Wednesday 9 to Thursday 10 December (the holiday plan). The first Stage 2 story. 2552 (the orchestrator Function, Tuesday 15 to Thursday 17 December) depends on it.
 
-**Status: Part 1 passed (9 December 2026); Part 2 waits on Boroon's portal step.** Boroon's word on 9 December: "make the app, its ADO entry, the test repo and the credential, and run Part 1". All four were made that morning, by code as Boroon (the table below). Part 2 waits on his portal step.
+**Status: passed, 9 December 2026 (proposed; the verdict is Boroon's).** All three parts ran that morning. The identity made, moved, commented on and linked stories by the REST API as Stakeholder, and `AB#` links came from GHE.com. **The clash is real:** `Fixes AB#<id>` merged into `main` moved a story from Proposed straight to Done, by the Azure Boards app. The fallback works too: the identity wrote a GitHub Pull Request link in the app's own form. The scratch is not cleaned up yet (waits on Boroon's word). Boroon's words on 9 December: "make the app, its ADO entry, the test repo and the credential, and run Part 1"; then he made the connection, and said "You merge them" for Part 2's three scratch PRs.
 
 **Exit test (plan 11.1):** the orchestrator service principal changes states and writes links on the Azure DevOps REST API, and Azure Boards `AB#` links work from GHE.com. **If the `AB#` links fail:** the orchestrator Function writes the links itself. Plan 6.4: every engagement PR carries `AB#<id>`, and only the orchestrator service principal moves states.
 
@@ -55,8 +55,9 @@ Made at Boroon's word on 9 December 2026, except the connection (his portal step
 | Repo `AI-Business-Solutions/boards-probe` (private, scratch), with `.github/workflows/probe.yml`, `probe/boards_probe.py` (copies here), an `integration` branch and four repository variables (`TENANT_ID`, `ORCH_APP_ID`, `ADO_ORG`, `ADO_PROJECT`) | `getai.ghe.com` | `gh`, as Boroon (files by the contents API) | Made 9 December | Deleted. No `factory` property, so no org ruleset and no gate run applies to it |
 | GitHub environment `orch-probe` | that repo | the first run | | Deleted with the repo |
 | Federated credential `boards-probe-orch` on the app, subject `repo:AI-Business-Solutions@<org-id>/boards-probe@<repo-id>:environment:orch-probe` | the app | `az ad app federated-credential create`, as Boroon | Made 9 December, 01:07 UTC | Deleted |
-| The GitHub connection to `AI-Business-Solutions`, with `boards-probe` only, and the Azure Boards app on that repo only | the project, and the GHE.com org | **Boroon, in the portal** | Not made | Boroon's choice at the end: keep it for Northwind's holiday PRs (swap `boards-probe` for `ai-factory-nwt`), or remove it |
-| Scratch User Stories A, B, C ("Spike 0.13 scratch ...") | `getai-overnight-ai-factory` | the identity | Part 1 | Set to Removed by the identity (the dashboard skips Removed stories), then deleted at Boroon's word |
+| The GitHub connection to `AI-Business-Solutions`, with `boards-probe` only, and the Azure Boards app on that repo only | the project, and the GHE.com org | **Boroon, in the portal** | Made 9 December, about 02:16 UTC (app installed for selected repos; connection read back by the identity: one connection, `boards-probe` only) | Boroon's choice at the end: keep it for Northwind's holiday PRs (swap `boards-probe` for `ai-factory-nwt`), or remove it |
+| Scratch User Stories A, B, C ("Spike 0.13 scratch ...") | `getai-overnight-ai-factory` | the identity | Made in Part 1: 3418, 3419, 3420 | Set to Removed by the identity (the dashboard skips Removed stories), then deleted at Boroon's word |
+| Scratch PRs 1 to 3 (merged by Claude as Boroon, at his word) and PR 4 (open, not to be merged), with branches `spike-a` to `spike-d` | `boards-probe` | `gh`, as Boroon | Made 9 December | Deleted with the repo |
 
 Cost: Stakeholder is free; a few minutes of Actions; no AI credits.
 
@@ -72,6 +73,8 @@ Only after Part 1, when the scratch repo exists. Browser, signed in as you on bo
 6. In "Add GitHub Repositories", **clear every repo, then tick only `boards-probe`**. It preselects every repo you administer, including client ones. Save.
 7. On `getai.ghe.com`, at "Approve, Install, & Authorize", choose **Only select repositories**, pick `boards-probe` only, and confirm.
 8. Back in Project settings, the connection should list `boards-probe` only. Tell me when it does, or what you see if a screen differs from these steps (they follow Microsoft's pages, which show GitHub.com).
+
+**What actually worked (9 December 2026):** at step 5, `AI-Business-Solutions` was not in the list, though Boroon owns it. The dialog said only orgs with an installation are shown: "you can create a new installation in another account or organization on GitHub". So the app went on first: https://getai.ghe.com/apps/external-app/azure-boards (an external app on GHE.com, owner `microsoft`), **Install**, `AI-Business-Solutions`, **Only select repositories**, `boards-probe`. After that the connection was made with `boards-probe` only. For the next org: install the app first, then connect.
 
 ## Results
 
@@ -96,10 +99,41 @@ Six runs of `probe.yml` in `AI-Business-Solutions/boards-probe`, from `main`, ab
 12. **ADO writes the identity's display name as the changer,** "getai-factory-orchestrator", so the board shows who moved a story. Its unique name is `<tenant-id>\<object-id>`.
 13. **A new GHE.com credential worked about 2 minutes after it was made.** Spike 0.2 said to wait about 5.
 
-### Part 2 and Part 3
+### Part 2: `AB#` from GHE.com (9 December 2026): links work; the clash is real
 
-Not run yet. Part 2 waits on Boroon's portal step above.
+PRs 1 to 3 in `boards-probe` were opened from the laptop as Boroon at 02:21 UTC, and merged with merge commits at 02:23 UTC (by Claude as Boroon, at his word). Stories read back as Boroon and as the identity (runs 44684361 and 44686211).
+
+| Step | PR | What happened |
+|---|---|---|
+| 6 | PR 1 into `main`, description `AB#3418`, commit message `... AB#3418` | Before the merge, "Azure Boards" added a **GitHub Commit** link (on the push) and a **GitHub Pull Request** link (on opening), each within about 3 seconds. After the merge it added the merge commit, about 2 seconds later. **3418 stayed in Testing.** Passed |
+| 7 | PR 2 into `main`, description `Fixes AB#3419` | PR link on opening. On the merge, **3419 went from Proposed straight to Done**, about 2 seconds later, `ClosedBy` "Azure Boards", reason "Moved out of state Proposed". The merge commit was linked too. The branch's own commit was not, as its message had no `AB#` |
+| 8 | PR 3 into `integration`, description `Fixes AB#3420` | PR link on opening. On the merge, **3420 stayed in Proposed**, and the merge commit was linked |
+
+### Part 3: the identity writes the PR link itself (9 December 2026): passed
+
+PR 4 into `main` names no work item (left open, not merged). Run 44685261, as the identity, added to 3420 an `ArtifactLink` with `url` `vstfs:///GitHub/PullRequest/<repo-guid>%2f4` and `name` "GitHub Pull Request", the same form as the app's links on 3418: **200**, read back in 3420's relations. The documented artifact query (`POST .../_apis/wit/artifacturiquery?api-version=7.1`) then returned 3418 for PR 1, 3419 for PR 2, and 3420 for both PR 3 (the app's link) and PR 4 (the identity's). The app wrote nothing on PR 4. Not checked: how the web form's Development section shows PR 4.
+
+### Findings from Parts 2 and 3
+
+14. **`AB#` links work from GHE.com,** for commits (on push), PRs (on opening) and merge commits (on merge), into `main` and into `integration`, within seconds. They are made by "Azure Boards" (a service identity, unique name `Boards\<id>`), not by the person or the orchestrator.
+15. **The app installs per org before the connection can see it** (above). It is an external app on GHE.com, owner `microsoft`. It asks for write on code (contents), Actions, checks, issues, pull requests, statuses and repository projects, and read on deployments and metadata. So on an engagement repo it could write code. Install it for selected repos only.
+16. **The app rewrites the PR description.** `AB#3418` became `[AB#3418](https://dev.azure.com/getai/<project-id>/_workitems/edit/3418)`. Anything that reads the PR body (plan C.7's template, a check for `AB#`) must accept both forms. It made no comments, checks or statuses on the PRs.
+17. **The clash with plan 6.4 is real.** A human's `Fixes AB#<id>` into `main` moves a story to Done at once, from any state, by the app, skipping the board's workflow. Into `integration` it does nothing. Desk point 8 lists the other words that do the same (any state name or state category before `AB#`). So "only the orchestrator moves states" needs a guard, as plan 6.4 assumes it holds. Two ways, both untested: the gate fails a PR whose description puts a state word before `AB#`, or a process rule ("Restrict the transition to state", desk point 9) lets only the orchestrator's group into states such as Done. Whether such a rule also stops the app is not known.
+18. **The fallback works, with one catch.** The identity can write a GitHub Pull Request link that ADO treats like the app's own (same form, same artifact query result). But the `<repo-guid>` in the link is internal to the connection: the documented `githubconnections/{id}/repos` API returns only the repo's URL. It can be read from any link the app has already made for that repo. So the orchestrator would keep one GUID per connected repo, read once.
+19. **The artifact query finds a PR's stories** without reading the PR body: `artifacturiquery` with `vstfs:///GitHub/PullRequest/<repo-guid>%2f<number>`. It needs the same GUID.
+
+## Verdict (proposed: passed)
+
+The exit test is met. As `getai-factory-orchestrator`, by GitHub OIDC from a `getai.ghe.com` job with Stakeholder access, the identity changed states (with a revision guard) and wrote links on the REST API. Azure Boards `AB#` links work from GHE.com once the app is installed and the project connected. The fallback (the orchestrator writes the PR link itself) also works.
+
+## Proposed plan edits (not made; Boroon's word)
+
+1. **11.1, row 0.13:** passed, 9 December 2026, with the results above.
+2. **6.4:** add how "only the orchestrator moves states" is kept (finding 17), and that an engagement project's connection needs the Azure Boards app on that org, for selected repos only (finding 15).
+3. **5.3 (identities):** the orchestrator identity is `getai-factory-orchestrator`, Stakeholder in each engagement project's Contributors, added by the Service Principal Entitlements API (findings 10 and 11).
+4. **Appendix C.7 (PR body):** `AB#<id>` alone, with no state word before it, and accept the app's rewritten link (finding 16).
+5. **14.4:** one row for spike 0.13's verdict and the guard.
 
 ## Clean-up
 
-Not started.
+Not started. Waits on Boroon's word: delete the repo `boards-probe` (with its PRs, branches and environment) and the credential `boards-probe-orch`; set 3418 to 3420 to Removed by the identity; keep or remove the connection and the app on `AI-Business-Solutions` (the table above). The app registration and its ADO entry stay for 2552.
