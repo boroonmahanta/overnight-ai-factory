@@ -1,6 +1,6 @@
 # Orchestrator Function: the Azure side (ADO 2552)
 
-Record of the infra side session, 10 December 2026, for `docs/plans/orchestrator-2552/infra-notes.md` (the parent copies it in and commits it; a hook stops side sessions writing in the parent's worktree). IDs (managed identity, app, credential and resource IDs) are in a comment on ADO 2552, not here. The code is in `GetAI-IP/factory-control` on getai.ghe.com, under `infra/`.
+Record of the infra side session, 10 December 2026 (finished: deployed and proved), for `docs/plans/orchestrator-2552/infra-notes.md` (the parent copies it in and commits it; a hook stops side sessions writing in the parent's worktree). IDs (managed identity, app, credential and resource IDs) are in a comment on ADO 2552, not here. The code is in `GetAI-IP/factory-control` on getai.ghe.com, under `infra/`.
 
 ## Where
 
@@ -68,7 +68,31 @@ It never reads or prints the secret, and has no `set -x`.
 
 `infra/federated_credential.sh`: run once after the first deploy, when the identity exists. Adds `func-orchestrator-uami` to `getai-factory-orchestrator` by `az rest` to Graph: issuer `https://login.microsoftonline.com/<tenant>/v2.0`, subject the identity's principal (object) ID, audience `api://AzureADTokenExchange`. Idempotent: nothing when it matches, and refuses (changing nothing) when a credential of that name differs. A separate script rather than part of `deploy.sh`, so a deploy needs only Azure rights, not Entra ones; and it runs after the deploy, because its subject is the identity's principal ID (the brief's step 3 came before the deploy).
 
-Branch `claude/2552-infra` in `GetAI-IP/factory-control`, one commit, `infra/` only (`README.md`, `deploy.sh`, `federated_credential.sh`, `main.bicep`).
+Branch `claude/2552-infra` in `GetAI-IP/factory-control`, one commit, `infra/` only (`README.md`, `deploy.sh`, `federated_credential.sh`, `main.bicep`): `factory-control` PR 2, opened after the code session's PR 1 so that one kept number 1. Before the merges it was checked against PR 1's branch: `orchestrator/settings.py` reads exactly the six names `main.bicep` sets; a relative `PROJECTS_FILE` is read from the folder of `function_app.py`, where `deploy.sh` puts `projects.json`; `function_app.py` imports only `azure.functions` and the `orchestrator` package, which imports only the standard library and `azure.identity`, both in `requirements.txt`. Boroon merged both on 10 December 2026: PR 1 at 04:45:20Z (merge `15f1f78`), PR 2 at 04:48:19Z (merge `a7f6783`).
+
+## Step 6: deploy, the federated credential, and the proofs (done, 10 December 2026)
+
+**Deploy.** `infra/deploy.sh` from a clone of `factory-control` that was clean and at `origin/main` (`a7f6783`), with `projects.json` built from `factory-gates` release `747cb42` (1 project, 1 repo); 16 files in the package.
+- First run: the Bicep deployed (`Succeeded`), then the code upload failed with HTTP 400 from the deployment endpoint, wrapping a 403 from the Function's storage ("not authorized to perform this operation using this permission"). The identity's Storage Blob Data Owner grant had been made about a minute before, at 04:49:42Z; data-plane roles can take minutes to apply.
+- Second run, five minutes later, the same script unchanged: the Bicep again `Succeeded` with nothing to change, and the zip deploy returned 202, synced triggers and passed its health check. Read back: the `GITHUB_WEBHOOK_SECRET` reference `Resolved`; one function, `github`; the webhook URL `https://func-getai-factory-orchestrator-aue.azurewebsites.net/api/github`.
+
+**Federated credential.** `infra/federated_credential.sh`, after the first deploy: "func-orchestrator-uami: created and read back". Read back from Graph: one federated credential on `getai-factory-orchestrator`, issuer `https://login.microsoftonline.com/<tenant>/v2.0`, audience `api://AzureADTokenExchange`, subject equal to the identity's principal ID; still no secrets and no certificates on the app. A second run: "already in place, unchanged".
+
+**Proofs**, at 05:00Z, `POST /api/github` with `X-GitHub-Event: ping` and a GitHub-shaped ping body. The secret was read into a variable in the same command and passed to the signer through its environment only, never echoed, saved or put on a command line.
+
+| Delivery | Result | Response body |
+|---|---|---|
+| Signed with the secret | HTTP 200 | `pong: signed in to Azure DevOps as getai-factory-orchestrator` |
+| No signature | HTTP 401 | `bad signature` |
+| Signed with a wrong key | HTTP 401 | `bad signature` |
+
+**Application Insights** (queried in the workspace by the Log Analytics API, about 4 minutes after):
+- `AppRequests`: `github` 200 (3.2 s, a cold start and the ADO sign-in), 401 (86 ms), 401 (148 ms).
+- `AppTraces`, on the same operation IDs: "ping <delivery>: signed in to Azure DevOps as getai-factory-orchestrator" (Information), and twice "refused a delivery with a missing or bad signature (delivery <id>)" (Warning), each naming its delivery ID.
+
+So the Function signs in to ADO as `getai-factory-orchestrator` with no secret or certificate (managed identity, then the federated credential), and ADO's display name for it is `getai-factory-orchestrator`. No webhook was added to any repo (slice 3).
+
+**IDs** are in ADO 2552's comment 11905239 (10 December 2026, 05:05Z): the identity (resource, principal and client IDs), the plan, app, storage, workspace (and its customer ID) and Application Insights (and its App ID), the orchestrator app's client and object IDs, the federated credential's ID, the four role assignments, the secret's ID (no value) and the ARM deployment.
 
 ## Cost notes
 
@@ -83,9 +107,12 @@ Branch `claude/2552-infra` in `GetAI-IP/factory-control`, one commit, `infra/` o
 3. A storage account name in the pattern fits: `stgetaifactoryorchaue`, 21 characters.
 4. Python 3.10's support on Flex ended 31 October 2026; 3.12 runs to 31 October 2028. The code pins `azure-functions` 1.x, as 2.x needs Python 3.13 (code session).
 5. A hook stops a side session writing in the parent's worktree, so this record is in the shared notes folder.
+6. The first deploy of a new identity can fail at the code upload with a 403, because the storage role was made a minute earlier; rerunning `deploy.sh` a few minutes later passes. Later deploys are not affected.
+7. Application Insights marks the 401 requests `Success = True` (only 5xx counts as failed), so an alert on refused deliveries must filter on `ResultCode == "401"`, not on `Success`.
+8. A cold start with the ADO sign-in took 3.2 s, well inside GitHub's 10-second delivery timeout; a refusal took under 0.2 s.
+9. In zsh, `$R:file` reads `:f` as a modifier; write `${R}:file` in `git show` commands.
 
 ## Open items
 
-- The pull request waits on the code session's PR 1, so that one keeps number 1.
-- After both merges: deploy, the federated credential, then the proofs (a signed `ping` gives HTTP 200 and logs the orchestrator's display name; unsigned and wrongly signed give HTTP 401; Application Insights shows both).
-- Not done, as out of scope: inbound access restrictions to GitHub's webhook IP ranges for getai.ghe.com (the endpoint is public, with the HMAC check as its only gate); diagnostic settings on the vault.
+- `deploy.sh` has no retry for finding 6. A small change (retry the zip deploy a few times on a 403) would need a reviewed pull request; or keep it as a known first-run step in `infra/README.md`.
+- Not done, as out of scope: inbound access restrictions to GitHub's webhook IP ranges for getai.ghe.com (the endpoint is public, with the HMAC check as its only gate); diagnostic settings on the vault; an alert on refused or failed deliveries.
