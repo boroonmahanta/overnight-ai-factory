@@ -77,3 +77,19 @@ Run on the laptop: 92 pass with the pinned packages (Python 3.14 venv), 89 pass 
 - Not tested live: the sign-in from Azure (needs the infra session's deploy and a signed `ping`), 401 live, one live 412, and the moves on a scratch story (criteria 1, 2, 4 and 8).
 - The night rows' live triggers (the night plan, PARK, caps) wait for Stage 3.
 - A `check_run` event's `sender` for an Actions check run is not checked live; the note names whatever GitHub sends.
+
+## Review fixes (factory-control PR 3, 10 December 2026)
+
+An independent review of PR 1 (merged) found six defects. PR 3 fixes them on branch `2552-review-fixes`, from `main` after PR 2, with code and tests only (no `infra/`). Each failing input has a test in `tests/test_review_fixes.py`: all 22 fail on PR 1's code and pass on PR 3's, and `self-test` passes with 111 tests on Python 3.12. Open, not merged; the owner merges.
+
+1. **The commit must match.** A gate result counts only when the PR entry's `head.sha` is the check run's `head_sha`. So an older commit's pass no longer moves a story to Awaiting review, and an older failure no longer sends a passed story back.
+2. **No forks.** A pull request counts only when its head and base repos are the event's repo: the same repo ID, and the same full name where both give one. A fork's PR, opened or merged, moves nothing.
+3. **Each check run entry must be the event's repo.** Entries carry only a repo's ID, short name and API URL, so the ID decides, for head and base.
+4. **Only the GitHub Actions app counts.** Read from the gate's real check runs on `ai-factory-nwt`: the app's ID is 106 and its slug `github-actions`, for all six gate checks and `merge-danger`. Both must match, and the ID must be a number.
+5. **ASCII digits only** in the branch patterns and `AB#` (`[0-9]`, not `\d`).
+6. **Rule errors are told apart.** A `RuleValidationException` is a state refusal only when its errors list names `System.State` or its message names `'State'`, as the guard's does ("The field 'State' contains the value 'Testing' that is not in the list of supported values"). Any other rule error is logged and the note names it. Neither is retried, and the note is its own write on the same revision.
+
+Findings:
+
+- In the gate's check runs, `pull_requests[].head.sha` is the PR's head commit, and both repo objects carry `id` but no `full_name`.
+- The note HTML escapes `<`, `>` and `&` but not quotes, so a quote in a named error shows as is (safe in text).
