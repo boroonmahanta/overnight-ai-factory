@@ -166,6 +166,24 @@ Next steps:
 
 ## Log
 
+## Side session 71.4 (2552, deploy retry), 2026-12-10, branch `claude/upbeat-shtern-a82742`
+
+App title "71.4. Stage 2 - Build - deploy.sh retry (2552)", a side session of "71. Stage 2 - Build - Orchestrator Function and the ADO state map (2552)". The work is in `GetAI-IP/factory-control` on `getai.ghe.com`. Its full record is in the family's shared notes, `infra-notes.md`, section "Session 71.4", for session 71 to copy into this repo.
+
+Done:
+- **A retry for the first-deploy 403** (finding 6 of the infra session 71.3): `factory-control` PR 4, https://getai.ghe.com/GetAI-IP/factory-control/pull/4, **merged by Boroon on 10 December 2026** (merge `6c17688`). On the first deploy, the code upload failed with `BlobUploadFailedException` (a 403 from the Function's storage), because the identity's Storage Blob Data Owner role had been granted a minute earlier. `infra/deploy.sh` now retries only that failure, up to 6 more times, 60 seconds apart, with one line per try. Any other failure stops at once. When the tries run out, it says the role is still applying and to rerun the script in a few minutes. `infra/README.md` says why. Nothing else in the script changed.
+- **Tested offline**, under macOS's bash 3.2, with a stub `az` and no Azure calls. It passed, retried twice and then succeeded (3 calls). It gave up after 7 calls, with the rerun message. On another error, it failed at once (1 call). `self-test` was green.
+- **Redeployed, at Boroon's word** ("merged, redeploy with infra/deploy.sh"), from a fresh clone at `main` `6c17688`. That commit also holds PR 3, the code session's review fixes, so their code shipped too. `main.bicep` is unchanged. `projects.json` came from `factory-gates` release `747cb42`. The Bicep step `Succeeded`, and the code upload was accepted on the first try, with no retry. The read-back shows the secret's Key Vault reference `Resolved`, and one function, `github`. An unsigned ping got HTTP 401 "bad signature".
+- **No signed ping this time** (Boroon asked whether it was needed: no). The identity, federated credential and secret are unchanged, and PR 3 does not touch the sign-in or ping code. GitHub sends a signed ping itself when the webhook is added to a repo, at slice 3.
+
+Decisions: none.
+
+Files changed: here, `docs/progress.md`. In `factory-control`: `infra/deploy.sh`, `infra/README.md`.
+
+Open items: none from this session. Session 71 adds this session's time to ADO 2552 with `tools/session_usage.py --session 59e1c5b3`, at the floor. At the time of writing: 0 h 13 min active, 26,020 output tokens, 5,930,821 processed.
+
+Next steps: 2552 continues in session 71.
+
 ## Session 83, 2026-12-09, branch `claude/session-83-2554-2553-ado-process`
 
 App title "70. Stage 2 - Build - ADO process states and custom fields (2554, then 2553)", with the child session "70.1. Stage 2 - Build - Factory Builds process (2554, 2553)" doing the ADO work. ADO 2554, then 2553, set for Fri 11 and Sat 12 Dec and started early, as 2448 finished on Wed 9 Dec (Boroon called the day Thu 10 Dec; the laptop said Wed 9 Dec). In its own worktree from `main` at `a6ec717`. All ADO changes by REST as Boroon, each work item read first and edited with a test on `/rev`.
