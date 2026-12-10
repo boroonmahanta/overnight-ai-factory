@@ -166,6 +166,17 @@ Next steps:
 
 ## Log
 
+## Session 84, 2026-12-10, branch `claude/session-84-2552-orchestrator` (in progress)
+
+ADO 2552, the orchestrator Function and the ADO state map, set for Tue 15 to Thu 17 Dec and started on Thu 10 Dec, as 2448, 2553 and 2559 are Done. Live by Thu 17 Dec, for Northwind's holiday pull requests from Fri 18 Dec. In its own worktree from `main` at `dcdc945`. This entry is finished at the session's end.
+
+Done so far: read only. The proposal (acceptance criteria, slices, choices, Boroon's two portal steps) is with Boroon, waiting for his word.
+
+Decisions (Boroon, side chat, 10 December 2026): every state move also writes a note on the story naming who caused it, for example "Moved to Testing: PR 8 by <author>" (the pusher, for a new branch), because ADO shows the orchestrator as the changer of every move. Human and night moves follow the same standards. The night rows stay as plan 5.11 has them (Queued at the start, caps to Needs rework, PARK, night merges into `integration` only).
+
+Open items:
+- **Six notes for 2552 (Boroon, side chat, 10 December 2026; none blocks the plan; they go in `factory-control`'s README once it exists):** (1) Northwind stories stop at UAT Ready, as Northwind has no UAT or production deploy; Boroon sets Done by hand; note it for Stage 2's exit test. (2) Only the branch's story moves: a pull request naming several `AB#` moves just that one; one story per pull request. (3) A missed webhook delivery (a cold start, say) is not retried by the Function; GitHub's failed deliveries can be re-sent by hand, and a catch-up job comes later if it happens often. (4) Once the guard is on, only Boroon and the orchestrator can move states, so the second engineer can't move them by hand; Boroon tells them. (5) Release pull requests (`integration` into `main`) are not handled yet: finding their stories needs GitHub read access the Function lacks; it matters only for night work (Stage 3). (6) If the board and the code disagree, the orchestrator never forces a move: it skips, writes a note on the story, and a person fixes the board.
+
 ## Session 83, 2026-12-09, branch `claude/session-83-2554-2553-ado-process`
 
 App title "70. Stage 2 - Build - ADO process states and custom fields (2554, then 2553)", with the child session "70.1. Stage 2 - Build - Factory Builds process (2554, 2553)" doing the ADO work. ADO 2554, then 2553, set for Fri 11 and Sat 12 Dec and started early, as 2448 finished on Wed 9 Dec (Boroon called the day Thu 10 Dec; the laptop said Wed 9 Dec). In its own worktree from `main` at `a6ec717`. All ADO changes by REST as Boroon, each work item read first and edited with a test on `/rev`.
