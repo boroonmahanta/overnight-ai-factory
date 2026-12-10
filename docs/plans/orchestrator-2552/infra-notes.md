@@ -112,7 +112,33 @@ So the Function signs in to ADO as `getai-factory-orchestrator` with no secret o
 8. A cold start with the ADO sign-in took 3.2 s, well inside GitHub's 10-second delivery timeout; a refusal took under 0.2 s.
 9. In zsh, `$R:file` reads `:f` as a modifier; write `${R}:file` in `git show` commands.
 
+## Session 71.4: a retry for the first-deploy 403 (10 December 2026)
+
+For finding 6. Pull request: `GetAI-IP/factory-control` PR 4, https://getai.ghe.com/GetAI-IP/factory-control/pull/4, branch `claude/2552-deploy-retry` (one commit), open into `main` for Boroon to merge, `self-test` green. It touches only `infra/deploy.sh` and `infra/README.md`.
+
+- **The change.** A new function, `deploy_zip`, runs the same `config-zip` command, shows az's output as it comes (through `tee`) and keeps it in a log in the script's temporary folder (deleted on exit). If the upload fails and the log has both `BlobUploadFailedException` and `403`, it prints one line per retry ("code upload: try N of 7 got a 403 from the Function's storage (its storage role is still applying); trying again in 60 s") and tries again: up to 6 more tries, 60 seconds apart, so about 6 minutes. Any other failure stops at once, after az's output, as "not retried, as it is not the first-deploy 403". When the tries run out it stops with the cause (the Storage Blob Data Owner role still applying) and "Rerun infra/deploy.sh in a few minutes." `DEPLOY_ZIP_RETRY_WAIT` (default 60, whole numbers only) shortens the wait for the test. Everything else in the script is unchanged; no secret read, no `set -x`, no bash 4 features. The README says the code step retries the first-deploy 403, and why.
+- **The test**, offline with no Azure calls, under macOS's `/bin/bash` 3.2.57: `bash -n` clean; a harness took `die` and `deploy_zip` from the committed script by `sed`, put a stub `az` first on `PATH` (printing the real first-deploy error text and counting calls) and set the wait to 0. Retry then pass: exit 0 after 3 calls. Give up at the limit: exit 1 after 7 calls, with the rerun message. Another error: exit 1 after 1 call, no retry. The stub and harness are not committed (`tests/` holds only Python tests).
+- **Merged and redeployed.** Boroon merged PR 4 at 05:13:21Z (merge `6c17688`), then said to redeploy. `main` then also held PR 3 (the code session's review fixes, merge `0a7e6c9`), so this deploy shipped that code too; `main.bicep` unchanged since the first deploy. `infra/deploy.sh` from a fresh clone, clean and at `origin/main` `6c17688`, with `projects.json` from `factory-gates` release `747cb42` (1 project, 1 repo), 16 files: the Bicep `Succeeded`; the zip deploy returned 202 on the first try (no retry, as the role applied long ago), synced triggers and passed its health check; read back, the `GITHUB_WEBHOOK_SECRET` reference `Resolved`, one function, `github`. Exit 0. Then an unsigned ping to `/api/github`: HTTP 401, `bad signature`, in 0.28 s. No signed ping this time (that needs the secret read).
+
+## Redeploy of PR 3's code, and the proofs again (10 December 2026)
+
+The parent asked the infra session for the same thing at the same moment, after PR 3 (merge `0a7e6c9`) and PR 4 (merge `6c17688`) were merged.
+- **Two runs of `deploy.sh` overlapped.** 71.4's started its Bicep step at 05:15:27Z under the deployment name `orchestrator-6c17688d20e7`. The infra session's run reached the same step 12 s later and was refused with `DeploymentActive`, as ARM allows one active deployment per name. It changed nothing.
+- **What was checked.** The activity log showed both as the Azure CLI on this laptop. The infra session waited for the active deployment to finish (`Succeeded`, 32 s) and found 71.4's transcript. It then ran `deploy.sh` once more from its own clone, clean and at `origin/main` `6c17688`.
+- **The result.** The Bicep step `Succeeded`, and the zip deploy returned 202 on the first try (no retry needed). The `GITHUB_WEBHOOK_SECRET` reference read back `Resolved`, with one function, `github`. Both runs shipped the same commit, so the end state is the same.
+- **Proofs**, at 05:22Z, with the same script as in step 6 (the secret read into a variable and passed to the signer by environment only):
+
+| Delivery | Result | Response body |
+|---|---|---|
+| Signed with the secret | HTTP 200 | `pong: signed in to Azure DevOps as getai-factory-orchestrator` |
+| No signature | HTTP 401 | `bad signature` |
+| Signed with a wrong key | HTTP 401 | `bad signature` |
+
+- **Application Insights.** `AppRequests` shows `github` 200 (2.5 s), 401 (72 ms) and 401 (136 ms). `AppTraces`, on the same operation IDs, shows "ping <delivery>: signed in to Azure DevOps as getai-factory-orchestrator", then "refused a delivery with a missing or bad signature (delivery <id>)" twice. So PR 3's code signs in to ADO and refuses bad signatures, as PR 1's did.
+
+Finding 10: `deploy.sh` names its ARM deployment after the commit. Two runs of the same commit at once collide, and the second stops at the Bicep step with `DeploymentActive`, before any change. A rerun once the first finishes passes. This is harmless, but only one session or person should deploy at a time.
+
 ## Open items
 
-- `deploy.sh` has no retry for finding 6. A small change (retry the zip deploy a few times on a 403) would need a reviewed pull request; or keep it as a known first-run step in `infra/README.md`.
+- ~~`deploy.sh` has no retry for finding 6.~~ Retry in PR 4 (Session 71.4), merged and deployed on 10 December 2026.
 - Not done, as out of scope: inbound access restrictions to GitHub's webhook IP ranges for getai.ghe.com (the endpoint is public, with the HMAC check as its only gate); diagnostic settings on the vault; an alert on refused or failed deliveries.
