@@ -2974,11 +2974,15 @@ You triage reports for one client project. You do not fix anything.
 
 ### C.7 The PR body template (`.claude/skills/pr-body/`, every lane)
 
-The executor fills the first four sections in `handoff/<ado-id>/pr.md`. The gate's check run carries the rest. Adapted from Pocock's PR skill [Pocock v1.3 4:54 to 8:11].
+The executor fills the first four sections in `handoff/<ado-id>/pr.md`. The gate's check run carries the rest. Adapted from Pocock's PR skill [Pocock v1.3 4:54 to 8:11]. **A one-minute briefing** (ADO 2560, 10 December 2026): a reviewer reads the body in a minute, so it keeps the six headings and no others, and long detail (full SHAs, logs, long verdicts) goes in a linked evidence file. Scope and Tradeoffs are lines under "What and why", not sections of their own (Boroon, 10 December 2026). The template lives in `GetAI-IP/factory-manifestos` (`templates/project/.github/pull_request_template.md`, with the `pr-body` skill, pull request 3), and each project repo copies it as `.github/pull_request_template.md`.
 
 ````markdown
 ## What and why
-Two lines: what changed for users, and the story it serves (AB#<id>, alone: no Fixes or state name before it).
+Two lines: what changed for users, and the story it serves (AB#<id>, alone: no Fixes, Closes or state name before it).
+
+**Scope.** One line on what the PR deliberately leaves out.
+
+**Tradeoffs.** Only when there was a real choice: the alternative a reviewer would ask about and why it lost. Otherwise delete the line.
 
 ## How it works
 ```mermaid
@@ -2994,7 +2998,7 @@ Or five to ten lines of pseudo-code. No more.
 | Rows in getai_approval with the run tag | 0 | 1 | handoff/<ado-id>/evidence/verify/query-approval.json |
 
 ## Refactor candidates (not done in this PR)
-- Smell or idea, with the file.
+- Smell or idea, with the file. "None seen" if none.
 
 ## Merge Danger and blast radius
 Written by the gate in the "merge danger" check run: floor and final score with reasons,
