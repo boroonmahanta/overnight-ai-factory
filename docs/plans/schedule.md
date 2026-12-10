@@ -191,6 +191,7 @@ Start each one only when what it needs is done. Within a day, go top to bottom.
 
 - 2450, spike 0.5 (cloud agent against Dataverse): Stage 5.
 - 2454, spike 0.8 (Container Apps long run and resume): Stage 6.
+- 4337, Factory Eligible's eight checks (plan 6.4), split out of 2552 on 10 December 2026 (Boroon): Stage 3, before the first night plan moves a story to Queued.
 
 Date them when Stage 4 ends.
 
@@ -266,3 +267,4 @@ Date them when Stage 4 ends.
 - **9 December 2026 (Session 82, laptop).** 2448 (spike 0.13) ran on its start date and its exit test is met (proposed; `docs/plans/spike-0.13/`). It moved to Building in ADO. No date moves: its Finish Date stays Thu 10 Dec. Later the same day, at his word, the plan was edited for it, the scratch cleaned up, and 2448 marked Done.
 - **9 December 2026 (Session 83, laptop).** 2554 and 2553 are Done on Wed 9 Dec, two and three days before their dates, which are not moved. The factory project moved to a new process, "Factory Builds" (Boroon), so its User Stories not started are in New, not Proposed (86 moved). No other date, state or link changes.
 - **9 December 2026 (Session 83, later, laptop).** Gate PR 56 (2559, `project.json`) merged on Wed 9 Dec, five days before its date; Boroon moved 2559 to Done on Thu 10 Dec. 2591 gains an acceptance criterion at Boroon's word: a pull request that changes no solution files runs no AI checkers, before `main-gate` goes active. No date moves.
+- **10 December 2026 (Session 84, laptop).** 2552 started on Thu 10 Dec, five days before its date, as 2448, 2553 and 2559 are Done. Slices 1 and 2 of 5 are live the same day: the guard in ADO, `GetAI-IP/factory-control` (pull requests 1 to 4, merged by Boroon) and the Function deployed and proved, with no webhook yet. Its eight acceptance criteria are on 2552. Factory Eligible's eight checks are split out into the new Stage 3 story 4337 (Boroon), not dated yet. 2552's dates are not moved: it is still due Thu 17 Dec.
