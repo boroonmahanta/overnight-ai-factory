@@ -77,7 +77,7 @@ Next steps:
   - **The Azure SDK logs HTTP headers to `AppTraces`** at Information level on every sign-in (values redacted). That spends the 0.1 GB daily cap faster; a `factory-control` change could set the `azure` logger to Warning.
   - **Two steps have no code path with our sign-ins:** changing the app install's repositories (the `gh` OAuth token gets HTTP 403) and deleting an ADO GitHub connection (no public API). Both are portal steps.
 - **Side findings from 2552's slice 5** (Session 89, 11 December 2026; none blocks anything; details in `docs/plans/orchestrator-2552/slice-5-notes.md`, findings):
-  - **Scratch User Story 4351 is still in Building.** Its clean-up (to Removed, read back) waits on Boroon's word.
+  - **The scratch User Story of the 412 test is still in Building (its number is in the 2552 comment).** Its clean-up (to Removed, read back) waits on Boroon's word.
   - **One gate test fails on the laptop and passes in `self-test`:** `test_lcp_verify_runs_the_trusted_copy_as_evidence_on_its_own_kit`, the same on untouched `release` at `0cfa39e` (Python 3.15 on macOS; `self-test` is 3.11 on Linux). Not looked into.
   - **The Function's deployed package cannot be read back** (only its identity has a data role on its storage), so a redeploy's config is proved only by rebuilding the same file.
   - **The Function has never written a pull request link live,** and its own handling of a 412 is unit tested only. Worth one look in the week of human pull requests.
@@ -192,7 +192,7 @@ App title "76. Stage 2 - Build - Slice 5, live 412 and Done check (2552)". ADO 2
 Done:
 - **Slice 5, the gate pull request.** `GetAI-IP/factory-gates` pull request 59 (`getai.ghe.com`): `azure_boards_repo_id` on Northwind's repo entry in `projects/nwt/project.json`, the field in `lcp/project.schema.json` (optional, a lower-case GUID; the schema refused unknown keys), `scripts.sha256` regenerated in the same pull request, one test, one README paragraph. `self-test` green. **Merged by Boroon**; `release` at `532bd12`.
 - **The redeploy, at Boroon's word.** `infra/deploy.sh` once, from a fresh clone of `GetAI-IP/factory-control` at `origin/main` `6c17688`, with `projects.json` from `release` `532bd12`; no other deployment was running. Bicep `Succeeded`, zip deploy 202, the secret's reference `Resolved`. The proof is partial: the same build of `projects.json` holds the ID, but the deployed package could not be read back.
-- **Criterion 4's live 412, at Boroon's word.** On scratch User Story 4351 (no tags), sent from the laptop as Boroon: a state write with an old `/rev` got HTTP 412 and changed nothing; the same write with the current revision got 200 (New to Building).
+- **Criterion 4's live 412, at Boroon's word.** On a scratch User Story (no tags), sent from the laptop as Boroon: a state write with an old `/rev` got HTTP 412 and changed nothing; the same write with the current revision got 200 (New to Building).
 - **The Done check.** All eight criteria, each with its evidence, in a comment on 2552 with the IDs. **2552 moved to Done at Boroon's word** (read first, `/rev` test, read back; tags and dates unchanged).
 - ADO: the comment; 2552 to Done; this session's time and tokens in 2552's body.
 
