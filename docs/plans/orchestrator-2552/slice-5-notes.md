@@ -69,4 +69,9 @@ None blocks anything. They are one open item in `docs/progress.md`.
 
 ## What is left
 
-Nothing for 2552. The scratch story's clean-up waits on the owner's word. The week of human pull requests (Stage 2's exit test) starts Fri 18 Dec.
+Nothing for 2552 itself. Four things follow from it, each with its next step; the same list is the open item in `docs/progress.md`.
+
+1. **The scratch story's clean-up.** At the owner's word: read it, set it to Removed with a `/rev` test, read it back.
+2. **The Function writing a pull request link, live.** In the week of human pull requests from Fri 18 Dec, leave `AB#<id>` out of one pull request's description on purpose, then read the story back for the link, written by `getai-factory-orchestrator`. The reminder is on the first holiday story's row in `docs/plans/schedule.md`.
+3. **Reading back what a deploy is running** (finding 2) is now its own Stage 2 story in ADO, related to 2552 and on the schedule's not-dated list. Until it is built, prove a redeploy the way step 2 above did.
+4. **The laptop-only test failure** (finding 1). The next session that changes `factory-gates` runs that one test on Python 3.11 on the laptop, and fixes the test in its own gate pull request if the test is at fault. `self-test` decides in the meantime.

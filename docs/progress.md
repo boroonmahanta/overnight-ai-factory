@@ -76,11 +76,11 @@ Next steps:
   - **2566 and 2560 stay in Awaiting review.** Their pull requests (6 and 7) merged on 10 December, before the webhook, so no event will move them to UAT Ready. Boroon can move them by hand; he is in "Factory State Movers".
   - **The Azure SDK logs HTTP headers to `AppTraces`** at Information level on every sign-in (values redacted). That spends the 0.1 GB daily cap faster; a `factory-control` change could set the `azure` logger to Warning.
   - **Two steps have no code path with our sign-ins:** changing the app install's repositories (the `gh` OAuth token gets HTTP 403) and deleting an ADO GitHub connection (no public API). Both are portal steps.
-- **Side findings from 2552's slice 5** (Session 89, 11 December 2026; none blocks anything; details in `docs/plans/orchestrator-2552/slice-5-notes.md`, findings):
-  - **The scratch User Story of the 412 test is still in Building (its number is in the 2552 comment).** Its clean-up (to Removed, read back) waits on Boroon's word.
-  - **One gate test fails on the laptop and passes in `self-test`:** `test_lcp_verify_runs_the_trusted_copy_as_evidence_on_its_own_kit`, the same on untouched `release` at `0cfa39e` (Python 3.15 on macOS; `self-test` is 3.11 on Linux). Not looked into.
-  - **The Function's deployed package cannot be read back** (only its identity has a data role on its storage), so a redeploy's config is proved only by rebuilding the same file.
-  - **The Function has never written a pull request link live,** and its own handling of a 412 is unit tested only. Worth one look in the week of human pull requests.
+- **Left over from 2552, each with its next step** (Session 89, 11 December 2026; none blocks anything; details in `docs/plans/orchestrator-2552/slice-5-notes.md`, "What is left"):
+  1. **Clean up the scratch User Story of the 412 test** (still in Building; its number is in the 2552 comment). Step: at Boroon's word, read it, set it to Removed with a `/rev` test, read it back. Two minutes, any laptop session.
+  2. **See the Function write a pull request link live.** Step: in the week of human pull requests from Fri 18 Dec, leave `AB#<id>` out of one holiday pull request's description on purpose, then read the story back for a link written by `getai-factory-orchestrator`; result in a comment on 2552. The reminder is on 3413's row in `docs/plans/schedule.md`. The Function's own handling of a 412 stays unit tested only; nothing to do.
+  3. **Read back what a deploy is running: ADO 4352** (new story, Stage 2, under Feature 2551, related to 2552; criteria proposed, not agreed; not dated, on the schedule's not-dated list). Until it is built, prove a redeploy by rebuilding `projects.json` from the same `release` commit, as Session 89 did.
+  4. **One gate test fails on the laptop and passes in `self-test`:** `test_lcp_verify_runs_the_trusted_copy_as_evidence_on_its_own_kit`, the same on untouched `release` at `0cfa39e` (Python 3.15 on macOS; `self-test` is 3.11 on Linux). Step: the next session that changes `factory-gates` runs that one test on Python 3.11 on the laptop to tell the Python version from macOS, and fixes the test in its own gate pull request if it is the test. Until then, a local run showing only this failure is not a reason to hold a gate pull request; `self-test` decides.
 - **Side findings from 2552's slice 4** (Session 88, 11 December 2026; none blocks 2552; details in `docs/plans/orchestrator-2552/slice-4-notes.md`, findings):
   - **The gate kit's certificate sign-in is flaky:** it failed at 06:53 and 09:14 UTC and passed at 02:00 and 09:25 the same day. After the email, Entra showed no certificate option, with no error code and nothing in the test user's sign-in log. A failure sends the story back to Building, and only a new push brings it back to Testing (a re-run sends no `pull_request` event). It will hit Northwind's holiday pull requests from Fri 18 Dec now and then. A gate change (keep the page's text in the evidence, or retry the sign-in once) is for a gate session.
   - **Copilot's pull request reviewer was requested on `ai-factory-nwt`** pull requests 9 and 10, and ran on 10. Not part of the gate. Whether it should run on factory repos, and its cost, is for Boroon.
@@ -200,7 +200,7 @@ Decisions (Boroon, 11 December 2026): accept criterion 7's link by the Function 
 
 Files changed: `docs/plans/orchestrator-2552/slice-5-notes.md` (new), `docs/progress.md`, `docs/plans/schedule.md` (2552's row and a change line), `CLAUDE.md` (the orchestrator map row).
 
-Open items: one, under Open items ("Side findings from 2552's slice 5").
+Open items: one, under Open items ("Left over from 2552, each with its next step"). The new story 4352 (read back what a deploy is running) was made at Boroon's word, with the steps written into the open item and the schedule.
 
 Next steps: the week of human pull requests on `ai-factory-nwt` from Fri 18 Dec (3413 first), and 2562 (`run_id` on every run).
 
