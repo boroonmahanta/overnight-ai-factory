@@ -202,6 +202,15 @@ Next steps: slice 4 (`integration` up to `main` by a pull request, then a scratc
 
 Time and tokens (measured 11 December 2026 at 15:03 UTC+11, also in 2552's body): sessions `6a806a42` and `af9f3641` (its continuation after a rewind), 0 h 43 min active, 81,983 output, 25,767,822 processed.
 
+## Side session (dashboard and sequencing), 2026-12-10, branch `claude/2560-c7-pr-body-template`
+
+At Boroon's word ("update C.7 in planning repo", 10 December 2026), after he merged `GetAI-IP/factory-manifestos` pull request 3 (the PR body template and `pr-body` skill for project repos, ADO 2560):
+- **Plan C.7 matches the template.** Its intro gains the one-minute rule, where the template lives and that each project repo copies it; "What and why" gains the Scope and Tradeoffs lines (lines, not sections, so six sections stay, Boroon); "No Fixes, Closes or state name"; "None seen" under Refactor candidates.
+- Also today, at his word: 2559 Done (Northwind's residency tier T1 confirmed); gate PR 57 (2568) merged, with a drift check on the project's lcp-verify copy agreed as a follow-up gate PR.
+Files changed: `docs/sources/plan-v3.1.md` (C.7), `CLAUDE.md` (plan row, line map), `docs/progress.md`.
+Open items: the gate's `verify-in-test` fails closed at the verifier step on any PR that changes no spec (`ai-factory-nwt` pull requests 6, 7 and 9: "no acceptance criterion to check"), so such PRs can never pass once the rulesets leave Evaluate; asked of the second engineer. And `map` gives story `none` for a human branch such as `2566-northwind-verify-profile`, so those runs' `run_id` lacks the story (for 2562).
+Next steps: merge `ai-factory-nwt` pull request 7 before Fri 18 Dec, so 3413 uses the template.
+
 ## Session 84, 2026-12-10, branch `claude/session-84-2552-orchestrator` (slices 1 and 2; 2552 still Building)
 
 App title "71. Stage 2 - Build - Orchestrator Function and the ADO state map (2552)", with child sessions 71.1 (guard), 71.2 (code), 71.3 (Azure) and 71.4 (the deploy retry, started by 71.3), each started at Boroon's word to keep this session's context small. ADO 2552, set for Tue 15 to Thu 17 Dec and started on Thu 10 Dec, as 2448, 2553 and 2559 are Done. Live by Thu 17 Dec, for Northwind's holiday pull requests from Fri 18 Dec. In its own worktree from `main` at `dcdc945`, rebased on `ca1ac64` before the pull request. Record: `docs/plans/orchestrator-2552/` (`guard-notes.md`, `code-notes.md`, `infra-notes.md`, written by the child sessions, no IDs). IDs are in comments on ADO 2552.
