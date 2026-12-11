@@ -10,7 +10,7 @@ ADO 2552, Session 89 (app title 76), 11 December 2026. Run from the laptop with 
 |---|---|---|---|
 | Gate pull request 59, branch `2552-azure-boards-repo-id` into `release` | `GetAI-IP/factory-gates` | `gh` | **Merged** by the owner; `release` at `532bd12` |
 | A redeploy of the Function | `rg-getai-factory-aue` | `infra/deploy.sh`, once | **Succeeded**, from `GetAI-IP/factory-control` `main` at `6c17688` |
-| Scratch User Story "Scratch: 2552 criterion 4, stale revision test (Session 89)", no tags | The project | `az`, as the owner | Left in Building; its clean-up (to Removed) waits on the owner's word |
+| Scratch User Story "Scratch: 2552 criterion 4, stale revision test (Session 89)", no tags | The project | `az`, as the owner | **Removed** at the owner's word, read back |
 | A comment on 2552 with the IDs and the Done check | ADO | The ADO connector, as the owner | Kept |
 
 ## Steps and results
@@ -71,7 +71,7 @@ None blocks anything. They are one open item in `docs/progress.md`.
 
 Nothing for 2552 itself. Four things follow from it, each with its next step; the same list is the open item in `docs/progress.md`.
 
-1. **The scratch story's clean-up.** At the owner's word: read it, set it to Removed with a `/rev` test, read it back.
+1. ~~The scratch story's clean-up.~~ Done on 11 December 2026 at the owner's word: read, set to Removed with a `/rev` test, read back.
 2. **The Function writing a pull request link, live.** In the week of human pull requests from Fri 18 Dec, leave `AB#<id>` out of one pull request's description on purpose, then read the story back for the link, written by `getai-factory-orchestrator`. The reminder is on the first holiday story's row in `docs/plans/schedule.md`.
 3. **Reading back what a deploy is running** (finding 2) is now its own Stage 2 story in ADO, related to 2552 and on the schedule's not-dated list. Until it is built, prove a redeploy the way step 2 above did.
 4. **The laptop-only test failure** (finding 1). The next session that changes `factory-gates` runs that one test on Python 3.11 on the laptop, and fixes the test in its own gate pull request if the test is at fault. `self-test` decides in the meantime.
