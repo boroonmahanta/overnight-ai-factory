@@ -12,7 +12,7 @@ ADO 2552, Session 88 (app title 75), 11 December 2026. Run from the laptop with 
 | Scratch User Story "Scratch: live state moves on ai-factory-nwt (2552)", no tags | The project | `az`, as the owner | **Removed**, read back |
 | Scratch day branch `<id>-scratch-state-moves`, from `main` | `ai-factory-nwt` | `gh` (git refs API) | **Deleted** by GitHub on merge, read back 404 |
 | Scratch pull request into `main`: one docs file, then a one-criterion spec | `ai-factory-nwt` | `gh` | **Merged** by the owner, then reverted |
-| Revert pull request from `revert-scratch-2552-slice-4` (names no story) into `main` | `ai-factory-nwt` | `git revert -m 1`, `gh` | _(PR 12: see step 8)_ |
+| Revert pull request from `revert-scratch-2552-slice-4` (names no story) into `main` | `ai-factory-nwt` | `git revert -m 1`, `gh` | **Merged** by the owner; `main`'s tree is as before the scratch merge; branch deleted, read back 404 |
 
 ## Steps and results
 
@@ -68,7 +68,7 @@ The owner chose to push the spec once more, despite the two sign-in failures. Th
 
 ### 8. Clean-up (09:38 onwards, at the owner's word)
 
-1. **The revert:** `git revert -m 1` of the merge, on `revert-scratch-2552-slice-4` from `main`. Its tree equals `main` before the scratch merge (an empty diff). The push again listed the three spec files as bypassed rule violations (deleted under `specs/`). The branch's `create` delivery and its pull request's `opened` delivery got HTTP 202: no story number, so ignored. _(Merge: see below.)_
+1. **The revert:** `git revert -m 1` of the merge, on `revert-scratch-2552-slice-4` from `main`. Its tree equals `main` before the scratch merge (an empty diff). The push again listed the three spec files as bypassed rule violations (deleted under `specs/`). The branch's `create` delivery and its pull request's `opened` delivery got HTTP 202: no story number, so ignored. Its gate run failed at the verifier step, as expected (no spec kept, no AI session; the sign-in passed). The owner merged it at 09:48:42; its `closed` delivery got HTTP 202. Read back: `main`'s tree is the same as before the scratch merge, and GitHub deleted the branch (404). The Azure Boards app linked the revert's merge commit to the removed story (revision 14), with no state change.
 2. **The scratch story:** read first (UAT Ready), then moved to **Removed** as the owner, with a `/rev` test and a note; read back Removed, no tags. Removed is not a guarded state.
 3. **The branch:** already gone (step 7).
 
