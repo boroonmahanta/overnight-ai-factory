@@ -13,8 +13,8 @@ Exit test (plan 11.1): "Both done". If redaction fails, capture stays off until 
   - Screenshots cannot be redacted as text. Whatever a page shows ends up in the PNG.
   - Until the redaction step is in place, these stay off: content capture, uploading session `events.jsonl`, and shipping transcript text (section 1.6).
 - **Part 2, Universe: done.** Twelve GA items touch sections 5.2, 8 and 9. None changes the engine, the runner or residency. Copilot inference residency is still US and EU only. The biggest are "Copilot access" (seat lines in 9.1), assisted permissions (the 8.1 row "No classifier mode" is now wrong) and Copilot approvals (keep them off). See Part 2.
-- **Plan edits are proposed, not made** (section 1.7 and Part 2 section 6).
-- **Scratch is still there,** for deletion at Boroon's word (section 3).
+- **Plan edits:** proposed here, then applied at Boroon's word in planning PR 121 (section 1.7 and Part 2 section 6).
+- **Scratch deleted** at Boroon's word, 13 December 2026, and read back gone (section 3).
 
 ### Acceptance criteria (approved by Boroon, 13 December 2026)
 
@@ -24,7 +24,7 @@ Exit test (plan 11.1): "Both done". If redaction fails, capture stays off until 
 | 2 | Fake secrets planted where a session or step would see them, captured as the factory does, and every captured file searched. Clean or leaked, and where, per capture | Yes, sections 1.2 and 1.3 |
 | 3 | Every leak has its smallest fix, proven by a probe re-run with the fix in place. Redaction passes when no planted value is in anything that would reach Blob, App Insights or the artefact. Any capture not proven clean is named "stays off until fixed" for 2563 and 2564 | Yes for text: sections 1.4 to 1.6. Screenshots are not clean and cannot be made clean by redaction: Boroon decides (section 4) |
 | 4 | Universe GA items from primary sources, checked against 5.2, 8 and 9, in the Ignite format, including Partner Center's "GitHub Enterprise includes Copilot usage rights" | Yes, Part 2 |
-| 5 | Plan edits only proposed. No real secret. No client data. Scratch deleted at Boroon's word and read back gone | Proposed only. Fake values only. No client data read. Scratch: waiting for Boroon's word |
+| 5 | Plan edits only proposed. No real secret. No client data. Scratch deleted at Boroon's word and read back gone | Proposed here, applied by Boroon in PR 121. Fake values only. No client data read. Scratch deleted at his word and read back gone (section 3). Was: waiting for Boroon's word |
 
 ---
 
@@ -295,16 +295,18 @@ The questions as first asked:
 
 ---
 
-## 3. Scratch made, to delete at Boroon's word
+## 3. Scratch made, deleted at Boroon's word
 
-| Scratch | State on 13 December 2026 |
+Deleted on 13 December 2026 at Boroon's word ("Yes, delete it"), each read back gone.
+
+| Scratch | Read back after deletion |
 |---|---|
-| `GetAI-IP/redaction-probe` on `getai.ghe.com`, private | Exists. Secrets `PROBE_SEED` and `PROBE_FAKE_GH`. Four runs (one failed to start on a workflow error). Artefacts expire after 1 day; logs stay until the repo goes |
-| Scratchpad folder (seed, regenerated values, downloads, day folder, research copies) | Exists, on the laptop only |
-| Claude Code transcripts of the three day runs, in `~/.claude/projects/` (the day folder's entry, with a `memory` folder Claude Code made) | Exist |
-| The Copilot day run's synced copy, if sync was on for that sign-in | Not checked yet. Look in the account's session list at clean-up |
+| `GetAI-IP/redaction-probe` on `getai.ghe.com`, private | Gone, with its two secrets, four runs, logs and artefacts: GraphQL cannot resolve it, and `GET /repos/GetAI-IP/redaction-probe` answers 404 |
+| Scratchpad folder (seed, regenerated values, downloads, day folder, research copies) | Empty. With the seed gone, the fake values cannot be made again |
+| Claude Code transcripts of the three day runs, in `~/.claude/projects/` (the day folder's entry, with a `memory` folder Claude Code made) | Folder gone |
+| The Copilot day run's synced copy, if sync was on for that sign-in | No sign of sync in the run's process log or events. The CLI cannot list synced sessions, so this is not proven |
 
-All values in them are fake. They are deleted only at Boroon's word, then each is read back gone.
+All values in them were fake.
 
 ## 4. What Boroon decides (Part 1)
 
