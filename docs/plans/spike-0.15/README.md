@@ -175,10 +175,10 @@ Run 45732876, fixed mode: c3's settings (Fixes B and C). It copied only what the
 | Claude Code prompt logging | Stays off (Fix D) |
 | Claude Code transcript | Counts and keys only (Fix E) |
 | Playwright report and `error-context.md` | Behind Fix A |
-| Screenshots | Boroon decides (section 4) |
+| Screenshots | Decided (Boroon, 13 December 2026): kept per project. See section 4, item 2 |
 | The gate's existing uploads (rows 1, 2, 9, 10) | Already go to Blob unredacted, and no Fix A or B in the gate yet. Boroon decides (section 4) |
 
-### 1.7 Proposed plan edits (not made)
+### 1.7 Plan edits (applied 13 December 2026, pull request 121)
 
 1. **7.2, line 1169 (content capture).** Name `OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT=SPAN_ONLY`; the CLI's help (1.0.120) calls the plan's variable a legacy fallback. Content goes only to the file exporter, which passes the redaction step before Blob. Export straight to App Insights stays metadata only.
 2. **7.2, line 1170 (transcripts).** Add: factory runs pass `--sync-session=off`. Only the session's `events.jsonl` is kept, never the rest of `COPILOT_HOME`.
@@ -282,7 +282,12 @@ Run 45732876, fixed mode: c3's settings (Fixes B and C). It copied only what the
 - A CLI control that stops `javascript:` URLs in the browser tools.
 - A rename of Copilot CLI or the cloud agent.
 
-### 6. What Boroon decides (Part 2)
+### 6. What Boroon decided (Part 2, 13 December 2026)
+
+- **Plan changes:** rows 2 to 12 applied in pull request 121. Row 1 held until the account team says whether `getai.ghe.com` qualifies.
+- **Copilot Memory:** off by managed setting on client repos; allowed on GET AI's internal repos; never `--enable-memory` at night.
+
+The questions as first asked:
 
 1. Which of the twelve proposed changes go into the plan.
 2. Whether to ask the account team about Copilot access on `getai.ghe.com` (row 1).
@@ -304,7 +309,9 @@ All values in them are fake. They are deleted only at Boroon's word, then each i
 ## 4. What Boroon decides (Part 1)
 
 1. **The gate's existing uploads.** The verifier's transcript, JSON output, screenshots and Playwright files go to Blob `nwt` (400 days) with no redaction step and no `--secret-env-vars`. The verifier cannot read files or the environment, so only what a page shows or the prompt holds can leak. Options: a gate story for Fixes A, B and F before 2563, or accept it for the Northwind pilot until then.
+   - **Decided (Boroon, 13 December 2026):** a gate story adds the fix first. Story 4354, Wed 16 Dec, before 2563. The approvals check from Part 2 went into story 2576.
 2. **Screenshots.** Accept them under Fix I (Test environments show no real secrets), or switch them off. They are the verifier's main evidence.
+   - **Decided (Boroon, 13 December 2026): per project.** Keep screenshots for Northwind (`nwt`), whose Test data is fake, under Fix I. Make the Northwind test work first. Then add a per-project setting, so screenshots stay on only where the Test data is confirmed fake and are off everywhere else. The setting is not scheduled yet.
 3. **The proposed plan edits** in section 1.7.
 
 ## Files
