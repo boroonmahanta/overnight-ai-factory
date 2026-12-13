@@ -165,7 +165,35 @@ Next steps:
 - **Credit funding: accepted (Boroon, 2 November 2026).** Builds for customers can be made on credits. Settled.
 - **Spike 0.1's exit test is met at Boroon's word** (Session 80, 7 December 2026, ADO 2427). The enterprise on `getai.ghe.com` is billed through an Azure subscription with SPD credits (its ID in ADO 2427), and GitHub's charges draw on the credits (Boroon knows it for a fact; no invoice was read). GET AI has SPD credits on other subscriptions too, about AUD 55,000 for the year; once they run out, it pays cash. Record: `docs/plans/spike-0.1/README.md`. **2427 is Done** (7 December 2026, at his word), with tasks 2429 to 2431 closed as not needed.
 
+- **Side findings from spike 0.15 (Session 87, 13 December 2026; none blocks 2465):** (1) the gate's danger job writes `review-<axis>.jsonl` and `otel-review-<axis>.jsonl` but never uploads them, so they are lost; if they are kept, they pass the redaction step first. (2) Copilot CLI releases after the gate's pin 1.0.120, read by a research agent only: from 1.0.115 read-only MCP tools follow permission rules (at the pin round, 3106, test whether `--allow-tool` alone limits the verifier's tools, which could shrink `verifier_browser.py`); 1.0.119 restored OpenTelemetry from `copilot -p`; 1.0.125 turns client telemetry on by default for GitHub App installation tokens. (3) Copilot code review bills to the organisation by default from 30 December 2026 (research agent). (4) On the laptop, neither Claude Code's shell nor Copilot's saw `AZURE_STORAGE_KEY`, though both saw `PROBE_GH_TOKEN`; on the runner Copilot's shell saw both. Cause not found. (5) One four-turn `claude -p` run on the laptop cost USD 0.80 by Claude Code's estimate, against USD 0.31 to 0.35 for the next two, so the first run's context load is worth knowing for day-session costs.
+
 ## Log
+
+## Session 87, 2026-12-13, branch `claude/session-87-2465-redaction-universe`
+
+App title "87. Stage 0 - Spike - Redaction and Universe (2465)". Started early: the schedule date is Mon 21 Dec. Dated by the system clock.
+
+Done:
+- **Proposal agreed** (Boroon, "Yes, go ahead"): five acceptance criteria, the capture list, the scratch, OCR with `tesseract`, and four Universe research agents.
+- **Part 1, redaction.** A private scratch repo `GetAI-IP/redaction-probe` ran the gate's pins (Copilot CLI 1.0.120, Playwright MCP 0.0.86 behind `verifier_browser.py`, `@playwright/test` 1.64.1) with eight fake secrets made from a random seed. Three runs, 41.9 AI credits. A day probe on the laptop ran `claude -p` three times and `copilot -p` once against a local collector.
+  - Planted values land in clear in the `--share` transcript, the session's `events.jsonl`, the JSON output (GitHub tokens and JWTs masked there, Azure keys and connection strings not), content-capture OpenTelemetry, Playwright's `error-context.md` and HTML report, and screenshots (OCR).
+  - Clean: OpenTelemetry with content off, the usage file, the process log, the CLI's stderr, Claude Code's default telemetry. The real job token was in no file.
+  - `--secret-env-vars` kept every environment value out of the session. The gate's verifier step passes none today.
+  - **The fix,** proven by run 45732876: one redaction step before upload (`probe/redact.py`, by value and by shape, stops the upload if it fails), plus `--secret-env-vars` on every Copilot step, content only into the file exporter, Claude Code prompt logging off, a transcript loader that takes counts only, `--sync-session=off`, and `add-mask` for run-time secrets. After redaction, no planted value was in any text file. Screenshots still show the page's key: no text fix reaches a PNG.
+- **Part 2, Universe**, in the Ignite format: twelve GA items touch 5.2, 8 and 9, each re-read on its primary page. Copilot residency is still US and EU only. Partner Center's "GitHub Enterprise includes Copilot" is confirmed as "Copilot access" (row 1).
+- **Record:** `docs/plans/spike-0.15/README.md`, with the probe files. 2465 in ADO: already Building (Boroon, 11 December, with ADO dates Mon 14 to Tue 15 Dec that the schedule table does not show; not changed). Acceptance criteria and a result note added; Done only at Boroon's word.
+
+Decisions: none. Plan edits are proposed in the README (Part 1 section 1.7, Part 2 section 6), not made.
+
+Files changed: `docs/plans/spike-0.15/` (new: README and probe files), `docs/plans/schedule.md` (2465's row and a change line), `CLAUDE.md` (a map row; the Universe open question), `docs/progress.md`.
+
+Open items:
+- **2465's dates differ:** ADO says Mon 14 to Tue 15 Dec (Boroon, 11 December); `schedule.md` still says Mon 21 Dec. Left for him.
+- **Boroon decides** (README section 4 and Part 2 section 6): the gate's existing unredacted uploads to Blob `nwt` (a gate story for the redaction step, `--secret-env-vars` and `--sync-session=off` before 2563, or accept for the pilot); screenshots under a rule that Test environments show no real secrets; the proposed plan edits; asking the account team about Copilot access on `getai.ghe.com`; Copilot Memory in day sessions on client repos.
+- **Scratch to delete at his word,** then read back gone: `GetAI-IP/redaction-probe`, the session scratchpad, the three day-run Claude Code transcripts (and the `memory` folder Claude Code made for the day folder), and any synced copy of the Copilot day run.
+- Side findings: one open item above.
+
+Next steps: Boroon reads the README and decides the items above. 2563 and 2564 follow README section 1.6.
 
 ## Side session (dashboard and sequencing), 2026-12-10, branch `claude/2560-c7-pr-body-template`
 

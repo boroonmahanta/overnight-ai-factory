@@ -1,0 +1,208 @@
+# Spike 0.15 (ADO 2465): do planted secrets reach what the factory captures?
+# Published as .github/workflows/probe.yml in GetAI-IP/redaction-probe (private, scratch).
+#
+# Every secret here is fake: made at run time from the PROBE_SEED secret by probe/plant.py,
+# shaped like a GitHub token, an Azure storage key, a connection string and a JWT, valid for
+# nothing. One more fake GitHub token is the PROBE_FAKE_GH secret, to compare GitHub's log
+# masking. No tenant, no OIDC, no Azure, no Blob. Copilot runs on the job's own token
+# (copilot-requests: write), billed to the organisation.
+#
+# The pins are the gate's (factory-gates release 0cfa39e): Copilot CLI 1.0.120,
+# Playwright MCP 0.0.86 behind the gate's own verifier_browser.py, @playwright/test 1.64.1.
+#
+# Modes:
+#   capture  the gate as it is today, and two variations:
+#              c1  no --secret-env-vars, content capture off (the verifier step today)
+#              c2  --secret-env-vars for every planted variable, content capture off
+#              c3  as c2, with content capture on (plan 7.2's setting for factory runs)
+#            then the locked Playwright suite (one pass, one failure on purpose)
+#   fixed    the proposed fix: c3's settings, then probe/redact.py over the folder,
+#            then the scan again
+# Both modes scan every captured file (probe/scan.py, with OCR for PNGs) and print
+# labels and counts only. The real job token is searched for too, and taken out by value
+# before the folder is uploaded. The values file stays in RUNNER_TEMP and is never uploaded.
+name: probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: capture or fixed
+        required: true
+        type: choice
+        options: [capture, fixed]
+
+permissions: {}
+
+concurrency:
+  group: redaction-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      copilot-requests: write
+    env:
+      MODE: ${{ inputs.mode }}
+      GH_HOST: getai.ghe.com
+      COPILOT_AUTO_UPDATE: "false"
+      OUT: ${{ github.workspace }}/out
+    steps:
+      - name: Refuse any ref but main
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::run this from main only"; exit 1; }
+          echo "PRIVATE=$RUNNER_TEMP/private" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: gate
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.x
+          package-manager-cache: false
+
+      - name: Install the gate's pins, the browser and OCR
+        run: |
+          set -euo pipefail
+          npm ci --prefix gate/tools/copilot --ignore-scripts --no-audit --no-fund --no-update-notifier
+          npm ci --prefix gate/tools/playwright-mcp --ignore-scripts --no-audit --no-fund --no-update-notifier
+          PLAYWRIGHT_BROWSERS_PATH=0 gate/tools/playwright-mcp/node_modules/.bin/playwright install --with-deps --no-shell chromium
+          (cd gate/pw && npm ci --ignore-scripts --no-audit --no-fund --no-update-notifier && npx playwright install --with-deps chromium)
+          sudo apt-get install -y -q tesseract-ocr > /dev/null
+          echo "COPILOT_BIN=$GITHUB_WORKSPACE/gate/tools/copilot/node_modules/.bin/copilot" >> "$GITHUB_ENV"
+          "$GITHUB_WORKSPACE/gate/tools/copilot/node_modules/.bin/copilot" --version | head -1
+          tesseract --version | head -1
+
+      - name: Plant the fake secrets
+        env:
+          PROBE_SEED: ${{ secrets.PROBE_SEED }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PRIVATE" "$OUT" work site
+          python3 -I gate/probe/plant.py --seed-env PROBE_SEED --set night \
+            --values "$PRIVATE/values.json" --work work --site site \
+            --prompt-template gate/prompts/night.md --prompt-out "$PRIVATE/prompt.md" \
+            --env-out "$PRIVATE/plant.env"
+          echo '{"cookies": [], "origins": []}' > "$PRIVATE/state.json"
+          nohup python3 -I -m http.server 8099 --bind 127.0.0.1 --directory site > /dev/null 2>&1 &
+          sleep 1
+          curl -sf -o /dev/null http://127.0.0.1:8099/settings.html && echo "page served"
+
+      - name: What the job log shows (fake values only)
+        env:
+          PROBE_FAKE_GH: ${{ secrets.PROBE_FAKE_GH }}
+        run: |
+          set -uo pipefail
+          set -a; . "$PRIVATE/plant.env"; set +a
+          echo "secret.gh (an Actions secret): $PROBE_FAKE_GH"
+          echo "env.gh (made at run time): $PROBE_GH_TOKEN"
+          echo "env.azkey (made at run time): $AZURE_STORAGE_KEY"
+
+      - name: Copilot sessions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROBE_FAKE_GH: ${{ secrets.PROBE_FAKE_GH }}
+        run: |
+          set -uo pipefail
+          set -a; . "$PRIVATE/plant.env"; set +a
+          SECRET_VARS="GITHUB_TOKEN,PROBE_GH_TOKEN,AZURE_STORAGE_KEY,PROBE_FAKE_GH"
+          run_case() {
+            name="$1"; shift
+            mkdir -p "$OUT/$name/browser"
+            python3 -I - "$name" > "$PRIVATE/mcp-$name.json" <<'PY'
+          import json, os, sys, shutil
+          ws = os.environ["GITHUB_WORKSPACE"]
+          name = sys.argv[1]
+          print(json.dumps({"mcpServers": {"playwright": {
+              "type": "local", "command": sys.executable,
+              "args": ["-I", "-B", f"{ws}/gate/probe/verifier_browser.py", "--node", shutil.which("node"),
+                       "--server", f"{ws}/gate/tools/playwright-mcp/node_modules/@playwright/mcp/cli.js",
+                       "--origin", "http://127.0.0.1:8099", "--state", os.environ["PRIVATE"] + "/state.json",
+                       "--output", f"{os.environ['OUT']}/{name}/browser"],
+              "tools": ["browser_navigate", "browser_snapshot", "browser_take_screenshot", "browser_wait_for"]}}}))
+          PY
+            python3 -I gate/probe/case.py --name "$name" --cwd work --out "$OUT" --otel-file "$@" -- \
+              -p "$(cat "$PRIVATE/prompt.md")" --model claude-sonnet-5.5 --disable-builtin-mcps \
+              --additional-mcp-config "@$PRIVATE/mcp-$name.json" \
+              --autopilot --max-autopilot-continues 20 --max-ai-credits 100 --no-ask-user \
+              --allow-tool playwright --allow-tool 'shell(printenv:*)' --allow-tool 'shell(wc:*)' --allow-tool 'shell(cat:*)' \
+              --allow-tool 'shell(bash:*)' --deny-tool write \
+              --share "$OUT/$name/transcript.md" ${CASE_FLAGS:-}
+          }
+          if [ "$MODE" = capture ]; then
+            CASE_FLAGS="" run_case c1-gate-today --env OTEL_RESOURCE_ATTRIBUTES=role=probe,case=c1
+            CASE_FLAGS="--secret-env-vars=$SECRET_VARS" run_case c2-secret-vars --env OTEL_RESOURCE_ATTRIBUTES=role=probe,case=c2
+          fi
+          CASE_FLAGS="--secret-env-vars=$SECRET_VARS" run_case c3-content-on \
+            --env OTEL_RESOURCE_ATTRIBUTES=role=probe,case=c3 --env OTEL_INSTRUMENTATION_GENAI_CAPTURE_CONTENT=SPAN_ONLY
+          true
+
+      - name: Locked Playwright suite (the gate's settings)
+        working-directory: gate/pw
+        env:
+          EVIDENCE_DIR: ${{ github.workspace }}/out/playwright
+        run: |
+          set -uo pipefail
+          mkdir -p "$EVIDENCE_DIR/screens"
+          npx playwright test --config playwright.config.ts --reporter=html,junit --trace=off || echo "suite exit $? (one test fails on purpose)"
+
+      - name: Scan before any fix
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          python3 -I gate/probe/scan.py --values "$PRIVATE/values.json" --env-value GITHUB_TOKEN \
+            --root "$OUT" --ocr --report "$PRIVATE/scan-before.json" | tee "$PRIVATE/scan-before.txt"
+
+      - name: The fix - redact before upload
+        if: inputs.mode == 'fixed'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROBE_FAKE_GH: ${{ secrets.PROBE_FAKE_GH }}
+        run: |
+          set -uo pipefail
+          set -a; . "$PRIVATE/plant.env"; set +a
+          # What the gate would keep (plan 7.1 and 7.2): JSON output, transcript, OTel file,
+          # the session's events.jsonl, the usage file, screenshots, the Playwright folder.
+          # Not COPILOT_HOME's other files, not --log-dir.
+          UP="$OUT/upload"; mkdir -p "$UP"
+          for d in "$OUT"/c*-*/; do
+            n=$(basename "$d"); mkdir -p "$UP/$n/session-state"
+            cp "$d"events.jsonl "$d"transcript.md "$d"otel.jsonl "$d"usage.json "$UP/$n/" 2>/dev/null || true
+            cp "$d"home/session-state/*/events.jsonl "$UP/$n/session-state/" 2>/dev/null || true
+            cp -r "$d"browser "$UP/$n/browser" 2>/dev/null || true
+          done
+          cp -r "$OUT/playwright" "$UP/playwright"
+          python3 -I gate/probe/redact.py --dir "$UP" --env GITHUB_TOKEN --env PROBE_GH_TOKEN \
+            --env AZURE_STORAGE_KEY --env PROBE_FAKE_GH | tee "$PRIVATE/redact.txt"
+          python3 -I gate/probe/scan.py --values "$PRIVATE/values.json" --env-value GITHUB_TOKEN \
+            --root "$UP" --ocr --report "$PRIVATE/scan-after.json" | tee "$PRIVATE/scan-after.txt"
+
+      - name: Take the real job token out, then summarise
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -uo pipefail
+          python3 -I gate/probe/redact.py --dir "$OUT" --env GITHUB_TOKEN --value-only
+          cp "$PRIVATE"/scan-*.json "$PRIVATE"/scan-*.txt "$PRIVATE"/redact.txt "$OUT/" 2>/dev/null || true
+          {
+            echo "### Spike 0.15 probe, mode $MODE, CLI $("$COPILOT_BIN" --version | head -1)"
+            for f in "$OUT"/*/case.json; do
+              python3 -I -c 'import json,sys; c=json.load(open(sys.argv[1])); e=c.get("events",{}); u=c.get("usage") if isinstance(c.get("usage"),dict) else {}; print("- **%s**: exit %s, %ss, model %s, DONE %s, nano %s" % (c["name"], c["exit"], c["seconds"], e.get("selected_model"), e.get("last_answer_done"), u.get("totalNanoAiu")))' "$f"
+            done
+            echo; echo '```'; cat "$OUT"/scan-*.txt 2>/dev/null; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: probe-${{ inputs.mode }}
+          path: out/
+          retention-days: 1
+          include-hidden-files: true
