@@ -15,6 +15,7 @@ Exit test (plan 11.1): "Both done". If redaction fails, capture stays off until 
 - **Part 2, Universe: done.** Twelve GA items touch sections 5.2, 8 and 9. None changes the engine, the runner or residency. Copilot inference residency is still US and EU only. The biggest are "Copilot access" (seat lines in 9.1), assisted permissions (the 8.1 row "No classifier mode" is now wrong) and Copilot approvals (keep them off). See Part 2.
 - **Plan edits:** proposed here, then applied at Boroon's word in planning PR 121 (section 1.7 and Part 2 section 6).
 - **Scratch deleted** at Boroon's word, 13 December 2026, and read back gone (section 3).
+- **2465 Done** in ADO at Boroon's word, 13 December 2026.
 
 ### Acceptance criteria (approved by Boroon, 13 December 2026)
 

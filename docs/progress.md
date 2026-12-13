@@ -199,7 +199,7 @@ Done:
   - `--secret-env-vars` kept every environment value out of the session. The gate's verifier step passes none today.
   - **The fix,** proven by run 45732876: one redaction step before upload (`probe/redact.py`, by value and by shape, stops the upload if it fails), plus `--secret-env-vars` on every Copilot step, content only into the file exporter, Claude Code prompt logging off, a transcript loader that takes counts only, `--sync-session=off`, and `add-mask` for run-time secrets. After redaction, no planted value was in any text file. Screenshots still show the page's key: no text fix reaches a PNG.
 - **Part 2, Universe**, in the Ignite format: twelve GA items touch 5.2, 8 and 9, each re-read on its primary page. Copilot residency is still US and EU only. Partner Center's "GitHub Enterprise includes Copilot" is confirmed as "Copilot access" (row 1).
-- **Record:** `docs/plans/spike-0.15/README.md`, with the probe files. 2465 in ADO: already Building (Boroon, 11 December). Acceptance criteria and a result note added (rev 12, read back; state and dates unchanged); Done only at Boroon's word.
+- **Record:** `docs/plans/spike-0.15/README.md`, with the probe files. 2465 in ADO: already Building (Boroon, 11 December). Acceptance criteria and a result note added (rev 12, then rev 13 with his decisions and the clean-up). **Moved to Done at Boroon's word** ("Yes, move to Done", 13 December): read first, `/rev` test, read back at rev 14; tags and dates unchanged.
 
 Decisions: none in this session. Boroon decided the open items later on 13 December in a side chat, recorded by that session in the README (commit f0d40e6): a gate story for the redaction step (4354, Wed 16 Dec, before 2563); Copilot approvals and `--assisted-approval` checks in 2576's criteria; screenshots kept for Northwind, then per project (4355, Wed 6 Jan); 19 plan edits applied in planning PR 121, with Universe row 1 (Copilot access) held until the account team replies; Copilot Memory off by managed setting on client repos. Schedule rows for 4354 and 4355 in planning PR 122.
 
@@ -209,7 +209,7 @@ Open items:
 - **Scratch deleted at Boroon's word** ("Yes, delete it", 13 December), each read back gone: `GetAI-IP/redaction-probe` with its two secrets, runs and logs (GraphQL cannot resolve it; the API answers 404); the three day-run Claude Code transcripts and their folder (gone); the session scratchpad, seed included (empty), so the fake values cannot be made again. The Copilot day run showed no sign of sync in its process log or events, but the CLI cannot list synced sessions, so that is not proven.
 - Side findings: one open item above.
 
-Next steps: 4354 (the gate's redaction step) on Wed 16 Dec; 2563 and 2564 follow README section 1.6. 2465 Done at Boroon's word.
+Next steps: 4354 (the gate's redaction step) on Wed 16 Dec; 2563 and 2564 follow README section 1.6.
 
 ## Session 89, 2026-12-11, branch `claude/session-89-2552-slice-5` (slice 5, the live 412 and the Done check; 2552 Done)
 
