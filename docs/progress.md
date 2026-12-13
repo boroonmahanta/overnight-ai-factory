@@ -226,6 +226,7 @@ Decisions (Boroon, 13 December 2026):
 - The story comes from the branch by the orchestrator's rule, and is `none` only when the branch names none.
 - The Blob folder is `gate/<run_id>/`, and the evidence carries `runs.json`.
 - `Custom.FactoryRunId` and `danger`'s uploads are out of 2562.
+- After the merge ("Wait for 3413"): 2562 waits for 3413's gate run for criterion 6, rather than being marked Done on the tests or proved by a scratch pull request. Its dates are not moved.
 
 Files changed: `docs/progress.md`, `docs/plans/schedule.md` (2562's and 3413's rows, a change line).
 
