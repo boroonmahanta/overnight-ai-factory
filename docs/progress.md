@@ -207,14 +207,14 @@ Decisions (Boroon, 14 December 2026): take the connection reference out of the s
 Files changed: `docs/progress.md`, `docs/plans/schedule.md` (3413's row and a change line). In `ai-factory-nwt` (pull request 14): five files under `src/` and `specs/3413-active-orders/spec.md`.
 
 Open items:
-- **Boroon merges `ai-factory-nwt` pull request 14.** The story should then move to UAT Ready by the orchestrator. Acceptance criterion 4 says the pull request carries `AB#3413`; it does not, on purpose, for the 2552 check.
+- ~~Boroon merges `ai-factory-nwt` pull request 14.~~ **Merged by Boroon on 14 December 2026** (`main` at `c692def`), and read back: the orchestrator moved 3413 from Awaiting review to UAT Ready three seconds later. All four moves (Building, Testing, Awaiting review, UAT Ready) were the orchestrator's. The Azure Boards app linked the merge commit to the story, though nothing carried `AB#`; why is not checked. Acceptance criterion 4 says the pull request carries `AB#3413`; it does not, on purpose, for the 2552 check.
 - **The second engineer's connection reference** is in the lane, outside the solution. He was asked what it is for and whether anything else in the lane is not on `main`; no answer recorded yet. The lane has no reset until 2577, so every day build should start with the same export-and-compare.
 - **`release` is at `76ef63e`, not `534d858`** (gate PR 58 merged since). The offline checks ran at `534d858`, as asked; the gate itself ran from `release`.
 - **The laptop's pac is now 2.16.1.** pac 2.15.1 was installed from NuGet into a temporary folder for this session only.
 - The locked test's header comment still says it is expected to fail and has not run. It is a locked file; a later test change can fix it.
 - `RemoveSolutionComponent` takes the component as a `solutioncomponent` with the object's ID, not as its own table's type (the first call got HTTP 400 and changed nothing).
 
-Next steps: Boroon's merge of pull request 14 (3413 stays Awaiting review until then, and was not marked Done); 2563 (ledger v0), which reads `runs.json`; 3414 on Wed 16 Dec.
+Next steps: 3413 is UAT Ready, not Done (no one has said who moves a Northwind story on from UAT Ready); 2563 (ledger v0), which reads `runs.json`; 3414 on Wed 16 Dec.
 
 Time and tokens (measured 14 December 2026 at 16:42 UTC+11, for the whole session, also in 2562's body; 3413's body holds the 16:31 measure, 0 h 28 min and 34,649 output): session `07080be2`, 0 h 39 min active, 47,406 output, 14,936,050 processed, of which 14,601,993 were cache reads.
 
