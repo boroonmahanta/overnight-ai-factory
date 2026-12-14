@@ -67,53 +67,73 @@ Made 7 November 2026 (Session 16), at Boroon's word, starting Monday 9 November 
 | Tue 15 Dec | Thu 17 Dec | 2552 | Orchestrator Function and the ADO state map | Laptop | 2448, 2553, 2559 | Holiday plan (Boroon, 8 Dec). Live by Thu 17 Dec, so the week of human pull requests starts Fri 18 Dec. **Done Fri 11 Dec, at Boroon's word**, six days early (Sessions 84, 85, 88 and 89; `docs/plans/orchestrator-2552/`) |
 | Mon 14 Dec | Mon 14 Dec (was Fri 18 Dec) | 2562 | `run_id` on every run | Laptop | | Holiday plan (Boroon, 8 Dec). **Brought forward Fri 11 Dec, at Boroon's word**; started Fri 11 Dec, **Building** in ADO |
 | Mon 14 Dec | Tue 15 Dec (was Mon 21 Dec, first Tue 19 Jan) | 2465 | Spike 0.15: redaction and Universe (before traces and evidence reach Blob) | Laptop | 2451 | Holiday plan (Boroon, 8 Dec). **Brought forward Fri 11 Dec, at Boroon's word**; started Fri 11 Dec, **Building** in ADO |
-| Wed 16 Dec | Wed 16 Dec | 4354 | Gate: redact captures before upload (spike 0.15 fix) | Laptop | 2465 | Added by Boroon, 13 Dec, from spike 0.15: `redact.py`, `--secret-env-vars` and `--sync-session=off` in the gate's verifier and danger steps. About half a day, so Wed 16 Dec rather than the full Tue 15 Dec. Must land before 2563 sends evidence to Blob on Thu 17 Dec |
 | Tue 15 Dec | Tue 15 Dec (was Fri 18 Dec) | 3413 | Northwind: show customer, order date and status in Active Orders (XS) | Laptop | Its locked tests, 2552 for state moves | Northwind holiday pull request (Boroon, 8 Dec). Under Feature 3412. **Left from 2552, to do in this week of pull requests (Session 89):** on one holiday pull request, leave `AB#<id>` out of the description on purpose, then read the story back: the pull request link must be there, written by `getai-factory-orchestrator` (the Function has never written one live). Put the result in a comment on 2552. **Brought forward Fri 11 Dec, at Boroon's word** |
-| Wed 16 Dec | Thu 17 Dec (was Tue 22 to Wed 23 Dec) | 2563 | Ledger v0: `fact_run`, provisional lines, evidence to Blob | Laptop | 2562, 2465 | Holiday plan (Boroon, 8 Dec). **Brought forward Fri 11 Dec, at Boroon's word** |
-| Wed 16 Dec | Wed 16 Dec (was Tue 22 Dec) | 3414 | Northwind: show contact details in Active Customers (XS) | Laptop | Its locked tests, 2552 for state moves | Northwind holiday pull request (Boroon, 8 Dec). Under Feature 3412. **Brought forward Fri 11 Dec, at Boroon's word** |
-| Thu 17 Dec | Thu 17 Dec (was Thu 24 Dec) | 2564 | OpenTelemetry on day sessions through managed settings | Laptop | 2465 | Holiday plan (Boroon, 8 Dec); Christmas Eve, kept light. **Brought forward Fri 11 Dec, at Boroon's word** |
-| Thu 17 Dec | Thu 17 Dec (was Mon 21 Dec, first Wed 30 Dec) | 3416 | Northwind: a Discontinued Products view (S) | Laptop | Its locked tests, 2552 for state moves | Northwind holiday pull request (Boroon, 8 Dec). Under Feature 3412. **Brought forward Fri 11 Dec, at Boroon's word.** **Moved again Sun 13 Dec, at Boroon's word:** the team's Christmas break starts Mon 21 Dec |
-| Fri 18 Dec | Fri 18 Dec | 2560 | PR body template | Laptop | | Holiday plan (Boroon, 8 Dec). **Awaiting review** in ADO since Wed 9 Dec |
-| Fri 18 Dec | Fri 18 Dec (was Thu 24 Dec) | 3415 | Northwind: show code, list price and discontinued in Active Products (XS; the first after the ledger is live) | Laptop | Its locked tests, 2552 for state moves, 2563, 2564 | Northwind holiday pull request (Boroon, 8 Dec). Under Feature 3412. **Brought forward Fri 11 Dec, at Boroon's word** |
-| Fri 18 Dec | Fri 18 Dec (was Tue 22 Dec, first Mon 4 Jan) | 3417 | Northwind: a Delivery Instructions column on Orders (S; the small-addition class, plan 5.6) | Laptop | Its locked tests, 2552 for state moves | Northwind holiday pull request (Boroon, 8 Dec). Under Feature 3412. **Brought forward Fri 11 Dec, at Boroon's word.** **Moved again Sun 13 Dec, at Boroon's word:** the team's Christmas break starts Mon 21 Dec |
-| Wed 23 Dec | Wed 23 Dec (was Wed 6 Jan) | | **Stage 2 exit test** (plan 11.2), checked against the holiday pull requests | Laptop | Every Stage 2 story | Holiday plan (Boroon, 8 Dec). Not an ADO story. **Brought forward Fri 11 Dec, at Boroon's word**, checked against the Northwind pull requests of Tue 15 to Fri 18 Dec |
-| Tue 29 Dec | Tue 29 Dec (was Fri 15 to Mon 18 Jan) | 2460 | Spike 0.12: Copilot Studio evaluation from code (before `lcp-verify agent`) | Laptop | The Ignite re-check | Holiday plan (Boroon, 8 Dec) |
-| Wed 30 Dec | Wed 30 Dec (was Wed 13 to Thu 14 Jan) | 2457 | Spike 0.4: `pac copilot` under federated login (needed by Stage 3) | Laptop | The Ignite re-check | Holiday plan (Boroon, 8 Dec) |
-| Thu 31 Dec | Mon 4 Jan | 2566 | Build `lcp-verify` v0 and the first verify profile (Thu 31 Dec, Sat 2 Jan, Mon 4 Jan) | Laptop | 2460 | Holiday plan (Boroon, 8 Dec). **Awaiting review** in ADO since Fri 11 Dec; it must be Done before the Stage 2 exit test, now Wed 23 Dec, so its dates and its wait on 2460 are not yet settled |
-| Tue 5 Jan | Tue 5 Jan (was Thu 21 Jan) | 2455 | Spike 0.16: parallel sessions in one gate job (needed by Stage 3) | Laptop | 2451, 2447 | Holiday plan (Boroon, 8 Dec) |
-| Wed 6 Jan | Wed 6 Jan | 4355 | Screenshots on or off per project in `project.json` (spike 0.15) (XS to S) | Laptop | 2559, 2465 | Added by Boroon, 13 Dec. Northwind keeps screenshots (fake Test data); after the Stage 2 exit test, other projects take them only where the client confirms Test data is fake |
-| Thu 14 Jan | Thu 14 Jan | 2572 | Finish bootstrapping `factory-lane-1` with its lane test user (**Stage 3 starts**, the day Boroon is back) | Laptop | Stage 2's exit test | Holiday plan (Boroon, 8 Dec) |
-| Fri 15 Jan | Fri 15 Jan (was Wed 20 Jan) | 3106 | A1 pin round 1: move the kits checked in 2740's first pass, and add Dependabot coverage. Copilot CLI's part done (1.0.116, gate PR 42), and pac's (2.15.1, gate PR 33) | Laptop | 2539, 2739, 2740 | Holiday plan (Boroon, 8 Dec) |
-| Mon 18 Jan | Tue 19 Jan | 3282 | Northwind: AC-4 (sample order status) and the accessibility test, in their own pull request | Laptop | 2546 | Holiday plan (Boroon, 8 Dec). First, Boroon chooses how an AI verifier can check AC-4 |
-| Wed 20 Jan | Wed 20 Jan | 2573 | Keep or replace the lane's allowed MCP client entry by code | Laptop | 2572 | Dated 8 Dec, at Boroon's word |
-| Wed 20 Jan | Wed 20 Jan | 2574 | Decide MCP's night role for fact lookups and writes (Boroon's decision) | Laptop | 2572 | Dated 8 Dec, at Boroon's word |
-| Thu 21 Jan | Fri 22 Jan | 2576 | Execution workflow: lane lock and preflight | Laptop | 2572 | Dated 8 Dec, at Boroon's word |
-| Mon 25 Jan | Thu 28 Jan | 2577 | `reset_environment.py`: reset with leftover removal and proof (Mon 25, Wed 27, Thu 28; Tue 26 off) | Laptop | 2576 | Dated 8 Dec, at Boroon's word |
-| Fri 29 Jan | Fri 29 Jan | 2843 | Human check when the reset finds a table or column outside the lane solution | Laptop | 2577 | Dated 8 Dec, at Boroon's word |
-| Mon 1 Feb | Wed 3 Feb | 2578 | Copilot CLI executor building live, with `lcp-verify` and TDD | Laptop | 2576, 2577, 2566 | Dated 8 Dec, at Boroon's word |
-| Thu 4 Feb | Fri 5 Feb | 2582 | Driver export and push: `export_lane.py` | Laptop | 2578 | Dated 8 Dec, at Boroon's word |
-| Mon 8 Feb | Mon 8 Feb | 2583 | Driver spec: non-PARK stop checkpoint and transcript location | Laptop | 2582 | Dated 8 Dec, at Boroon's word |
-| Tue 9 Feb | Tue 9 Feb | 2588 | Driver inventories, gate regeneration check and value lint | Laptop | 2582 | Dated 8 Dec, at Boroon's word |
-| Wed 10 Feb | Thu 11 Feb | 2584 | Lane drift check, and `lane/drift` back in `integration-gate` | Laptop | 2582 | Dated 8 Dec, at Boroon's word |
-| Fri 12 Feb | Fri 12 Feb | 4353 | Spike: AI code review on factory pull requests, Copilot at Lite and Claude Code Review (who is billed, and night PRs); an extension of spike 0.6, about two hours | Laptop | 2451 | Dated 13 Dec, at Boroon's word. Before 2592, which decides whether `danger` reads its comments (raise only), and before the first night run |
-| Mon 15 Feb | Tue 16 Feb | 2590 | PARK protocol with facts first | Laptop | 2578 | Dated 8 Dec, at Boroon's word |
-| Wed 17 Feb | Thu 18 Feb | 2591 | Verifiers scaled by the pre-floor | Laptop | 2455 | Dated 8 Dec, at Boroon's word |
-| Mon 22 Feb | Tue 23 Feb | 2592 | Two-axis review with Merge Danger; no auto-merge | Laptop | 2591 | Dated 8 Dec, at Boroon's word |
-| Wed 24 Feb | Wed 24 Feb | 2593 | Trace reviewer | Laptop | 2465, 2563 | Dated 8 Dec, at Boroon's word |
-| Thu 25 Feb | Thu 25 Feb | 2595 | Research tickets | Laptop | 2578 | Dated 8 Dec, at Boroon's word |
-| Mon 1 Mar | Tue 2 Mar | 2596 | 05:41 digest and the 09:00 to 10:00 review | Laptop | 2582, 2592 | Dated 8 Dec, at Boroon's word |
-| Wed 3 Mar | Wed 3 Mar | 2597 | Start the weekly routine (the exit test's three nights: Wed 3, Thu 4, Fri 5 Mar) | Laptop | 2596 | Dated 8 Dec, at Boroon's word |
-| Mon 8 Mar | Tue 9 Mar | | **Stage 3 exit test** (plan 11.2), on the nights of Wed 3 to Fri 5 Mar and the seeded tests | Laptop | Every Stage 3 story | Dated 8 Dec, at Boroon's word. Not an ADO story |
-| Wed 10 Mar | Thu 11 Mar | 2600 | Bootstrap lanes 2 and 3 (**Stage 4 starts**) | Laptop | Stage 3's exit test | Dated 8 Dec, at Boroon's word |
-| Mon 15 Mar | Tue 16 Mar | 2601 | Test queue with `queue: max`; a second Test environment if needed | Laptop | 2600 | Dated 8 Dec, at Boroon's word |
-| Wed 17 Mar | Wed 17 Mar | 2602 | NEEDS_WORK re-queue and RESTART | Laptop | 2601 | Dated 8 Dec, at Boroon's word |
-| Thu 18 Mar | Thu 18 Mar | 2604 | The held-out set in `factory-holdout` (the repo exists since 24 Nov, empty) | Laptop |  | Dated 8 Dec, at Boroon's word |
-| Mon 22 Mar | Mon 22 Mar | 2605 | Day-3 reconciliation | Laptop | 2563 | Dated 8 Dec, at Boroon's word |
-| Tue 23 Mar | Wed 24 Mar | 2606 | Matrix v1 with the Power Platform page | Laptop | 2605 | Dated 8 Dec, at Boroon's word |
-| Thu 25 Mar | Thu 25 Mar | 2607 | Weekly seeded-violation tests | Laptop |  | Dated 8 Dec, at Boroon's word |
-| Tue 30 Mar | Wed 31 Mar | 2609 | Gardening scans and the findings list (Mon 29 off) | Laptop |  | Dated 8 Dec, at Boroon's word |
-| Thu 1 Apr | Fri 2 Apr | 2610 | Outer-loop pilot for one AI Managed Services client (can slip to Stage 8) | Laptop | 2566 | Dated 8 Dec, at Boroon's word |
-| Mon 5 Apr | Wed 7 Apr | | **Stage 4 exit test** (plan 11.2): a night of nine stories across three lanes, ten verdicts graded blind, reconciliation, the matrix, the findings list, ten client reports | Laptop | Every Stage 4 story | Dated 8 Dec, at Boroon's word. Not an ADO story |
+| Thu 31 Dec | Mon 4 Jan | 2566 | Build `lcp-verify` v0 and the first verify profile (Thu 31 Dec, Sat 2 Jan, Mon 4 Jan) | Laptop | 2460 | **Done Mon 14 Dec** at Boroon's word: built by the second engineer (tasks 2567 to 2569), the gate's copy in gate PR 58, merged Mon 14 Dec. Its old dates now hold DK11 |
+| Wed 16 Dec | Wed 16 Dec | 4432 | DK1: decide the three formats: the time and tokens line, the transcript naming rule, the folder set | Laptop |  | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Wed 16 Dec | Wed 16 Dec | 4433 | DK2: register the two apps and send the admin request | Laptop | 4432 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Thu 17 Dec | Thu 17 Dec | 4434 | DK3: check the enterprise MCP policy, team default plugins, internal repos and the ADO Appendix D fields | Laptop | 4433 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Thu 17 Dec | Thu 17 Dec | 4435 | DK4: make `GetAI-IP/delivery-kit` (internal) and `GetAI-IP/delivery-setup` (private), only once DK3 confirms internal repos are allowed | Laptop | 4434 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Fri 18 Dec | Fri 18 Dec | 4436 | DK5: agree with the vault's author that the vault is the plugin source | Laptop | 4435 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Mon 21 Dec | Mon 21 Dec | 4437 | DK6: token counts in the Copilot app's session files, and the usage script | Laptop | 4436 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Tue 22 Dec | Tue 22 Dec | 4438 | DK7: `record_story_usage`, run locally against a test story (**minimum**) | Laptop | 4437 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Wed 23 Dec | Wed 23 Dec | 4439 | DK8: GitHub plugin v0 as the default for a test team (**minimum**) | Laptop | 4438 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Thu 24 Dec | Tue 29 Dec | 4440 | DK9: host the MCP server with Entra sign-in; connect it from the app, VS Code and the CLI (Thu 24 and Tue 29 Dec) | Laptop | 4439 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Wed 30 Dec | Wed 30 Dec | 4441 | DK10: `transcript_name` and its skill hook | Laptop | 4440 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Thu 31 Dec | Mon 4 Jan | 4442 | DK11: the setup workflow and `setup_engagement` (the fallback runs as the person) (Thu 31 Dec and Mon 4 Jan) | Laptop | 4441 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Tue 5 Jan | Tue 5 Jan | 4443 | DK12: the full vault plugin: four skills, the usage step, transcripts | Laptop | 4442 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Wed 6 Jan | Wed 6 Jan | 4444 | DK13a: pilot release to three delivery staff, with the draft how-to | Laptop | 4443 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Thu 7 Jan | Tue 12 Jan | 4445 | DK13b: the pilot runs while Boroon is away, owned by the vault's author; issues logged on the stories | Laptop | 4444 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Wed 13 Jan | Wed 13 Jan | 4446 | DK14: pilot fixes, then GitHub v1 to all delivery teams | Laptop | 4445 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Thu 14 Jan | Thu 14 Jan | 4447 | DK15: Cowork: the skills shared with the pilot, then the App Store plugin request | Laptop | 4446 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Fri 15 Jan | Mon 18 Jan | 4448 | DK16: training material (Fri 15 and Mon 18 Jan) | Laptop | 4447 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Mon 18 Jan | Mon 18 Jan | 4449 | DK17: close-out and progress entry | Laptop | 4448 | Day kit (Epic 4431), added Mon 14 Dec at Boroon's word |
+| Tue 19 Jan | Tue 19 Jan (was Tue 5 Jan) | | Ways-of-working training for the delivery teams, on the day kit | Boroon | DK16 | Not an ADO story. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Wed 20 Jan | Wed 20 Jan (was Wed 16 Dec) | 4354 | Gate: redact captures before upload (spike 0.15 fix) | Laptop | 2465 | Added by Boroon, 13 Dec, from spike 0.15: `redact.py`, `--secret-env-vars` and `--sync-session=off` in the gate's verifier and danger steps. About half a day, so Wed 16 Dec rather than the full Tue 15 Dec. Must land before 2563 sends evidence to Blob on Thu 17 Dec. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Wed 20 Jan | Thu 21 Jan (was Wed 16 Dec to Thu 17 Dec) | 2563 | Ledger v0: `fact_run`, provisional lines, evidence to Blob | Laptop | 2562, 2465 | Holiday plan (Boroon, 8 Dec). **Brought forward Fri 11 Dec, at Boroon's word**. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Wed 20 Jan | Wed 20 Jan (was Wed 16 Dec) | 3414 | Northwind: show contact details in Active Customers (XS) | Laptop | Its locked tests, 2552 for state moves | Northwind holiday pull request (Boroon, 8 Dec). Under Feature 3412. **Brought forward Fri 11 Dec, at Boroon's word**. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 21 Jan | Thu 21 Jan (was Thu 17 Dec) | 2564 | OpenTelemetry on day sessions through managed settings | Laptop | 2465 | Holiday plan (Boroon, 8 Dec); Christmas Eve, kept light. **Brought forward Fri 11 Dec, at Boroon's word**. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 21 Jan | Thu 21 Jan (was Thu 17 Dec) | 3416 | Northwind: a Discontinued Products view (S) | Laptop | Its locked tests, 2552 for state moves | Northwind holiday pull request (Boroon, 8 Dec). Under Feature 3412. **Brought forward Fri 11 Dec, at Boroon's word.** **Moved again Sun 13 Dec, at Boroon's word:** the team's Christmas break starts Mon 21 Dec. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Fri 22 Jan | Fri 22 Jan (was Fri 18 Dec) | 2560 | PR body template | Laptop | | Holiday plan (Boroon, 8 Dec). **Awaiting review** in ADO since Wed 9 Dec. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Fri 22 Jan | Fri 22 Jan (was Fri 18 Dec) | 3415 | Northwind: show code, list price and discontinued in Active Products (XS; the first after the ledger is live) | Laptop | Its locked tests, 2552 for state moves, 2563, 2564 | Northwind holiday pull request (Boroon, 8 Dec). Under Feature 3412. **Brought forward Fri 11 Dec, at Boroon's word**. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Fri 22 Jan | Fri 22 Jan (was Fri 18 Dec) | 3417 | Northwind: a Delivery Instructions column on Orders (S; the small-addition class, plan 5.6) | Laptop | Its locked tests, 2552 for state moves | Northwind holiday pull request (Boroon, 8 Dec). Under Feature 3412. **Brought forward Fri 11 Dec, at Boroon's word.** **Moved again Sun 13 Dec, at Boroon's word:** the team's Christmas break starts Mon 21 Dec. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Mon 25 Jan | Mon 25 Jan | | Prep for the Stage 2 exit test (Tue 26 Jan is Australia Day) | Laptop | The Stage 2 builds | Not an ADO story. Added Mon 14 Dec at Boroon's word |
+| Wed 27 Jan | Wed 27 Jan (was Wed 23 Dec) | | **Stage 2 exit test** (plan 11.2), checked against the holiday pull requests | Laptop | Every Stage 2 story | Holiday plan (Boroon, 8 Dec). Not an ADO story. **Moved Mon 14 Dec for the day kit, at Boroon's word**, with the Northwind pull requests of Tue 15 Dec and Wed 20 to Fri 22 Jan |
+| Thu 28 Jan | Thu 28 Jan (was Tue 29 Dec) | 2460 | Spike 0.12: Copilot Studio evaluation from code (before `lcp-verify agent`) | Laptop | The Ignite re-check | Holiday plan (Boroon, 8 Dec). **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Fri 29 Jan | Fri 29 Jan (was Wed 30 Dec) | 2457 | Spike 0.4: `pac copilot` under federated login (needed by Stage 3) | Laptop | The Ignite re-check | Holiday plan (Boroon, 8 Dec). **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Mon 1 Feb | Mon 1 Feb (was Tue 5 Jan) | 2455 | Spike 0.16: parallel sessions in one gate job (needed by Stage 3) | Laptop | 2451, 2447 | Holiday plan (Boroon, 8 Dec). **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Tue 2 Feb | Tue 2 Feb (was Wed 6 Jan) | 4355 | Screenshots on or off per project in `project.json` (spike 0.15) (XS to S) | Laptop | 2559, 2465 | Added by Boroon, 13 Dec. Northwind keeps screenshots (fake Test data); after the Stage 2 exit test, other projects take them only where the client confirms Test data is fake. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Wed 3 Feb | Wed 3 Feb (was Thu 14 Jan) | 2572 | Finish bootstrapping `factory-lane-1` with its lane test user (**Stage 3 starts**, the day after 4355) | Laptop | Stage 2's exit test | Holiday plan (Boroon, 8 Dec). **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 4 Feb | Thu 4 Feb (was Fri 15 Jan) | 3106 | A1 pin round 1: move the kits checked in 2740's first pass, and add Dependabot coverage. Copilot CLI's part done (1.0.116, gate PR 42), and pac's (2.15.1, gate PR 33) | Laptop | 2539, 2739, 2740 | Holiday plan (Boroon, 8 Dec). **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Fri 5 Feb | Mon 8 Feb (was Mon 18 Jan to Tue 19 Jan) | 3282 | Northwind: AC-4 (sample order status) and the accessibility test, in their own pull request | Laptop | 2546 | Holiday plan (Boroon, 8 Dec). First, Boroon chooses how an AI verifier can check AC-4. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Tue 9 Feb | Tue 9 Feb (was Wed 20 Jan) | 2573 | Keep or replace the lane's allowed MCP client entry by code | Laptop | 2572 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Tue 9 Feb | Tue 9 Feb (was Wed 20 Jan) | 2574 | Decide MCP's night role for fact lookups and writes (Boroon's decision) | Laptop | 2572 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Wed 10 Feb | Thu 11 Feb (was Thu 21 Jan to Fri 22 Jan) | 2576 | Execution workflow: lane lock and preflight | Laptop | 2572 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Fri 12 Feb | Tue 16 Feb (was Mon 25 Jan to Thu 28 Jan) | 2577 | `reset_environment.py`: reset with leftover removal and proof (Fri 12, Mon 15, Tue 16 Feb) | Laptop | 2576 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Wed 17 Feb | Wed 17 Feb (was Fri 29 Jan) | 2843 | Human check when the reset finds a table or column outside the lane solution | Laptop | 2577 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 18 Feb | Mon 22 Feb (was Mon 1 Feb to Wed 3 Feb) | 2578 | Copilot CLI executor building live, with `lcp-verify` and TDD | Laptop | 2576, 2577, 2566 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Tue 23 Feb | Wed 24 Feb (was Thu 4 Feb to Fri 5 Feb) | 2582 | Driver export and push: `export_lane.py` | Laptop | 2578 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 25 Feb | Thu 25 Feb (was Mon 8 Feb) | 2583 | Driver spec: non-PARK stop checkpoint and transcript location | Laptop | 2582 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Fri 26 Feb | Fri 26 Feb (was Tue 9 Feb) | 2588 | Driver inventories, gate regeneration check and value lint | Laptop | 2582 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Mon 1 Mar | Tue 2 Mar (was Wed 10 Feb to Thu 11 Feb) | 2584 | Lane drift check, and `lane/drift` back in `integration-gate` | Laptop | 2582 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Wed 3 Mar | Wed 3 Mar (was Fri 12 Feb) | 4353 | Spike: AI code review on factory pull requests, Copilot at Lite and Claude Code Review (who is billed, and night PRs); an extension of spike 0.6, about two hours | Laptop | 2451 | Dated 13 Dec, at Boroon's word. Before 2592, which decides whether `danger` reads its comments (raise only), and before the first night run. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 4 Mar | Fri 5 Mar (was Mon 15 Feb to Tue 16 Feb) | 2590 | PARK protocol with facts first | Laptop | 2578 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Mon 8 Mar | Tue 9 Mar (was Wed 17 Feb to Thu 18 Feb) | 2591 | Verifiers scaled by the pre-floor | Laptop | 2455 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 11 Mar | Fri 12 Mar (was Mon 22 Feb to Tue 23 Feb) | 2592 | Two-axis review with Merge Danger; no auto-merge | Laptop | 2591 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Mon 15 Mar | Mon 15 Mar (was Wed 24 Feb) | 2593 | Trace reviewer | Laptop | 2465, 2563 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Tue 16 Mar | Tue 16 Mar (was Thu 25 Feb) | 2595 | Research tickets | Laptop | 2578 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 18 Mar | Fri 19 Mar (was Mon 1 Mar to Tue 2 Mar) | 2596 | 05:41 digest and the 09:00 to 10:00 review | Laptop | 2582, 2592 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Mon 22 Mar | Mon 22 Mar (was Wed 3 Mar) | 2597 | Start the weekly routine (the exit test's three nights: Mon 22, Tue 23, Wed 24 Mar) | Laptop | 2596 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 25 Mar | Tue 30 Mar (was Mon 8 to Tue 9 Mar) | | **Stage 3 exit test** (plan 11.2), on the nights of Mon 22 to Wed 24 Mar and the seeded tests; Easter (Fri 26 and Mon 29 Mar) falls between its two days | Laptop | Every Stage 3 story | Dated 8 Dec, at Boroon's word. Not an ADO story. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Wed 31 Mar | Thu 1 Apr (was Wed 10 Mar to Thu 11 Mar) | 2600 | Bootstrap lanes 2 and 3 (**Stage 4 starts**) | Laptop | Stage 3's exit test | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Mon 5 Apr | Tue 6 Apr (was Mon 15 Mar to Tue 16 Mar) | 2601 | Test queue with `queue: max`; a second Test environment if needed | Laptop | 2600 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Wed 7 Apr | Wed 7 Apr (was Wed 17 Mar) | 2602 | NEEDS_WORK re-queue and RESTART | Laptop | 2601 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 8 Apr | Thu 8 Apr (was Thu 18 Mar) | 2604 | The held-out set in `factory-holdout` (the repo exists since 24 Nov, empty) | Laptop |  | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Mon 12 Apr | Mon 12 Apr (was Mon 22 Mar) | 2605 | Day-3 reconciliation | Laptop | 2563 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Tue 13 Apr | Wed 14 Apr (was Tue 23 Mar to Wed 24 Mar) | 2606 | Matrix v1 with the Power Platform page | Laptop | 2605 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 15 Apr | Thu 15 Apr (was Thu 25 Mar) | 2607 | Weekly seeded-violation tests | Laptop |  | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Fri 16 Apr | Mon 19 Apr (was Tue 30 Mar to Wed 31 Mar) | 2609 | Gardening scans and the findings list | Laptop |  | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Tue 20 Apr | Wed 21 Apr (was Thu 1 Apr to Fri 2 Apr) | 2610 | Outer-loop pilot for one AI Managed Services client (can slip to Stage 8) | Laptop | 2566 | Dated 8 Dec, at Boroon's word. **Moved Mon 14 Dec for the day kit, at Boroon's word** |
+| Thu 22 Apr | Mon 26 Apr (was Mon 5 to Wed 7 Apr) | | **Stage 4 exit test** (plan 11.2): a night of nine stories across three lanes, ten verdicts graded blind, reconciliation, the matrix, the findings list, ten client reports | Laptop | Every Stage 4 story | Dated 8 Dec, at Boroon's word. Not an ADO story. **Moved Mon 14 Dec for the day kit, at Boroon's word**. Anzac Day is Sun 25 Apr; where Mon 26 Apr is a holiday, it ends Tue 27 Apr |
 
 ### This week, in order: Mon 30 Nov to Fri 4 Dec
 
@@ -129,7 +149,27 @@ Start each one only when what it needs is done. The next week is below it, then 
 
 Then: 2432 and 2427 on Mon 7 Dec (**both done**), and the holiday plan below.
 
+### Day kit, then the rest of Stage 2: Wed 16 Dec to Tue 2 Feb (Boroon, Mon 14 Dec)
+
+After the ways-of-working training on Mon 14 Dec, Boroon put the day kit first: the vault as a GitHub Copilot plugin, a delivery MCP server, the time and tokens step, transcripts and Cowork skills, for the delivery teams by mid January (Epic 4431, DK1 to DK17, ADO 4432 to 4449, with predecessor links in order; DK7 and DK8 are the minimum). It is new scope; the plan edit (11.2 and a 14.4 row) is proposed, not made. 2562 (Mon 14 Dec) and the 3413 build (Tue 15 Dec) keep their dates, and 2566 was Done Mon 14 Dec. Off: weekends, Fri 25 Dec, Mon 28 Dec, Fri 1 Jan, Thu 7 to Tue 12 Jan (away; the pilot runs without him) and Tue 26 Jan.
+
+| Week | Stories |
+|---|---|
+| Wed 16 to Fri 18 Dec | DK1 to DK5 |
+| Mon 21 to Thu 24 Dec | DK6, DK7, DK8 (the minimum), DK9 day 1 |
+| Tue 29 Dec to Mon 4 Jan | DK9 day 2, DK10, DK11 |
+| Tue 5 to Wed 6 Jan | DK12, DK13a (the pilot release) |
+| Thu 7 to Tue 12 Jan | DK13b: the pilot, while Boroon is away |
+| Wed 13 to Tue 19 Jan | DK14 (all delivery teams), DK15 (Cowork), DK16, DK17; **the training, Tue 19 Jan** (moved from Tue 5 Jan) |
+| Wed 20 to Fri 22 Jan | The Stage 2 builds, in their old order: 2563 (two days), 3414, 4354, 2564, 3416, 2560, 3415, 3417 |
+| Mon 25 to Wed 27 Jan | Prep (Mon 25), **the Stage 2 exit test** (Wed 27) |
+| Thu 28 Jan to Tue 2 Feb | 2460 (spike 0.12), 2457 (spike 0.4), 2455 (spike 0.16), 4355 |
+
+The exit test's week of human pull requests is now 3413 (Tue 15 Dec) and the four other Northwind stories (Wed 20 to Fri 22 Jan). The ledger and day-session telemetry (2563, 2564) land Wed 20 and Thu 21 Jan, so 3415 and 3417 on Fri 22 Jan should carry a `run_id`, a cost row, and time and tokens.
+
 ### Holiday plan: Wed 9 Dec to Wed 6 Jan (Boroon, Tue 8 Dec)
+
+Kept as the record. From Wed 16 Dec it is replaced by the day kit section above (Boroon, Mon 14 Dec).
 
 Boroon works through the holidays to close Stage 2 by Wed 6 Jan, a month earlier than planned. Off: weekends (except Sat 12 Dec and Sat 2 Jan), Fri 25 Dec, Mon 28 Dec (the Boxing Day holiday, as the 26th is a Saturday), Fri 1 Jan, Thu 7 to Wed 13 Jan (away) and Tue 26 Jan. Paced to his past weekly use: his busiest week, from 23 Nov, was 21.6 active hours and 2.6M output tokens; no week here has more than five build days, and the largest stories sit beside a lighter day.
 
@@ -149,24 +189,24 @@ Boroon works through the holidays to close Stage 2 by Wed 6 Jan, a month earlier
 - The planning repo is on github.com, so its pull requests count only if spike 0.13 links github.com too.
 - From Fri 18 Dec (the ledger and day-session telemetry live Thu 17 Dec), every run and story should show a `run_id`, a cost row, and time and tokens. Pull requests from Tue 15 to Thu 17 Dec (3413, 3414 and 3416) prove the state moves only; 3415 and 3417 on Fri 18 Dec should carry them all.
 
-Stage 3 starts Thu 14 Jan with 2572, the day Boroon is back. Its spikes 0.4 and 0.16 are done before he leaves.
+Stage 3 starts Wed 3 Feb with 2572, the day after 4355 (was Thu 14 Jan; Boroon, Mon 14 Dec). Its spikes 0.4 and 0.16 are done first.
 
-### Stages 3 and 4: Thu 14 Jan to Wed 7 Apr (Boroon, Tue 8 Dec)
+### Stages 3 and 4: Wed 3 Feb to Mon 26 Apr (Boroon, Tue 8 Dec; moved Mon 14 Dec)
 
-About four build days a week, as in the holiday plan. Off: weekends, Tue 26 Jan (Australia Day), Fri 26 Mar (Good Friday) and Mon 29 Mar (Easter Monday). The plan's estimates (1.5 to 2 weeks for Stage 3, 2.5 weeks for Stage 4) assume two engineers; one person takes about twice that.
+About four build days a week, as in the holiday plan. Off: weekends, Fri 26 Mar (Good Friday) and Mon 29 Mar (Easter Monday). Every Stage 3 and Stage 4 story moved 13 working days later on Mon 14 Dec, for the day kit (Boroon), skipping those holidays; national public holidays only, so a state holiday may cost a day more. The plan's estimates (1.5 to 2 weeks for Stage 3, 2.5 weeks for Stage 4) assume two engineers; one person takes about twice that.
 
 | Weeks | Stories |
 |---|---|
-| Thu 14 to Fri 22 Jan | 2572, 3106, 3282, 2573 and 2574, 2576 |
-| Mon 25 Jan to Fri 5 Feb | 2577, 2843, 2578 (the executor), 2582 |
-| Mon 8 to Thu 18 Feb | 2583, 2588, 2584, 4353 (spike, Fri 12), 2590, 2591 |
-| Mon 22 Feb to Wed 3 Mar | 2592, 2593, 2595, 2596, 2597; the exit-test nights Wed 3 to Fri 5 Mar |
-| Mon 8 to Tue 9 Mar | **Stage 3 exit test** |
-| Wed 10 to Thu 25 Mar | 2600 (**Stage 4 starts**), 2601, 2602, 2604, 2605, 2606, 2607 |
-| Tue 30 Mar to Fri 2 Apr | 2609, 2610 (can slip to Stage 8) |
-| Mon 5 to Wed 7 Apr | **Stage 4 exit test** |
+| Wed 3 to Thu 11 Feb | 2572, 3106, 3282, 2573 and 2574, 2576 |
+| Fri 12 to Wed 24 Feb | 2577, 2843, 2578 (the executor), 2582 |
+| Thu 25 Feb to Tue 9 Mar | 2583, 2588, 2584, 4353 (spike, Wed 3 Mar), 2590, 2591 |
+| Thu 11 to Mon 22 Mar | 2592, 2593, 2595, 2596, 2597; the exit-test nights Mon 22 to Wed 24 Mar |
+| Thu 25 and Tue 30 Mar | **Stage 3 exit test** (Easter between its two days) |
+| Wed 31 Mar to Thu 15 Apr | 2600 (**Stage 4 starts**), 2601, 2602, 2604, 2605, 2606, 2607 |
+| Fri 16 to Wed 21 Apr | 2609, 2610 (can slip to Stage 8) |
+| Thu 22 to Mon 26 Apr | **Stage 4 exit test**. Anzac Day is Sun 25 Apr; where Mon 26 Apr is a holiday, it ends Tue 27 Apr |
 
-Predecessor links are not set in ADO; the "Needs first" column above holds the order.
+Predecessor links are not set in ADO for Stages 2 to 4; the "Needs first" column above holds the order. The day kit's stories (DK1 to DK17) have predecessor links in ADO, in order.
 
 ### Last week, Tue 24 to Fri 27 Nov (Stage 1's 14 open stories, plus the three Stage 0 spikes 2539 needs)
 
@@ -280,3 +320,4 @@ Date them when Stage 4 ends.
 - **13 December 2026 (coordinator side session, laptop, at Boroon's word: "3417 should be on Fri 18, 21st Dec onwards everyone is on Christmas break").** All five Northwind pull requests finish before the team's break: 3416 moves from Mon 21 to **Thu 17 Dec** (its spec and tests due Wed 16) and 3417 from Tue 22 to **Fri 18 Dec** (due Thu 17). 3413, 3414 and 3415 keep Tue 15, Wed 16 and Fri 18 Dec. The Stage 2 exit test stays Wed 23 Dec. ADO: both stories' dates and descriptions, and Feature 3412's, match, read back. No other date moves.
 - **13 December 2026 (laptop, at Boroon's word).** New story 4354, "Gate: redact captures before upload (spike 0.15 fix)", under 2561, set for Wed 16 Dec, after 2465 and before 2563's evidence export on Thu 17 Dec. No other date moves.
 - **13 December 2026 (laptop, at Boroon's word).** New story 4355, "Screenshots on or off per project in `project.json`", under 2551, set for Wed 6 Jan, after the Stage 2 exit test. No other date moves.
+- **14 December 2026 (coordinator side session, laptop, at Boroon's word).** After the ways-of-working training, the day kit comes first: new Epic 4431, "Day kit: plugins and delivery MCP" (tag `day-kit`), with DK1 to DK17 (ADO 4432 to 4449; DK13 is split into DK13a and DK13b, owned by the vault's author while Boroon is away), dated Wed 16 Dec to Mon 18 Jan, with predecessor links in order; DK7 and DK8 are tagged `minimum`. 2562 (Mon 14 Dec) and the 3413 build (Tue 15 Dec) keep their dates. 2566 is **Done Mon 14 Dec** (its old dates, Thu 31 Dec to Mon 4 Jan, now hold DK11). The training moves from Tue 5 Jan to **Tue 19 Jan**. The Stage 2 builds move to **Wed 20 to Fri 22 Jan** in their old order; prep is Mon 25 Jan and **the Stage 2 exit test Wed 27 Jan** (was Wed 23 Dec). Spikes: 2460 Thu 28 Jan, 2457 Fri 29 Jan, 2455 Mon 1 Feb, then 4355 Tue 2 Feb. Every Stage 3 and Stage 4 story, 4353 included, moves **13 working days** later, skipping Easter (Fri 26 and Mon 29 Mar): Stage 3 starts Wed 3 Feb, **its exit test is Thu 25 and Tue 30 Mar** (was Mon 8 to Tue 9 Mar), and **Stage 4's is Thu 22 to Mon 26 Apr** (was Mon 5 to Wed 7 Apr). The day-kit repos in `GetAI-IP` wait for DK3. ADO: the Epic, 18 stories and 17 predecessor links made, and 42 stories' dates moved, read back. The plan edit for the new scope (11.2 and a 14.4 row) is proposed, not made.
