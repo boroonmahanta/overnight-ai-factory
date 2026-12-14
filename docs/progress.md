@@ -78,7 +78,7 @@ Next steps:
   - **Two steps have no code path with our sign-ins:** changing the app install's repositories (the `gh` OAuth token gets HTTP 403) and deleting an ADO GitHub connection (no public API). Both are portal steps.
 - **Left over from 2552, each with its next step** (Session 89, 11 December 2026; none blocks anything; details in `docs/plans/orchestrator-2552/slice-5-notes.md`, "What is left"):
   1. ~~Clean up the scratch User Story of the 412 test.~~ **Done 11 December 2026, at Boroon's word:** read, set to Removed with a `/rev` test, read back (no tags).
-  2. **See the Function write a pull request link live.** Step: in the week of human pull requests from Fri 18 Dec, leave `AB#<id>` out of one holiday pull request's description on purpose, then read the story back for a link written by `getai-factory-orchestrator`; result in a comment on 2552. The reminder is on 3413's row in `docs/plans/schedule.md`. The Function's own handling of a 412 stays unit tested only; nothing to do.
+  2. ~~See the Function write a pull request link live.~~ **Done 14 December 2026 (Session 90):** `ai-factory-nwt` pull request 14 left `AB#` out on purpose, and the story's pull request link was written by `getai-factory-orchestrator`, in the same revision as the move to Testing; result in a comment on 2552. The step was: Step: in the week of human pull requests from Fri 18 Dec, leave `AB#<id>` out of one holiday pull request's description on purpose, then read the story back for a link written by `getai-factory-orchestrator`; result in a comment on 2552. The reminder is on 3413's row in `docs/plans/schedule.md`. The Function's own handling of a 412 stays unit tested only; nothing to do.
   3. **Read back what a deploy is running: ADO 4352** (new story, Stage 2, under Feature 2551, related to 2552; criteria proposed, not agreed; not dated, on the schedule's not-dated list). Until it is built, prove a redeploy by rebuilding `projects.json` from the same `release` commit, as Session 89 did.
   4. **One gate test fails on the laptop and passes in `self-test`:** `test_lcp_verify_runs_the_trusted_copy_as_evidence_on_its_own_kit`, the same on untouched `release` at `0cfa39e` (Python 3.15 on macOS; `self-test` is 3.11 on Linux). Step: the next session that changes `factory-gates` runs that one test on Python 3.11 on the laptop to tell the Python version from macOS, and fixes the test in its own gate pull request if it is the test. Until then, a local run showing only this failure is not a reason to hold a gate pull request; `self-test` decides.
 - **Side findings from 2552's slice 4** (Session 88, 11 December 2026; none blocks 2552; details in `docs/plans/orchestrator-2552/slice-4-notes.md`, findings):
@@ -184,6 +184,38 @@ Next steps:
 - **Spike 0.1's exit test is met at Boroon's word** (Session 80, 7 December 2026, ADO 2427). The enterprise on `getai.ghe.com` is billed through an Azure subscription with SPD credits (its ID in ADO 2427), and GitHub's charges draw on the credits (Boroon knows it for a fact; no invoice was read). GET AI has SPD credits on other subscriptions too, about AUD 55,000 for the year; once they run out, it pays cash. Record: `docs/plans/spike-0.1/README.md`. **2427 is Done** (7 December 2026, at his word), with tasks 2429 to 2431 closed as not needed.
 
 ## Log
+
+## Session 90, 2026-12-14, branch `claude/session-90-3413-active-orders` (3413 built a day early; pull request open, gate passed)
+
+App title "77. Stage 2 - Build - Northwind Active Orders view, live build (3413)". ADO 3413 (Feature 3412), size S, day work by Boroon. Planning worktree from `origin/main` at `fbcb9ae`. The session ran from the capacity planning folder, so its transcript is under that project.
+
+Done:
+- **Drift check first.** The lane's export of `NorthwindTraders` (unmanaged and managed, unpacked with `Both`, pac 2.15.1) differed from `ai-factory-nwt` `main` (`a8d62e2`) in two ways: Microsoft's version stamp (`9.2.26103.175` to `9.2.26111.171`, in `Other/Customizations.xml` and `Other/Solution.xml`), and **one connection reference in the solution that is not on `main`**, made by the second engineer on 9 December. Stopped and told Boroon. **At his word ("Take it out")** it was removed from the solution with `RemoveSolutionComponent` (a POST; the record and its connection stay in the lane). A second export then equalled `main` apart from the version stamp.
+- **The build, live in `factory-lane-1`, at Boroon's word** (calls shown first): one PATCH of the Active Orders view's layout and query (Order Number, Customer, Order Date, Order Status; filter and sort unchanged), `AddAppComponents` to put the view in the Northwind Orders app, then `PublishXml`. As Boroon, by the Web API, the solution header on every write, no DELETE or PUT. Read back: four columns, two views in the app, `ValidateApp` clean.
+- **Export and source.** Exported both kinds, unpacked with `Both` into `src/` on branch `3413-active-orders`. The diff: the view, the app and its `_managed.xml`, and the version stamp in two files. Nothing else.
+- **Offline checks** from a worktree of `GetAI-IP/factory-gates` at `534d858`: `pack_offline.py` packed both kinds, `check_manifest.py` passed, the spec check passed with 0 warnings.
+- **The spec** moved from Draft to Implemented, with a build section under Clarifications.
+- **`ai-factory-nwt` pull request 14** (`getai.ghe.com`, into `main`), on the PR body template, with `AB#` left out of the title, description and commit message on purpose; the story is linked by its plain ADO URL.
+- **The gate ran in full** (run 46043161, attempt 1, about 12 minutes): `map`, `locks`, `build` and `static` passed; `verify-in-test` passed: the import upgraded Northwind in `factory-test`, the locked API scenario passed (1 of 1), **the UI suite passed (5 of 5, both 3413 tests included)**, the `lcp-verify` smoke passed, and **both AI verifiers gave PASS**. The run has a `run_id`. `merge danger` failed as it should for a human merge: Merge Danger 10 (the spec is a protected path), waiting on a merge reviewer's approval; its two AI reviews gave no answer (exit 1).
+- **State moves, all by `getai-factory-orchestrator`, read back from the story's history:** New to Building on the branch, Building to Testing on the pull request, Testing to Awaiting review when the gate's check passed. The failed `merge danger` check moved nothing.
+- **The last check left from 2552 passed:** the orchestrator wrote the pull request link itself (the Azure Boards app wrote nothing for this pull request). Comment on 2552.
+
+Decisions (Boroon, 14 December 2026): take the connection reference out of the solution rather than carry it in this pull request; **drop Created On** from Active Orders, as AC-2 lists four columns as the whole view (the story says "add").
+
+Files changed: `docs/progress.md`, `docs/plans/schedule.md` (3413's row and a change line). In `ai-factory-nwt` (pull request 14): five files under `src/` and `specs/3413-active-orders/spec.md`.
+
+Open items:
+- **Boroon merges `ai-factory-nwt` pull request 14.** The story should then move to UAT Ready by the orchestrator. Acceptance criterion 4 says the pull request carries `AB#3413`; it does not, on purpose, for the 2552 check.
+- **The 2562 live check is now due** (a separate session reads run 46043161's evidence and `runs.json` back from Blob).
+- **The second engineer's connection reference** is in the lane, outside the solution. He was asked what it is for and whether anything else in the lane is not on `main`; no answer recorded yet. The lane has no reset until 2577, so every day build should start with the same export-and-compare.
+- **`release` is at `76ef63e`, not `534d858`** (gate PR 58 merged since). The offline checks ran at `534d858`, as asked; the gate itself ran from `release`.
+- **The laptop's pac is now 2.16.1.** pac 2.15.1 was installed from NuGet into a temporary folder for this session only.
+- The locked test's header comment still says it is expected to fail and has not run. It is a locked file; a later test change can fix it.
+- `RemoveSolutionComponent` takes the component as a `solutioncomponent` with the object's ID, not as its own table's type (the first call got HTTP 400 and changed nothing).
+
+Next steps: Boroon's merge of pull request 14; the 2562 live check; 3414 on Wed 16 Dec.
+
+Time and tokens (measured 14 December 2026 at 16:31 UTC+11, also in 3413's body): session `07080be2`, 0 h 28 min active, 34,649 output, 11,021,057 processed, of which 10,727,327 were cache reads.
 
 ## Session 89, 2026-12-11, branch `claude/session-89-2552-slice-5` (slice 5, the live 412 and the Done check; 2552 Done)
 
