@@ -185,7 +185,7 @@ Next steps:
 
 ## Log
 
-## Session 90, 2026-12-14, branch `claude/session-90-3413-active-orders` (3413 built a day early; pull request open, gate passed)
+## Session 90, 2026-12-14, branch `claude/session-90-3413-active-orders` (3413 built a day early; pull request open, gate passed; 2562 Done)
 
 App title "77. Stage 2 - Build - Northwind Active Orders view, live build (3413)". ADO 3413 (Feature 3412), size S, day work by Boroon. Planning worktree from `origin/main` at `fbcb9ae`. The session ran from the capacity planning folder, so its transcript is under that project.
 
@@ -200,22 +200,23 @@ Done:
 - **State moves, all by `getai-factory-orchestrator`, read back from the story's history:** New to Building on the branch, Building to Testing on the pull request, Testing to Awaiting review when the gate's check passed. The failed `merge danger` check moved nothing.
 - **The last check left from 2552 passed:** the orchestrator wrote the pull request link itself (the Azure Boards app wrote nothing for this pull request). Comment on 2552.
 
+- **2562's live check, in this session at Boroon's word ("Yes, do it here"), and 2562 Done at his word ("Yes, mark Done").** Read back from Blob as Boroon for run 46043161: the evidence folder is named by the gate run's `run_id`; `runs.json` lists both verifier sessions, each with its own `run_id` in the agreed format, the story from the branch, its caps (400 credits, autopilot with 40 continues) and its three files, all present; every line of each session's telemetry carries that session's own `run_id` and no other; the four files downloaded match the folder's `SHA256SUMS`. Criterion 6 is met, so all six are. Comment on 2562 with the detail; 2562 moved Building to Done with a `/rev` test, read back (tags and dates unchanged). Two notes, both in the comment: an earlier run the same day, on the spec pull request, was strictly the first after the merge (story `none`, as intended for its branch; it failed before any AI session, so it has no `runs.json`), and the review sessions in `danger` are not covered (2592).
+
 Decisions (Boroon, 14 December 2026): take the connection reference out of the solution rather than carry it in this pull request; **drop Created On** from Active Orders, as AC-2 lists four columns as the whole view (the story says "add").
 
 Files changed: `docs/progress.md`, `docs/plans/schedule.md` (3413's row and a change line). In `ai-factory-nwt` (pull request 14): five files under `src/` and `specs/3413-active-orders/spec.md`.
 
 Open items:
 - **Boroon merges `ai-factory-nwt` pull request 14.** The story should then move to UAT Ready by the orchestrator. Acceptance criterion 4 says the pull request carries `AB#3413`; it does not, on purpose, for the 2552 check.
-- **The 2562 live check is now due** (a separate session reads run 46043161's evidence and `runs.json` back from Blob).
 - **The second engineer's connection reference** is in the lane, outside the solution. He was asked what it is for and whether anything else in the lane is not on `main`; no answer recorded yet. The lane has no reset until 2577, so every day build should start with the same export-and-compare.
 - **`release` is at `76ef63e`, not `534d858`** (gate PR 58 merged since). The offline checks ran at `534d858`, as asked; the gate itself ran from `release`.
 - **The laptop's pac is now 2.16.1.** pac 2.15.1 was installed from NuGet into a temporary folder for this session only.
 - The locked test's header comment still says it is expected to fail and has not run. It is a locked file; a later test change can fix it.
 - `RemoveSolutionComponent` takes the component as a `solutioncomponent` with the object's ID, not as its own table's type (the first call got HTTP 400 and changed nothing).
 
-Next steps: Boroon's merge of pull request 14; the 2562 live check; 3414 on Wed 16 Dec.
+Next steps: Boroon's merge of pull request 14 (3413 stays Awaiting review until then, and was not marked Done); 2563 (ledger v0), which reads `runs.json`; 3414 on Wed 16 Dec.
 
-Time and tokens (measured 14 December 2026 at 16:31 UTC+11, also in 3413's body): session `07080be2`, 0 h 28 min active, 34,649 output, 11,021,057 processed, of which 10,727,327 were cache reads.
+Time and tokens (measured 14 December 2026 at 16:42 UTC+11, for the whole session, also in 2562's body; 3413's body holds the 16:31 measure, 0 h 28 min and 34,649 output): session `07080be2`, 0 h 39 min active, 47,406 output, 14,936,050 processed, of which 14,601,993 were cache reads.
 
 ## Session 89, 2026-12-11, branch `claude/session-89-2552-slice-5` (slice 5, the live 412 and the Done check; 2552 Done)
 
