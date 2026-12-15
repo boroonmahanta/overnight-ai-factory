@@ -185,6 +185,28 @@ Next steps:
 
 ## Log
 
+## Side chat to Session 90, 2026-12-15, branch `claude/progress-side-chat-15-dec` (three loose ends from 3413; 3413 Done)
+Done:
+- **The three loose ends from 3413, researched.** (1) Who moves a Northwind story on from UAT Ready: already answered in `factory-control` README note 1 (Boroon sets Done by hand); the evidence was missing. (2) Both AI reviews in the danger job failed on every run because `prompts/lcp-review.md`, `review-standards.md`, `review-spec.md` and the `lcp-reviewer` agent do not exist yet (2592); "No prompt provided", exit 1, step still green (`ai-factory-nwt` runs 46043161 and 45457501). (3) The Azure Boards app linked merge commit `c692def` to 3413 (rev 20) with no `AB#`, by Microsoft's merge commit auto-link from the pull request link the orchestrator wrote (rev 17). Links move no state.
+- **3413 moved UAT Ready to Done** by Boroon (rev 22), with a note on the evidence: pull request 14 merged, the gate's locked tests passed. David Marsh was asked, by an @mention comment on 3413, to open Active Orders in the app and comment what he saw.
+- **`factory-control` pull request 5 (merged):** README note 1 now names the evidence before Done: merged into `main`, locked tests passed, the change opened in the app by Boroon or a reviewer he names, each check noted on the story.
+- **`factory-control` pull request 6 (merged):** README notes 7 to 9: the app auto-links merge commits; never a state word or `Fixes` before `AB#`, titles included (GitHub's merge message carries the title); Tasks have no guard.
+- **`factory-gates` pull request 63 (merged):** the danger job's review step posts the warning "Reviews not built (2592)" and skips when the prompts or agent are missing. Scoring unchanged: no review, never lower, no auto-merge. Self-test fixed for it and a skip test added.
+- **`factory-gates` pull request 64 (merged):** `locks` runs `lcp/check_ab_wording.py`, which fails a PR whose title, description or commits put `fix`/`fixes`/`fixed`, a state name or a state category before `AB#<id>` or `[AB#<id>` (the app's link form). 1006 tests passed locally. Not yet run on a real PR.
+- **`factory-gates` pull request 62 closed** (Dependabot, Copilot CLI 1.0.120 to 1.0.124): it failed self-test, as Dependabot does not regenerate `scripts.sha256`.
+- Line 217 of this file (Session 90's next steps) corrected: pull request 125.
+Decisions (Boroon, 15 December 2026):
+- The process guard stays on User Stories and Bugs; Tasks get one only if it proves needed (README note 9).
+- Keep the `AB#` check as a net, not a guarantee: the process guard is the control.
+- The Copilot CLI pin stays at 1.0.120; a bump is taken on purpose, with `scripts.sha256` regenerated.
+Files changed: `docs/progress.md`. In `factory-control`: `README.md`. In `factory-gates`: `.github/workflows/lcp-gate.yml`, `lcp/check_ab_wording.py`, `tests/test_check_ab_wording.py`, `tests/test_workflow.py`, `scripts.sha256`.
+Open items:
+- David's in-app check on 3413 (a comment on the story).
+- Two gaps in the `AB#` check: the gate does not re-run when a title or description is edited (plain `pull_request` trigger), and a bad commit message can only be fixed by a force-push. Decide after a few real runs whether to add a small `edited` workflow and whether commits fail or warn.
+- The final merge or squash message is typed at merge time, after the gate; only the process guard stops the app there.
+- The check's state list is fixed in the script; add a state there when "Factory Builds" gains one.
+Next steps: watch the next Northwind gate run for the 2592 warning and the `AB#` check.
+
 ## Session 90, 2026-12-14, branch `claude/session-90-3413-active-orders` (3413 built a day early; pull request open, gate passed; 2562 Done)
 
 App title "77. Stage 2 - Build - Northwind Active Orders view, live build (3413)". ADO 3413 (Feature 3412), size S, day work by Boroon. Planning worktree from `origin/main` at `fbcb9ae`. The session ran from the capacity planning folder, so its transcript is under that project.
