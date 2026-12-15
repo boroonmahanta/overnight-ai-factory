@@ -214,7 +214,7 @@ Open items:
 - The locked test's header comment still says it is expected to fail and has not run. It is a locked file; a later test change can fix it.
 - `RemoveSolutionComponent` takes the component as a `solutioncomponent` with the object's ID, not as its own table's type (the first call got HTTP 400 and changed nothing).
 
-Next steps: 3413 is UAT Ready, not Done (no one has said who moves a Northwind story on from UAT Ready); 2563 (ledger v0), which reads `runs.json`; 3414 on Wed 16 Dec.
+Next steps: 3413 moved to Done by Boroon on 15 December 2026 (ADO rev 22, with a note on the evidence: PR 14 merged, the gate's locked tests passed). Northwind stories stop at UAT Ready and Boroon sets Done by hand (`factory-control` README, note 1; note 1 of the six notes below); 2563 (ledger v0), which reads `runs.json`; 3414 on Wed 16 Dec.
 
 Time and tokens (measured 14 December 2026 at 16:42 UTC+11, for the whole session, also in 2562's body; 3413's body holds the 16:31 measure, 0 h 28 min and 34,649 output): session `07080be2`, 0 h 39 min active, 47,406 output, 14,936,050 processed, of which 14,601,993 were cache reads.
 
