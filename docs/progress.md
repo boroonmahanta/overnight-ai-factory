@@ -185,6 +185,42 @@ Next steps:
 
 ## Log
 
+## Coordinator side session, 2026-12-16, branch `claude/day-kit-pilot-scope` (the CEO approves the day kit pilot; ADO and schedule to match)
+Decisions (Boroon, 16 December 2026, on the CEO's approval):
+- **The pilot's scope.** Nothing in the pilot can read or change existing Teams, files or projects.
+  - **Set-up app:** OIDC, owned by the platform team with a second owner from Service Desk. Graph `Team.Create` and `Channel.Create`, ADO "Create new projects", Dataverse read on engagement records and write on set-up status only.
+  - **Folders:** written by the set-up app with `Sites.Selected`, on one new engagement site at a time, only while Service Desk's grant is in place. The standard folder set is a versioned file in the central repo. Starter templates go under the channel's folder, and the link is written back to the CRM. Re-runs never duplicate or overwrite.
+  - **Grant service:** holds `Sites.FullControl.All`, used only to grant that write, after checking the caller, that the site is new and the CRM stage. The grant is removed once the folders exist, and Service Desk logs it. Boroon builds it; Service Desk deploys it, holds its identity (Boroon never holds the secret), approves changes and runs it.
+  - **Usage figures:** each engineer's own ADO sign-in.
+  - **Delivery MCP:** runs locally, as the signed-in user.
+  - **Repos:** both private, access by an Entra group.
+- **Before production, with the CEO after the break:**
+  - Replace the grant service's `Sites.FullControl.All`.
+  - Someone other than the builder reviews changes to the set-up workflow.
+  - Agents that read data act as the user.
+  - Budgets with hard stops per user and per engagement.
+  - A register of tools and permissions, each entry signed off by the CEO.
+  - A GET AI MCP and AI reference architecture.
+- **Service Desk's owner** of the set-up app and the grant service is named (deploys and owns both; the name is in ADO, not here).
+- **`Sites.Create.All` okayed for the pilot by the CEO**, for the spike.
+- **A spike before the grant service.** It looks for a way without `FullControl`:
+  - First, `Sites.Create.All`. Microsoft's permissions reference says it gives the app `Sites.Selected` plus FullControl on the sites it creates, but `POST /sites` is beta, and whether a `Team.Create` site counts is unverified.
+  - Then, set-up as the signed-in person.
+  - If either works, there is no grant service.
+Done:
+- **ADO, read back:**
+  - DK2, DK3, DK4, DK8, DK9, DK11, DK14 and DK15 retitled, each with a note.
+  - DK4 now follows DK2, not DK3.
+  - New spike DK11a (4491, Wed 30 Dec, after DK10, before DK11).
+  - DK11b, the grant service (4492), undated.
+  - New Epic 4493, "Before production: AI tool controls", with five undated stories (4494 to 4498).
+  - No dates moved.
+- **`docs/plans/schedule.md`:** the same changes, the pilot's scope, and a Changes entry.
+Open items:
+- Admin consent for `Sites.Create.All` goes in the DK2 request (the CEO okayed it for the pilot, 16 December 2026).
+- The CEO's written delegation, if Boroon is to approve grants as his delegate.
+- The plan edit for the day kit and the five principles (11.2 and a 14.4 row): proposed, not made.
+
 ## Side chat to Session 90, 2026-12-15, branch `claude/progress-side-chat-15-dec` (three loose ends from 3413; 3413 Done)
 Done:
 - **The three loose ends from 3413, researched.** (1) Who moves a Northwind story on from UAT Ready: already answered in `factory-control` README note 1 (Boroon sets Done by hand); the evidence was missing. (2) Both AI reviews in the danger job failed on every run because `prompts/lcp-review.md`, `review-standards.md`, `review-spec.md` and the `lcp-reviewer` agent do not exist yet (2592); "No prompt provided", exit 1, step still green (`ai-factory-nwt` runs 46043161 and 45457501). (3) The Azure Boards app linked merge commit `c692def` to 3413 (rev 20) with no `AB#`, by Microsoft's merge commit auto-link from the pull request link the orchestrator wrote (rev 17). Links move no state.
