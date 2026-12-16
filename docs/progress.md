@@ -213,9 +213,9 @@ Next steps: DK5 (4436) on Fri 18 Dec; DK8 (4439) can now test the marketplace in
 Continued the same evening, at Boroon's word ("Do both"), on two of the open items above:
 - **`main-protection` on both day kit repos**, copied from `GetAI-IP/factory-control`'s: `main` only, active, no bypass, no deletion, no force push, pull request with 0 approvals. Read back: each equals factory-control's, and `main` lists the three rules. So no org owner can now push straight to `main` and run the set-up app. Recorded on 4435 (with the ruleset IDs), with a correction to the first comment's "empty".
 - **New undated story 4499** under Epic 4493: lower GetAI-IP's base repository permission from Read to None, after checking who relies on it. Its "done when" is proposed, not agreed. `schedule.md`: on the undated list, and a Changes entry.
-- Open item left: Boroon's Enterprise Owner check (above). This continuation is not in 4435's time and tokens line, which is never edited.
+- Open item left: Boroon's Enterprise Owner check (above). This continuation is in a second time and tokens line on 4435 (below); the first line is never edited.
 
-Time and tokens: measured 16 December 2026 at 22:16 UTC+11, also in 4435's body: `Time and tokens | 2026-12-16 | claude-code | session 8f6b7e95 | model claude-opus-5-5 | active 0 h 25 min | output 49,815 | processed 7,822,886 | cache reads 7,527,764 | AI credits none | source transcript | started 2026-12-16 | done 2026-12-16`
+Time and tokens: measured 16 December 2026 at 22:16 UTC+11, also in 4435's body: `Time and tokens | 2026-12-16 | claude-code | session 8f6b7e95 | model claude-opus-5-5 | active 0 h 25 min | output 49,815 | processed 7,822,886 | cache reads 7,527,764 | AI credits none | source transcript | started 2026-12-16 | done 2026-12-16`. Measured again at 22:33 UTC+11, at Boroon's word, for the whole session (the follow-ups included), and added under the first in 4435's body: `Time and tokens | 2026-12-16 | claude-code | session 8f6b7e95 | model claude-opus-5-5 | active 0 h 42 min | output 81,577 | processed 17,613,142 | cache reads 17,150,899 | AI credits none | source transcript | started 2026-12-16 | done 2026-12-16`. Both lines are this one session, so a total counts only the last.
 
 ## DK3 session, 2026-12-16, branch `claude/festive-liskov-cdf3a0` (three read-only checks for the day kit; 4434 Done)
 
