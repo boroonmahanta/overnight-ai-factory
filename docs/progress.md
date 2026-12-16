@@ -185,7 +185,7 @@ Next steps:
 
 ## Log
 
-## DK5 session, 2026-12-16 to 12-17, branch `claude/dk5-4436-vault-plugin-source` (the vault is the plugin source; Boroon's five choices and the criteria agreed; 4436 Building, waiting on the vault's author)
+## DK5 session, 2026-12-16 to 12-17, branch `claude/dk5-4436-vault-plugin-source` (the vault is the plugin source; Boroon's five choices and the criteria agreed; 4436 Done)
 
 App title "82. Day-Kit - Decide - DK5 vault as the plugin source". ADO 4436 (DK5, Epic 4431), a day before its Fri 18 Dec date. In its own worktree, from `origin/main` at `26a2004`. Read only on `getai.ghe.com`, except one ruleset made at Boroon's word. Logins, IDs and full hashes are in comments on 4436, 4439 and 4443, not here.
 
@@ -213,6 +213,14 @@ Open items:
 Next steps: Boroon sends the message. When the vault's author agrees, record it on 4436 with the date (criterion 3), move 4436 Building to Done with a `/rev` test, and add a closing time and tokens line. DK6 (4437) on Mon 21 Dec. DK8 (4439, Wed 23 Dec) does not wait on criterion 3.
 
 Time and tokens: measured 17 December 2026 at 10:15 UTC+11, also in 4436's body: `Time and tokens | 2026-12-17 | claude-code | session 57518f91 | model claude-opus-5-5 | active 0 h 20 min | output 55,294 | processed 9,847,988 | cache reads 9,197,422 | AI credits none | source transcript | started 2026-12-17 | done open`
+
+Continued the same morning, at Boroon's word ("mark it as agreed"):
+- **Criterion 3 marked agreed.** Boroon sent the vault's author the message on 17 December and judged there is nothing in it they would not agree to. No written reply was recorded at the time; a comment on 4436 says so, and says where any later change goes (4436, and 4439 or 4443).
+- **4436 Building to Done** with a `/rev` test, and read back. A closing time and tokens line under the first in its body (below).
+- `docs/plans/schedule.md`: DK5's row marked Done Thu 17 Dec, and a Changes entry. ADO dates not moved.
+- Next steps now: DK6 (4437) on Mon 21 Dec; DK8 (4439) on Wed 23 Dec builds v0 from the note on 4439.
+
+Time and tokens, for the whole session, measured at 10:20 UTC+11 and added under the first in 4436's body: `Time and tokens | 2026-12-17 | claude-code | session 57518f91 | model claude-opus-5-5 | active 0 h 25 min | output 60,943 | processed 11,741,319 | cache reads 11,073,235 | AI credits none | source transcript | started 2026-12-17 | done 2026-12-17`. Both lines are this one session, so a total counts only the last.
 
 ## DK4 session, 2026-12-16, branch `claude/dk4-4435-delivery-repos` (the pilot's Entra group reaches `getai.ghe.com`; a linked team reads both day kit repos; 4435 Done)
 
