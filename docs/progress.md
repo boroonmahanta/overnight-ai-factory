@@ -185,6 +185,38 @@ Next steps:
 
 ## Log
 
+## DK4 session, 2026-12-16, branch `claude/dk4-4435-delivery-repos` (the pilot's Entra group reaches `getai.ghe.com`; a linked team reads both day kit repos; 4435 Done)
+
+App title "81. Day-Kit - Build - DK4 delivery repos and Entra group access". ADO 4435 (DK4, Epic 4431), a day before its Thu 17 Dec date. In its own worktree, from `origin/main` at `8a60aba`. Every change by `az` and `gh` as Boroon, shown first and made at his word, then read back. IDs, names and command results are in a comment on 4435, not here.
+
+Done:
+- **Read first, read only.** Both repos were private, `main` as default (each holds only the README of its "Initial commit"; the API's size of 0 first read as empty), with no teams, no direct or outside collaborators, no invitations and no rulesets. GetAI-IP could link only its two existing Entra groups: the pilot's group `g-delivery-kit-users` was not assigned to the enterprise's provisioning app in Entra ("GitHub Enterprise Managed User (OIDC)"), so it had never reached GHE. GitHub's docs say a group must be assigned to that app before a team can link to it. GetAI-IP's base permission is Read, and all four pilot members were already org members.
+- **Acceptance criteria agreed by Boroon and put on 4435** (its Acceptance Criteria field), and 4435 moved New to Building with a `/rev` test.
+- **Entra:** `g-delivery-kit-users` assigned to the provisioning app with the User role (Boroon is Cloud Application Administrator). The next cycle, about six minutes later, created the group in GHE.
+- **GHE:** team `delivery-kit-users` made in GetAI-IP (visible), the creator taken out (GitHub adds the person who makes a team, and a linked team cannot have members added by hand), the team linked to the group, and Read on `delivery-kit` and `delivery-setup`.
+- **Read back, all seven criteria met:** both repos private with `main` as default, and `delivery-setup`'s ID unchanged, so DK2's federated credential still matches; the group listed in GetAI-IP; the team's members exactly the group's; Read on both repos; no direct, outside, invited or other-team access; the only writers are GetAI-IP's three org owners; base Read recorded. GitHub reports an org owner's team role as "maintainer", so Boroon shows as one, though he came in with the group sync. The sync logged two "add member" events for people already in the org through an enterprise team; the org's member count did not change.
+- **ADO 4435:** a comment with every ID, name, command and result; moved Building to Done with a `/rev` test; this session's time and tokens line (format 1) at the end of its body.
+- `docs/plans/schedule.md`: DK4's row marked Done Wed 16 Dec, and a Changes entry. ADO dates not moved.
+
+Decisions (Boroon, 16 December 2026):
+- The pilot's group reaches GHE by assigning it to the enterprise's provisioning app, by `az`, accepting that GitHub does not document what happens when a person holds two roles (below).
+- **Read on both repos; only the org owners write.** DK11 looks again if `setup_engagement` must run the set-up workflow as the person, which needs Write.
+- **GetAI-IP's base Read stays.** So every GetAI-IP member, not just the pilot, reads both repos; the pilot's "access by an Entra group" holds for the team's grant, not for reading.
+
+Files changed: `docs/progress.md`, `docs/plans/schedule.md`.
+
+Open items:
+- Found along the way, none blocks DK4: Entra now sends Boroon two roles to GHE, Enterprise Owner (an existing group) and User (the pilot group), and neither GitHub nor Microsoft documents which one wins; his `gh` token has no `read:enterprise` scope, so it was not read back, and he checks in the enterprise settings that he is still an Enterprise Owner (the undo, deleting the new assignment, also takes the pilot group out of GHE); `delivery-setup`'s `main` has no ruleset, so any org owner can push to it and run the set-up app, which DK11 should settle before the workflow lands; GetAI-IP's base Read also lets every member read the org's other private and internal repos, the factory's gate, manifestos, held-out and control repos among them.
+
+Next steps: DK5 (4436) on Fri 18 Dec; DK8 (4439) can now test the marketplace install as a pilot member, who reads `delivery-kit` through the team.
+
+Continued the same evening, at Boroon's word ("Do both"), on two of the open items above:
+- **`main-protection` on both day kit repos**, copied from `GetAI-IP/factory-control`'s: `main` only, active, no bypass, no deletion, no force push, pull request with 0 approvals. Read back: each equals factory-control's, and `main` lists the three rules. So no org owner can now push straight to `main` and run the set-up app. Recorded on 4435 (with the ruleset IDs), with a correction to the first comment's "empty".
+- **New undated story 4499** under Epic 4493: lower GetAI-IP's base repository permission from Read to None, after checking who relies on it. Its "done when" is proposed, not agreed. `schedule.md`: on the undated list, and a Changes entry.
+- Open item left: Boroon's Enterprise Owner check (above). This continuation is not in 4435's time and tokens line, which is never edited.
+
+Time and tokens: measured 16 December 2026 at 22:16 UTC+11, also in 4435's body: `Time and tokens | 2026-12-16 | claude-code | session 8f6b7e95 | model claude-opus-5-5 | active 0 h 25 min | output 49,815 | processed 7,822,886 | cache reads 7,527,764 | AI credits none | source transcript | started 2026-12-16 | done 2026-12-16`
+
 ## DK3 session, 2026-12-16, branch `claude/festive-liskov-cdf3a0` (three read-only checks for the day kit; 4434 Done)
 
 Started from the day kit coordinator session, a day before DK3's Thu 17 Dec date. In its own worktree, from `origin/main` at `6bc6e69`. The checks were read-only. The changes on `getai.ghe.com` and in "Factory Builds" came later the same evening, from two side chats at Boroon's word (check 1 and the end of this entry).
