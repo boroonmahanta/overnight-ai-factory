@@ -1,0 +1,103 @@
+# Day kit: the three formats
+
+DK1 of the day kit (ADO 4432, Epic 4431 "Day kit: plugins and delivery MCP"). **Decided by Boroon on 15 December 2026.** The later day kit stories build on these three formats. Change them only by a reviewed pull request (rule 17), and change the stories that use them in the same pull request.
+
+| Format | Used by |
+|---|---|
+| 1. The time and tokens line | DK6 (the usage script and the Copilot app's session files), DK7 (`record_story_usage`), DK12 (the vault plugin's usage step), DK13a and DK16 (the how-to and training) |
+| 2. The transcript naming rule | DK10 (`transcript_name` and its skill hook), DK12 (transcripts in the vault plugin) |
+| 3. The folder set | DK4 (`GetAI-IP/delivery-setup`), DK11 (the setup workflow and `setup_engagement`) |
+
+Sources: plan 10.1 and Appendix D (time and tokens per story, the ADO fields), plan 7.3 and spike 0.17 (session exports and where they live), plan 6.4 and the delivery vault's operating model (one Team per client, one channel per engagement, the channel's folder in SharePoint).
+
+## 1. The time and tokens line
+
+One line per session, added to the ADO story's body (the Description) after each session, on any engine. Fields are split by ` | `.
+
+```text
+Time and tokens | <date> | <engine> | session <id8> | model <model> | active <h> h <mm> min | output <n> | processed <n> | cache reads <n> | AI credits <n or none> | source <source> | started <date or open> | done <date or open>
+```
+
+Examples, from the DK1 session itself. First, a measure taken while the formats were being chosen, before 4432 left New:
+
+```text
+Time and tokens | 2026-12-15 | claude-code | session d27e6229 | model claude-opus-5-5 | active 0 h 03 min | output 14,758 | processed 3,375,595 | cache reads 3,151,963 | AI credits none | source transcript | started open | done open
+```
+
+Then the line in 4432's body, written when 4432 moved to Done the same day:
+
+```text
+Time and tokens | 2026-12-15 | claude-code | session d27e6229 | model claude-opus-5-5 | active 0 h 12 min | output 33,690 | processed 6,183,706 | cache reads 5,906,405 | AI credits none | source transcript | started 2026-12-15 | done 2026-12-15
+```
+
+| Field | What goes in it |
+|---|---|
+| `Time and tokens` | The fixed start of every line, so a script finds it |
+| date | The day you measure it, as `yyyy-mm-dd` |
+| engine | `claude-code` (terminal, desktop app or VS Code extension), `copilot-cli`, `copilot-app`, `vscode` (Copilot Chat in VS Code), `cursor`, `codex`. Any other engine: its name in lower case, words joined by hyphens, added to this list by pull request |
+| `session` | The first 8 characters of the session ID. The transcript's file name carries the same 8 characters (format 2), so the two join |
+| `model` | The model that wrote most of the session's output. For Copilot's Auto, the model Auto chose, not `auto` |
+| `active` | Active time, with gaps over 10 minutes not counted. Feeds Agent Minutes (plan Appendix D) |
+| `output` | Output tokens |
+| `processed` | Every token the model read or wrote, cache reads and writes included. Feeds AI Tokens (plan Appendix D) |
+| `cache reads` | The part of `processed` that was cache reads |
+| `AI credits` | The engine's own credit count where it gives one (Copilot); `none` otherwise (Claude Code) |
+| `source` | Where the numbers came from: `transcript`, `session-files` or `telemetry` |
+| `started` | The day the story moved to Building; `open` if it has not reached Building yet |
+| `done` | The day the story moved to Done; `open` on every line written before then |
+
+Rules:
+- **Where:** at the end of the story's body, one line per session, oldest first, each on its own line.
+- **Numbers:** whole numbers with commas, as in the example.
+- **Lines are never edited once written** (Boroon). A line written before the story is Done keeps `done open` for good. Only a line written at or after the move to Done carries the Done date.
+- **One session on two stories:** the line goes on both, each ending in `| shared <the other story's ID>`. Totals count the session once, on the story whose ID starts the transcript's file name (format 2).
+- No client names, people's names or secrets in the line.
+
+## 2. The transcript naming rule
+
+How a saved AI session transcript is named, so mining and the ledger find it by story.
+
+```text
+<ado-id>-<yyyymmdd>-<engine>-<id8>.<ext>
+```
+
+Examples:
+
+```text
+4432-20261215-claude-code-d27e6229.txt
+4432-20261215-copilot-app-f1ad0a3c.md
+```
+
+| Part | What goes in it |
+|---|---|
+| `ado-id` | The story's ADO ID. IDs are unique across the whole `getai` organisation, so no project or client name is needed. `none` when there is no story yet (presales) |
+| `yyyymmdd` | The day the session started |
+| `engine` | The same value as the time and tokens line (format 1) |
+| `id8` | The first 8 characters of the session ID, as in the time and tokens line |
+| `ext` | `.md` for Copilot's `--share` export, `.txt` for Claude Code's `/export` |
+
+Rules:
+- **One session on two stories:** name it by the first story's ID. The line on the other story says `shared` (format 1).
+- **The same name raw or cleaned.** The folder says which: raw in the engagement's own Session Transcripts folder (format 3), cleaned in the factory's session exports place (plan 7.3, spike 0.17).
+- **Never a client, engagement or person name** in the file name.
+- This replaces the name in spike 0.17's how-to (`<tool>-<yyyymmdd>-<n>`), which had no story in it.
+
+## 3. The folder set
+
+The folders `GetAI-IP/delivery-setup` makes in each new engagement's channel folder: the folder the standard engagement channel uses in the client Team's SharePoint site (plan 6.4, the vault's operating model). The vault's four example folders, with its names, plus two the day kit writes into.
+
+```text
+Document Access            the engagement channel's folder (the vault's naming; a fictitious example)
+  Discovery                background and curated workshop inputs
+  Requirements             requirements documents
+  Solution Design          the business-facing design, approved by exact version
+  Client Deliverables      approved deliverables
+  Meeting Transcripts      curated meeting transcripts and notes
+  Session Transcripts      raw AI session transcripts, named by format 2
+```
+
+Rules:
+- **Every new engagement gets all six,** so the delivery MCP's tools and mining always know where to look (Boroon). This bends the vault's rule that folders are made "only as useful" and are "not mandatory empty scaffolding"; Boroon chose it knowing that.
+- **Names as the vault writes them:** readable, with spaces. The channel's folder takes the engagement's name, as the vault says. No GET AI prefix, no invented engagement IDs.
+- **Internal folders are readable across GET AI** (the vault's operating model). A transcript that holds a secret is deleted, never kept (plan 7.3). The engagement owner checks consent, use and retention for meeting transcripts before anyone uses them (the vault's operating model).
+- **Not part of this set:** the GHE repo's layout (the project templates in `GetAI-IP/factory-manifestos` and the gate's paths) and the local workspace folder `~/GETAI/workspaces/<engagement name>` (the vault's onboarding guide). Both stay as they are.

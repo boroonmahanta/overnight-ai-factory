@@ -221,6 +221,29 @@ Open items:
 - The CEO's written delegation, if Boroon is to approve grants as his delegate.
 - The plan edit for the day kit and the five principles (11.2 and a 14.4 row): proposed, not made.
 
+## DK1 side session, 2026-12-15, branch `claude/dk1-4432-formats` (the three day kit formats; 4432 Done)
+
+Started from the day kit coordinator session. ADO 4432 (DK1, Epic 4431), a day before its Wed 16 Dec date. In its own worktree, from `origin/main` at `28e97ab`.
+
+Done:
+- **All three formats chosen by Boroon** and written in `docs/plans/day-kit/formats.md`: (1) the time and tokens line, one per session at the end of the story body, fields split by ` | `; (2) the transcript name `<ado-id>-<yyyymmdd>-<engine>-<id8>.<ext>`; (3) the six folders `GetAI-IP/delivery-setup` makes in each engagement's channel folder.
+- **ADO 4432:** the formats in its body, moved New to Building to Done (each with a `/rev` test), and this session's time and tokens line, in the new format.
+- `docs/plans/schedule.md`: 4432 marked Done Tue 15 Dec. `CLAUDE.md`: a map row for `formats.md`.
+
+Decisions (Boroon, 15 December 2026):
+- **Format 1:** the fixed line, with his changes: the engine list is open (`claude-code`, `copilot-cli`, `copilot-app`, `vscode`, `cursor`, `codex` and more), and two fields at the end, `started` (the day the story moved to Building) and `done` (the day it moved to Done), labelled. Lines are never edited: a line written before Done keeps `done open`; only a line written at or after Done carries the date.
+- **Format 2:** story, start date, engine, the session ID's first 8 characters. `none` when there is no story yet.
+- **Format 3:** the vault's four example folders (Discovery, Requirements, Solution Design, Client Deliverables) plus Meeting Transcripts and Session Transcripts, all made by setup. This bends the vault's "only as useful" rule, knowingly.
+
+Files changed: `docs/plans/day-kit/formats.md` (new), `docs/progress.md`, `docs/plans/schedule.md`, `CLAUDE.md`.
+
+Open items:
+- Gaps between the formats and what exists today, for the later DK stories: plan 10.2 names the VS Code Copilot engine `copilot-vscode`, the format `vscode`; `tools/session_usage.py` prints neither the new line nor the model (DK6), so `CLAUDE.md`'s end-of-session step 3 still adds the old sentence to the factory's own stories; spike 0.17's how-to still gives the old file name `<tool>-<yyyymmdd>-<n>` (its README, and an untracked draft `docs/plans/spike-0.17/engineer-how-to.md` from another session in the main folder, not touched here).
+
+Next steps: DK2 (4433) on Wed 16 Dec.
+
+Time and tokens: measured 15 December 2026 at 14:22 UTC+11, for the whole session, also in 4432's body: `Time and tokens | 2026-12-15 | claude-code | session d27e6229 | model claude-opus-5-5 | active 0 h 12 min | output 33,690 | processed 6,183,706 | cache reads 5,906,405 | AI credits none | source transcript | started 2026-12-15 | done 2026-12-15`
+
 ## Side chat to Session 90, 2026-12-15, branch `claude/progress-side-chat-15-dec` (three loose ends from 3413; 3413 Done)
 Done:
 - **The three loose ends from 3413, researched.** (1) Who moves a Northwind story on from UAT Ready: already answered in `factory-control` README note 1 (Boroon sets Done by hand); the evidence was missing. (2) Both AI reviews in the danger job failed on every run because `prompts/lcp-review.md`, `review-standards.md`, `review-spec.md` and the `lcp-reviewer` agent do not exist yet (2592); "No prompt provided", exit 1, step still green (`ai-factory-nwt` runs 46043161 and 45457501). (3) The Azure Boards app linked merge commit `c692def` to 3413 (rev 20) with no `AB#`, by Microsoft's merge commit auto-link from the pull request link the orchestrator wrote (rev 17). Links move no state.
