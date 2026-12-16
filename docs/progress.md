@@ -185,6 +185,31 @@ Next steps:
 
 ## Log
 
+## DK2 session, 2026-12-16, branch `claude/dk2-4433-app-registrations` (both day kit apps registered and read back; 4433 Building, waits on admin consent)
+
+App title "79. Stage 2 - Build - DK2 set-up and MCP app registrations". ADO 4433 (DK2, Epic 4431), on its date. In its own worktree, from `origin/main` at `e7e0905`. Every change by `az` and Graph as Boroon (Cloud Application Administrator), shown first and made at his word, then read back. IDs are in 4433, not here.
+
+Done:
+- **`getai-delivery-setup`** (made by Service Desk's admin account today, three owners, Service Desk's among them): it now requests exactly Graph `Team.Create`, `Channel.Create`, `Sites.Selected` and `Sites.Create.All`, all application, the CEO's approved list. `User.Read` (delegated, the portal's default) removed: the app never signs a person in. No secret, no certificate. Not consented.
+- **`getai-delivery-mcp`** (made by Service Desk's admin account today with no owners): owners added, Boroon and Service Desk's admin account. A public client with the redirect `http://localhost` (desktop sign-in through the browser); device code left off. Graph delegated `openid` and `profile` only; `User.Read` removed; no application permissions.
+- **The federated credential is not there yet** (checked at the end). Its subject, `repo:GetAI-IP@801576/delivery-setup@5625431:environment:engagement-setup`, matches the repo's OIDC settings on `getai.ghe.com` (immutable subject, default template); the environment `engagement-setup` is limited to `main`.
+- **The admin consent request is drafted** for Boroon to send to a Privileged Role Administrator or Global Administrator: each of the four permissions and why, and that `Channel.Create` can add a channel to any Team. Cloud Application and Application Administrators cannot consent to Graph application permissions (Microsoft Learn, "Grant tenant-wide admin consent").
+- **ADO:** 4433 New to Building, with a note (IDs, state, what is outstanding) and this session's time and tokens line; a note on 4442 (DK11).
+- `docs/plans/schedule.md`: a status note on DK2's row. No dates moved.
+
+Decisions (Boroon, 16 December 2026):
+- The four changes above, as proposed.
+- **The set-up app's rights outside Entra are DK11's (4442), not DK2's:** ADO "Create new projects" for its service principal, and the Dataverse application user with a custom role. Neither is an Entra permission, the role needs the CRM's table and column names, and granting them now would give rights weeks before use. 4442's note also asks DK11 to test making the channel in the `POST /teams` call, so `Channel.Create` can be dropped.
+
+Files changed: `docs/progress.md`, `docs/plans/schedule.md`.
+
+Open items:
+- Found along the way, none blocks DK2: user consent is off in the tenant, so the MCP app needs admin consent for its delegated permissions before anyone signs in (DK7 or DK9, once its downstream scopes are known); the MCP app still exposes `api://<its app ID>` with the scope `access_as_user`, added by Service Desk for the hosted design, which grants nothing by itself (DK9 removes it if the local server does not use it); `GetAI-IP/delivery-setup` already exists (made 16 December 2026, with its environment), so DK4 (4435) checks it and adds the Entra group rather than making it.
+
+Next steps: Boroon sends the consent request. Once it is granted and Service Desk has added the federated credential, read both back (four app role assignments on the set-up app's service principal, and the credential's issuer, subject and audience), then 4433 to Done with a closing time and tokens line. DK3 (4434) on Thu 17 Dec.
+
+Time and tokens: measured 16 December 2026 at 17:23 UTC+11, for the whole session, also in 4433's body: `Time and tokens | 2026-12-16 | claude-code | session 7bc0c741 | model claude-opus-5-5 | active 0 h 19 min | output 42,765 | processed 6,485,248 | cache reads 6,219,485 | AI credits none | source transcript | started 2026-12-16 | done open`
+
 ## Coordinator side session, 2026-12-16, branch `claude/day-kit-pilot-scope` (the CEO approves the day kit pilot; ADO and schedule to match)
 Decisions (Boroon, 16 December 2026, on the CEO's approval):
 - **The pilot's scope.** Nothing in the pilot can read or change existing Teams, files or projects.
