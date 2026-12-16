@@ -185,6 +185,26 @@ Next steps:
 
 ## Log
 
+## DK1 side session, continued, 2026-12-16, branch `claude/dk1-4432-folder-numbers` (the folder set renumbered; 4432 stays Done)
+
+The DK1 session went on after pull request 128 merged (`main` at `e7e0905`). A new branch from `main`, as 128 had merged.
+
+Done:
+- Pull request 128's conflicts with pull request 127 (the pilot scope) fixed by merging `main` into the DK1 branch; Boroon merged 128.
+- **The folder set changed to Boroon's numbered layout** in `docs/plans/day-kit/formats.md` (format 3, and format 2's pointer to the folder), `CLAUDE.md`'s map row, and ADO 4432's body (rev 4, `/rev` test; still Done).
+
+Decisions (Boroon, 16 December 2026):
+- **Nine folders, named exactly:** `00. Project Management`, `01. Meetings`, `02. Discovery`, `03. Design`, `04. Build and Test`, `05. Go-Live and Handover`, `06. Requirements`, `07. Client Deliverables`, `08. Session Transcripts`. His 00 to 05 unchanged, then the three the first choice added. No duplicates: Solution Design is `03. Design`, and meeting transcripts go in `01. Meetings`.
+
+Files changed: `docs/plans/day-kit/formats.md`, `CLAUDE.md`, `docs/progress.md`.
+
+Open items:
+- The numbered set also bends the vault's rule that folders are "not phases"; recorded in `formats.md`. The pilot scope (pull request 127) makes the folder set a versioned file in the central repo; that file should list these nine. And format 1 does not say what to do when a session goes on after its line is written: this session's line in 4432 (measured 15 December at 14:22) is not changed or repeated, as lines are never edited and there is one per session; a rule for DK7.
+
+Next steps: Boroon reviews the branch (no pull request unless asked); DK2 (4433).
+
+Time and tokens: measured 16 December 2026 at 17:36 UTC+11, for the whole session (15 and 16 December), not added to 4432 (see open items): active time 0 h 20 min; 51,334 output; 13,582,116 processed, of which 12,990,017 were cache reads.
+
 ## Coordinator side session, 2026-12-16, branch `claude/day-kit-pilot-scope` (the CEO approves the day kit pilot; ADO and schedule to match)
 Decisions (Boroon, 16 December 2026, on the CEO's approval):
 - **The pilot's scope.** Nothing in the pilot can read or change existing Teams, files or projects.
