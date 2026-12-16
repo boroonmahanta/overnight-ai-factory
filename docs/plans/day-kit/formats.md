@@ -74,11 +74,12 @@ Examples:
 | `yyyymmdd` | The day the session started |
 | `engine` | The same value as the time and tokens line (format 1) |
 | `id8` | The first 8 characters of the session ID, as in the time and tokens line |
-| `ext` | `.md` for Copilot's `--share` export, `.txt` for Claude Code's `/export` |
+| `ext` | `.md` for a summary and for Copilot's `--share` export, `.txt` for Claude Code's `/export` |
 
 Rules:
 - **One session on two stories:** name it by the first story's ID. The line on the other story says `shared` (format 1).
-- **The same name raw or cleaned.** The folder says which: raw in the engagement's own `08. Session Transcripts` folder (format 3), cleaned in the factory's session exports place (plan 7.3, spike 0.17).
+- **The same name for the summary and the cleaned copy.** The folder says which: the session's summary in the engagement's `08. Session Transcripts` folder (format 3), the cleaned copy in the factory's session exports place (plan 7.3, spike 0.17).
+- **No raw transcript is kept in the engagement's folders** (Boroon, 16 December 2026): `08. Session Transcripts` holds summaries only.
 - **Never a client, engagement or person name** in the file name.
 - This replaces the name in spike 0.17's how-to (`<tool>-<yyyymmdd>-<n>`), which had no story in it.
 
@@ -96,7 +97,7 @@ Document Access              the engagement channel's folder (the vault's naming
   05. Build and Test
   06. Client Deliverables    approved deliverables
   07. Go-Live and Handover
-  08. Session Transcripts    raw AI session transcript summaries, named by format 2
+  08. Session Transcripts    summaries of AI session transcripts only, no raw transcripts; named by format 2
 ```
 
 Rules:

@@ -194,7 +194,8 @@ Done:
 - **The folder set changed to Boroon's numbered layout** in `docs/plans/day-kit/formats.md` (format 3, and format 2's pointer to the folder), `CLAUDE.md`'s map row, and ADO 4432's body (rev 4, `/rev` test; still Done).
 
 Decisions (Boroon, 16 December 2026):
-- **Nine folders, named exactly:** `00. Project Management`, `01. Meetings`, `02. Discovery`, `03. Design`, `04. Requirements`, `05. Build and Test`, `06. Client Deliverables`, `07. Go-Live and Handover`, `08. Session Transcripts` (raw AI session transcript summaries). His own order, set in two steps the same day (a first version put Requirements, Client Deliverables and Session Transcripts after his six, as 06 to 08). No duplicates: Solution Design is `03. Design`, and meeting transcripts go in `01. Meetings`.
+- **Nine folders, named exactly:** `00. Project Management`, `01. Meetings`, `02. Discovery`, `03. Design`, `04. Requirements`, `05. Build and Test`, `06. Client Deliverables`, `07. Go-Live and Handover`, `08. Session Transcripts`. His own order, set in two steps the same day (a first version put Requirements, Client Deliverables and Session Transcripts after his six, as 06 to 08). No duplicates: Solution Design is `03. Design`, and meeting transcripts go in `01. Meetings`.
+- **`08. Session Transcripts` keeps summaries only** (after pull request 129, branch `claude/dk1-4432-summaries-only`): no raw transcript is kept in the engagement's folders. The summary and the cleaned copy share the format 2 name; the summary is `.md`. Plan 7.3 still lets an engineer keep a raw export in the engagement's channel folder; the formats now say not to (plan not edited).
 
 Files changed: `docs/plans/day-kit/formats.md`, `CLAUDE.md`, `docs/progress.md`.
 
