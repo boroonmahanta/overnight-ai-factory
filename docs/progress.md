@@ -214,8 +214,8 @@ Next steps: Boroon sends the message. When the vault's author agrees, record it 
 
 Time and tokens: measured 17 December 2026 at 10:15 UTC+11, also in 4436's body: `Time and tokens | 2026-12-17 | claude-code | session 57518f91 | model claude-opus-5-5 | active 0 h 20 min | output 55,294 | processed 9,847,988 | cache reads 9,197,422 | AI credits none | source transcript | started 2026-12-17 | done open`
 
-Continued the same morning, at Boroon's word ("mark it as agreed"):
-- **Criterion 3 marked agreed.** Boroon sent the vault's author the message on 17 December and judged there is nothing in it they would not agree to. No written reply was recorded at the time; a comment on 4436 says so, and says where any later change goes (4436, and 4439 or 4443).
+Continued the same morning:
+- **Criterion 3 met: the vault's author agreed to the message in Teams** (17 December, as Boroon reports). Boroon sent it the same morning. The comment on 4436 says so (edited at his word: it first said "marked agreed at Boroon's word, no written reply yet"), and says where any later change goes (4436, and 4439 or 4443).
 - **4436 Building to Done** with a `/rev` test, and read back. A closing time and tokens line under the first in its body (below).
 - `docs/plans/schedule.md`: DK5's row marked Done Thu 17 Dec, and a Changes entry. ADO dates not moved.
 - Next steps now: DK6 (4437) on Mon 21 Dec; DK8 (4439) on Wed 23 Dec builds v0 from the note on 4439.
