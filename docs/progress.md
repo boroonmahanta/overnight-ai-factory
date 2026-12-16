@@ -194,7 +194,7 @@ Done:
 - **The folder set changed to Boroon's numbered layout** in `docs/plans/day-kit/formats.md` (format 3, and format 2's pointer to the folder), `CLAUDE.md`'s map row, and ADO 4432's body (rev 4, `/rev` test; still Done).
 
 Decisions (Boroon, 16 December 2026):
-- **Nine folders, named exactly:** `00. Project Management`, `01. Meetings`, `02. Discovery`, `03. Design`, `04. Build and Test`, `05. Go-Live and Handover`, `06. Requirements`, `07. Client Deliverables`, `08. Session Transcripts`. His 00 to 05 unchanged, then the three the first choice added. No duplicates: Solution Design is `03. Design`, and meeting transcripts go in `01. Meetings`.
+- **Nine folders, named exactly:** `00. Project Management`, `01. Meetings`, `02. Discovery`, `03. Design`, `04. Requirements`, `05. Build and Test`, `06. Client Deliverables`, `07. Go-Live and Handover`, `08. Session Transcripts` (raw AI session transcript summaries). His own order, set in two steps the same day (a first version put Requirements, Client Deliverables and Session Transcripts after his six, as 06 to 08). No duplicates: Solution Design is `03. Design`, and meeting transcripts go in `01. Meetings`.
 
 Files changed: `docs/plans/day-kit/formats.md`, `CLAUDE.md`, `docs/progress.md`.
 
