@@ -1,6 +1,6 @@
 # Day kit: the three formats
 
-DK1 of the day kit (ADO 4432, Epic 4431 "Day kit: plugins and delivery MCP"). **Decided by Boroon on 15 December 2026.** The later day kit stories build on these three formats. Change them only by a reviewed pull request (rule 17), and change the stories that use them in the same pull request.
+DK1 of the day kit (ADO 4432, Epic 4431 "Day kit: plugins and delivery MCP"). **Decided by Boroon on 15 December 2026; the folder set changed to his numbered layout on 16 December 2026.** The later day kit stories build on these three formats. Change them only by a reviewed pull request (rule 17), and change the stories that use them in the same pull request.
 
 | Format | Used by |
 |---|---|
@@ -78,26 +78,30 @@ Examples:
 
 Rules:
 - **One session on two stories:** name it by the first story's ID. The line on the other story says `shared` (format 1).
-- **The same name raw or cleaned.** The folder says which: raw in the engagement's own Session Transcripts folder (format 3), cleaned in the factory's session exports place (plan 7.3, spike 0.17).
+- **The same name raw or cleaned.** The folder says which: raw in the engagement's own `08. Session Transcripts` folder (format 3), cleaned in the factory's session exports place (plan 7.3, spike 0.17).
 - **Never a client, engagement or person name** in the file name.
 - This replaces the name in spike 0.17's how-to (`<tool>-<yyyymmdd>-<n>`), which had no story in it.
 
 ## 3. The folder set
 
-The folders `GetAI-IP/delivery-setup` makes in each new engagement's channel folder: the folder the standard engagement channel uses in the client Team's SharePoint site (plan 6.4, the vault's operating model). The vault's four example folders, with its names, plus two the day kit writes into.
+The folders `GetAI-IP/delivery-setup` makes in each new engagement's channel folder: the folder the standard engagement channel uses in the client Team's SharePoint site (plan 6.4, the vault's operating model). Nine numbered folders, in the order Boroon set on 16 December 2026: his own set of six, with the three from the first choice that his set did not already cover.
 
 ```text
-Document Access            the engagement channel's folder (the vault's naming; a fictitious example)
-  Discovery                background and curated workshop inputs
-  Requirements             requirements documents
-  Solution Design          the business-facing design, approved by exact version
-  Client Deliverables      approved deliverables
-  Meeting Transcripts      curated meeting transcripts and notes
-  Session Transcripts      raw AI session transcripts, named by format 2
+Document Access              the engagement channel's folder (the vault's naming; a fictitious example)
+  00. Project Management
+  01. Meetings               meeting notes and curated meeting transcripts
+  02. Discovery              background and curated workshop inputs
+  03. Design                 the business-facing solution design, approved by exact version
+  04. Requirements           requirements documents
+  05. Build and Test
+  06. Client Deliverables    approved deliverables
+  07. Go-Live and Handover
+  08. Session Transcripts    raw AI session transcript summaries, named by format 2
 ```
 
 Rules:
-- **Every new engagement gets all six,** so the delivery MCP's tools and mining always know where to look (Boroon). This bends the vault's rule that folders are made "only as useful" and are "not mandatory empty scaffolding"; Boroon chose it knowing that.
-- **Names as the vault writes them:** readable, with spaces. The channel's folder takes the engagement's name, as the vault says. No GET AI prefix, no invented engagement IDs.
+- **Every new engagement gets all nine,** so the delivery MCP's tools and mining always know where to look (Boroon). This bends two of the vault's rules: folders are made "only as useful" (Boroon chose that knowingly on 15 December 2026), and they are "not phases, status fields or mandatory empty scaffolding" (the numbered set follows the work's phases).
+- **No duplicates.** The first choice (15 December 2026) had six folders: Discovery is the same as 02, Solution Design is 03. Design, and meeting transcripts go in 01. Meetings, not a folder of their own. Requirements, Client Deliverables and Session Transcripts are added, as 04, 06 and 08.
+- **Names exactly as above:** a two-digit number, a full stop, a space, then the name. The channel's folder takes the engagement's name, as the vault says. No GET AI prefix, no invented engagement IDs.
 - **Internal folders are readable across GET AI** (the vault's operating model). A transcript that holds a secret is deleted, never kept (plan 7.3). The engagement owner checks consent, use and retention for meeting transcripts before anyone uses them (the vault's operating model).
 - **Not part of this set:** the GHE repo's layout (the project templates in `GetAI-IP/factory-manifestos` and the gate's paths) and the local workspace folder `~/GETAI/workspaces/<engagement name>` (the vault's onboarding guide). Both stay as they are.
