@@ -204,7 +204,7 @@ Open items:
 - For Boroon, from DK3, none done here:
   - The 14 December Changes entry in `schedule.md` still says the day-kit repos wait for DK3; DK4 follows DK2 since 16 December.
 
-Next steps: DK4 (4435) and DK2's admin consent; DK8 tests the marketplace URL on `getai.ghe.com`.
+Next steps: DK4 (4435); DK8 tests the marketplace URL on `getai.ghe.com`.
 
 Continued in a side chat the same evening, at Boroon's word (16 December 2026):
 - **"Factory Builds" changed by code:** Task is now an inherited type, and Bug and Task carry all 12 usage and cost fields in a "Factory usage" group. "Cost List USD" and "Cost Cash USD" are hidden on the User Story, Bug and Task forms (still written by the ledger, read by reports). Read back. "Agile build v1" not touched.
@@ -212,6 +212,33 @@ Continued in a side chat the same evening, at Boroon's word (16 December 2026):
 - Open: moving an existing project needs its states and types checked first; DK11 to plan the order.
 
 Time and tokens: measured 16 December 2026 at 21:00 UTC+11, and added to 4434's body in format 1: active time 0 h 24 min; 58,575 output; 15,296,109 processed, of which 14,278,828 were cache reads.
+
+## DK2 session, 2026-12-16, branch `claude/dk2-4433-app-registrations` (both day kit apps registered, consented and read back; 4433 Done)
+
+App title "79. Stage 2 - Build - DK2 set-up and MCP app registrations". ADO 4433 (DK2, Epic 4431), on its date. In its own worktree, from `origin/main` at `e7e0905`. Every change by `az` and Graph as Boroon (Cloud Application Administrator), shown first and made at his word, then read back. IDs are in 4433, not here.
+
+Done:
+- **`getai-delivery-setup`** (made by Service Desk's admin account today, three owners, Service Desk's among them): it now requests exactly Graph `Team.Create`, `Channel.Create`, `Sites.Selected` and `Sites.Create.All`, all application, the CEO's approved list. `User.Read` (delegated, the portal's default) removed: the app never signs a person in. No secret, no certificate. Not consented.
+- **`getai-delivery-mcp`** (made by Service Desk's admin account today with no owners): owners added, Boroon and Service Desk's admin account. A public client with the redirect `http://localhost` (desktop sign-in through the browser); device code left off. Graph delegated `openid` and `profile` only; `User.Read` removed; no application permissions.
+- **The federated credential is not there yet** (checked at the end). Its subject, `repo:GetAI-IP@801576/delivery-setup@5625431:environment:engagement-setup`, matches the repo's OIDC settings on `getai.ghe.com` (immutable subject, default template); the environment `engagement-setup` is limited to `main`.
+- **The admin consent request is drafted** for Boroon to send to a Privileged Role Administrator or Global Administrator: each of the four permissions and why, and that `Channel.Create` can add a channel to any Team. Cloud Application and Application Administrators cannot consent to Graph application permissions (Microsoft Learn, "Grant tenant-wide admin consent").
+- **ADO:** 4433 New to Building, with a note (IDs, state, what is outstanding) and this session's time and tokens line; a note on 4442 (DK11).
+- **Consent granted and read back, later the same day.** Boroon sent the request; an admin in Service Desk granted it. Read back from Graph as Boroon, read only: the set-up app's service principal holds exactly the four app role assignments (`Team.Create`, `Channel.Create`, `Sites.Selected`, `Sites.Create.All`), with no delegated grant, secret or certificate; the federated credential `delivery-engagement-setup` is there, with issuer `https://token.actions.getai.ghe.com`, the subject above and audience `api://AzureADTokenExchange`. The MCP app has admin consent for all users for `openid` and `profile`, two owners, access tokens version 2, and user assignment required, assigned to the pilot's Entra group. Service Desk also made a group of its own for ownership and reviews. The audit log shows who granted each consent and when.
+- **ADO:** a read-back note on 4433 (every ID), and 4433 Building to Done, with a closing time and tokens line under the first.
+- `docs/plans/schedule.md`: DK2's row marked Done. No dates moved.
+
+Decisions (Boroon, 16 December 2026):
+- The four changes above, as proposed.
+- **The set-up app's rights outside Entra are DK11's (4442), not DK2's:** ADO "Create new projects" for its service principal, and the Dataverse application user with a custom role. Neither is an Entra permission, the role needs the CRM's table and column names, and granting them now would give rights weeks before use. 4442's note also asks DK11 to test making the channel in the `POST /teams` call, so `Channel.Create` can be dropped.
+
+Files changed: `docs/progress.md`, `docs/plans/schedule.md`.
+
+Open items:
+- Found along the way, none blocks DK2: user consent is off in the tenant, so each delegated permission the MCP app adds later (DK7 or DK9, once its downstream scopes are known) needs admin consent too (`openid` and `profile` have it); Service Desk's admin account is assigned directly to both apps' service principals as well as the group, so it can sign in to the MCP app outside the pilot group (tidy up in DK9); 4433's body has two time and tokens lines for this one session (`done open`, then `done 2026-12-16`, as lines are never edited), so a total over a story's lines would count this session twice (DK6 or DK7 should count a session once, by its last line); the MCP app still exposes `api://<its app ID>` with the scope `access_as_user`, added by Service Desk for the hosted design, which grants nothing by itself (DK9 removes it if the local server does not use it); `GetAI-IP/delivery-setup` already exists (made 16 December 2026, with its environment), so DK4 (4435) checks it and adds the Entra group rather than making it.
+
+Next steps: none for DK2. DK3 (4434) runs in its own session; DK4 (4435) follows DK2.
+
+Time and tokens: measured 16 December 2026 at 17:23 UTC+11, for the whole session, also in 4433's body: `Time and tokens | 2026-12-16 | claude-code | session 7bc0c741 | model claude-opus-5-5 | active 0 h 19 min | output 42,765 | processed 6,485,248 | cache reads 6,219,485 | AI credits none | source transcript | started 2026-12-16 | done open`. Measured again at 21:00 UTC+11, when 4433 moved to Done, and added under the first in 4433's body: `Time and tokens | 2026-12-16 | claude-code | session 7bc0c741 | model claude-opus-5-5 | active 0 h 29 min | output 62,423 | processed 11,034,573 | cache reads 10,581,127 | AI credits none | source transcript | started 2026-12-16 | done 2026-12-16`
 
 ## DK1 side session, continued, 2026-12-16, branch `claude/dk1-4432-folder-numbers` (the folder set renumbered; 4432 stays Done)
 
