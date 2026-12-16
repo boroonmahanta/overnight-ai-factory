@@ -212,6 +212,27 @@ Next steps: none for DK2. DK3 (4434) runs in its own session; DK4 (4435) follows
 
 Time and tokens: measured 16 December 2026 at 17:23 UTC+11, for the whole session, also in 4433's body: `Time and tokens | 2026-12-16 | claude-code | session 7bc0c741 | model claude-opus-5-5 | active 0 h 19 min | output 42,765 | processed 6,485,248 | cache reads 6,219,485 | AI credits none | source transcript | started 2026-12-16 | done open`. Measured again at 21:00 UTC+11, when 4433 moved to Done, and added under the first in 4433's body: `Time and tokens | 2026-12-16 | claude-code | session 7bc0c741 | model claude-opus-5-5 | active 0 h 29 min | output 62,423 | processed 11,034,573 | cache reads 10,581,127 | AI credits none | source transcript | started 2026-12-16 | done 2026-12-16`
 
+## DK1 side session, continued, 2026-12-16, branch `claude/dk1-4432-folder-numbers` (the folder set renumbered; 4432 stays Done)
+
+The DK1 session went on after pull request 128 merged (`main` at `e7e0905`). A new branch from `main`, as 128 had merged.
+
+Done:
+- Pull request 128's conflicts with pull request 127 (the pilot scope) fixed by merging `main` into the DK1 branch; Boroon merged 128.
+- **The folder set changed to Boroon's numbered layout** in `docs/plans/day-kit/formats.md` (format 3, and format 2's pointer to the folder), `CLAUDE.md`'s map row, and ADO 4432's body (rev 4, `/rev` test; still Done).
+
+Decisions (Boroon, 16 December 2026):
+- **Nine folders, named exactly:** `00. Project Management`, `01. Meetings`, `02. Discovery`, `03. Design`, `04. Requirements`, `05. Build and Test`, `06. Client Deliverables`, `07. Go-Live and Handover`, `08. Session Transcripts`. His own order, set in two steps the same day (a first version put Requirements, Client Deliverables and Session Transcripts after his six, as 06 to 08). No duplicates: Solution Design is `03. Design`, and meeting transcripts go in `01. Meetings`.
+- **`08. Session Transcripts` keeps summaries only** (after pull request 129, branch `claude/dk1-4432-summaries-only`): no raw transcript is kept in the engagement's folders. The summary and the cleaned copy share the format 2 name; the summary is `.md`. Plan 7.3 still lets an engineer keep a raw export in the engagement's channel folder; the formats now say not to (plan not edited).
+
+Files changed: `docs/plans/day-kit/formats.md`, `CLAUDE.md`, `docs/progress.md`.
+
+Open items:
+- The numbered set also bends the vault's rule that folders are "not phases"; recorded in `formats.md`. The pilot scope (pull request 127) makes the folder set a versioned file in the central repo; that file should list these nine. And format 1 does not say what to do when a session goes on after its line is written: this session's line in 4432 (measured 15 December at 14:22) is not changed or repeated, as lines are never edited and there is one per session; a rule for DK7.
+
+Next steps: Boroon reviews the branch (no pull request unless asked); DK2 (4433).
+
+Time and tokens: measured 16 December 2026 at 17:36 UTC+11, for the whole session (15 and 16 December), not added to 4432 (see open items): active time 0 h 20 min; 51,334 output; 13,582,116 processed, of which 12,990,017 were cache reads.
+
 ## Coordinator side session, 2026-12-16, branch `claude/day-kit-pilot-scope` (the CEO approves the day kit pilot; ADO and schedule to match)
 Decisions (Boroon, 16 December 2026, on the CEO's approval):
 - **The pilot's scope.** Nothing in the pilot can read or change existing Teams, files or projects.
