@@ -239,6 +239,7 @@ Start each one only when what it needs is done. Within a day, go top to bottom.
 - 2454, spike 0.8 (Container Apps long run and resume): Stage 6.
 - 4337, Factory Eligible's eight checks (plan 6.4), split out of 2552 on 10 December 2026 (Boroon): Stage 3, before the first night plan moves a story to Queued.
 - 4352, the orchestrator reads back what a deploy is running (from 2552's slice 5, Session 89, 11 December 2026): Stage 2, under Feature 2551, size S proposed; its acceptance criteria are proposed, not agreed. Do it before a second `project.json` exists, and before the next redeploy of the Function if that is easy. Date it with Boroon.
+- 4499, lower GetAI-IP's base repository permission from Read to None, after checking who relies on it (from DK4, 16 December 2026, at Boroon's word): under Epic 4493, before production; before Stage 4 fills `factory-holdout` at the latest.
 
 Date them when Stage 4 ends.
 
@@ -329,3 +330,4 @@ Date them when Stage 4 ends.
 - **14 December 2026 (Session 90, laptop, at Boroon's word: "Yes, mark Done").** 2562 is **Done on Mon 14 Dec**, on its date: its last criterion was proven live on 3413's gate run and read back from Blob. Its dates in ADO are not moved. No other story's date changes.
 - **16 December 2026 (DK3 session, laptop).** DK3 (4434) was brought forward from Thu 17 Dec and is **Done on Wed 16 Dec**, once its three verdicts were recorded in ADO 4434. Its dates in ADO are not moved. No other story's date changes: DK4 follows DK2, not DK3.
 - **16 December 2026 (DK4 session, laptop).** DK4 (4435) was brought forward from Thu 17 Dec and is **Done on Wed 16 Dec**, once its seven acceptance criteria (agreed by Boroon the same evening) were met and read back, recorded in ADO 4435. Its dates in ADO are not moved. No other story's date changes.
+- **16 December 2026 (DK4 session, later, laptop, at Boroon's word).** New undated story 4499 under Epic 4493 (the base permission, above). No date moves.
