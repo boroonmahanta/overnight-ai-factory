@@ -185,6 +185,35 @@ Next steps:
 
 ## Log
 
+## DK5 session, 2026-12-16 to 12-17, branch `claude/dk5-4436-vault-plugin-source` (the vault is the plugin source; Boroon's five choices and the criteria agreed; 4436 Building, waiting on the vault's author)
+
+App title "82. Day-Kit - Decide - DK5 vault as the plugin source". ADO 4436 (DK5, Epic 4431), a day before its Fri 18 Dec date. In its own worktree, from `origin/main` at `26a2004`. Read only on `getai.ghe.com`, except one ruleset made at Boroon's word. Logins, IDs and full hashes are in comments on 4436, 4439 and 4443, not here.
+
+Done:
+- **Read the vault, read only** (`gh api`, and its tarball by the API: `git clone` from this session's shell could not resolve `getai.ghe.com`). Head `25ecbb7` (15 December), 15 commits and 42 files after our copy at `19877b8`: a new `practice/` folder (the 50 low-code standards with rule IDs, and 9 patterns, among them Power Platform solution source control), a start-here guide with infographics, a personal skills guide and template, and all four skills edited. The skills sit in `.github/skills/` and link by relative path to `docs/`, `practice/` and `templates/`, so a plugin carries the whole repo. No tags or releases. All four pilot members read it, through AI-Business-Solutions' base Read; its author is the only direct collaborator. No ruleset before 17 December. No secrets, emails, IDs or client names (the synthetic "Northstar" only).
+- **Read GitHub's plugin docs.** A marketplace is `.github/plugin/marketplace.json`; a plugin's `source` can be another repo pinned by a full commit `sha`. The new plugin format fixes skills at `skills/`; the legacy one can name the folder. Not documented: GHE.com hosts, a source in another private repo, whether files outside the skills folder reach the install folder, how `update` spots a new version. VS Code and the Copilot app have their own formats.
+- **The vault's `main-protection` ruleset**, Boroon's own command, run at his word on 17 December: active on `main`, no bypass, no deletion, no force push, pull request with 0 approvals. Read back; the same as `GetAI-IP/delivery-kit`'s except that delivery-kit dismisses stale reviews (no effect at 0 approvals).
+- **ADO:** 4436's criteria in its Acceptance Criteria field and New to Building with a `/rev` test; comments on 4436 (the ruleset; the vault's state, the docs and the five choices); notes on 4439 (what v0 is and what DK8 tests) and 4443 (what DK12 is); this session's time and tokens line at the end of 4436's body. Criteria 1, 2 and 4 are met.
+- **The message to the vault's author**, drafted for Boroon to send (a short version, at his ask). Not sent by Claude.
+- `docs/plans/schedule.md`: DK5's row and a Changes entry. `CLAUDE.md`: the vault's row (its head, and that it is the plugin source).
+
+Decisions (Boroon, 17 December 2026; the full text is on 4436):
+- **(a) Files:** the plugin is built from the vault itself; `delivery-kit`'s marketplace points at it at a pinned commit, nothing copied. At most one small `plugin.json` in the vault, or none if the marketplace entry can name `.github/skills/`. Fallback if GHE.com cannot install from another repo: a copy at a pinned commit in `delivery-kit`, told to the author first.
+- **(b) Pin:** the full commit SHA; a vault tag and the plugin's `version` are labels, `version` bumped each release. The author tags; Boroon moves the pin by pull request in `delivery-kit`.
+- **(c) Review:** skill changes by pull request in the vault, merged by the author; a release reaches users only when Boroon merges the pin pull request after reading the full diff. No second-approval setting.
+- **(d) v0 and DK12:** v0 (DK8) is the four skills as they are at `25ecbb7`, to prove the install as a pilot member in Copilot CLI. DK12 adds the usage step (format 1), transcript names (format 2), the delivery MCP's config and the wording about loading by path, by the author's pull requests, at a new pin.
+- **(e) Kept out:** nothing to strip today; each pin pull request checks the diff for client names, people's names, IDs, secrets and links to client systems.
+- The four acceptance criteria as proposed, with criterion 4 noting the ruleset already made.
+
+Files changed: `docs/progress.md`, `docs/plans/schedule.md`, `CLAUDE.md`.
+
+Open items:
+- Found along the way, none blocks DK5: the 50 low-code standards now sit in two places, the vault's `practice/standards/` and `factory-manifestos`' `practices/lcp/coding-standards.md`, and which one is the source is to settle with the vault's author (noted on 4443); this repo's copy of the vault (`docs/sources/delivery-vault/`, at `19877b8`) is now two releases behind; and `git clone` over HTTPS from the session's shell could not resolve `getai.ghe.com` while `gh api` worked, so the tarball endpoint was the read-only way to read the files.
+
+Next steps: Boroon sends the message. When the vault's author agrees, record it on 4436 with the date (criterion 3), move 4436 Building to Done with a `/rev` test, and add a closing time and tokens line. DK6 (4437) on Mon 21 Dec. DK8 (4439, Wed 23 Dec) does not wait on criterion 3.
+
+Time and tokens: measured 17 December 2026 at 10:15 UTC+11, also in 4436's body: `Time and tokens | 2026-12-17 | claude-code | session 57518f91 | model claude-opus-5-5 | active 0 h 20 min | output 55,294 | processed 9,847,988 | cache reads 9,197,422 | AI credits none | source transcript | started 2026-12-17 | done open`
+
 ## DK4 session, 2026-12-16, branch `claude/dk4-4435-delivery-repos` (the pilot's Entra group reaches `getai.ghe.com`; a linked team reads both day kit repos; 4435 Done)
 
 App title "81. Day-Kit - Build - DK4 delivery repos and Entra group access". ADO 4435 (DK4, Epic 4431), a day before its Thu 17 Dec date. In its own worktree, from `origin/main` at `8a60aba`. Every change by `az` and `gh` as Boroon, shown first and made at his word, then read back. IDs, names and command results are in a comment on 4435, not here.
