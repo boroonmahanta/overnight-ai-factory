@@ -185,6 +185,33 @@ Next steps:
 
 ## Log
 
+## DK3 session, 2026-12-16, branch `claude/festive-liskov-cdf3a0` (three read-only checks for the day kit; 4434 Done)
+
+Started from the day kit coordinator session, a day before DK3's Thu 17 Dec date. In its own worktree, from `origin/main` at `6bc6e69`. Read-only: nothing was changed on `getai.ghe.com` or in any ADO process.
+
+Done:
+- **ADO 4434** moved New to Building to Done, each with a `/rev` test, and read back. The three verdicts, their evidence and the portal steps are in a comment on 4434 (IDs and names stay there).
+- **Check 1, the enterprise MCP policy: blocked on an enterprise owner.** The day kit's delivery MCP (DK9) is a local server run as the engineer, so "MCP servers in Copilot" must be on and the registry setting must allow it. GitHub has no REST endpoint for the MCP policy, the registry URL or "Registry only"; they are read in the portal only (enterprise "AI controls", "MCP"). Every org's Copilot feature default is `enabled`, so the policy is probably on, but the enterprise can override it. Boroon's `gh` token has no enterprise scope, so the enterprise's managed-settings source was not read. No org's `.github-private` holds a `copilot/managed-settings.json`. Only one org has Copilot seats (3), and Boroon has none.
+- **Check 2, team default plugins: ready.** The feature is GA for Copilot Business, and its REST route exists on `getai.ghe.com`. All nine org teams answer 404 to Boroon as org owner, which means no team sets default plugins. Code search finds no repository plugin defaults. Plan 8.3 point 7 holds, and DK8 needs no change: the pilot installs plugin v0 itself from a private marketplace repo. Whether `copilot plugin marketplace add OWNER/REPO` finds `getai.ghe.com` is not in GitHub's docs, so DK8 should try the full Git URL.
+- **Check 3, the Appendix D fields: ready in Factory Builds, missing on every engagement process.** All 12 usage and costing fields exist in the org and on "Factory Builds" User Story. They are not on its Bug or Task, and not on any type in "Agile build v1" (19 projects), "GET AI Delivery" or "getai Agile". So on engagement stories DK7's `record_story_usage` can write format 1's line to the body only, not AI Tokens or Agent Minutes.
+- `docs/plans/schedule.md`: DK3's row marked brought forward and Done Wed 16 Dec, and a Changes entry. ADO dates not moved.
+
+Decisions: none.
+
+Files changed: `docs/progress.md`, `docs/plans/schedule.md`.
+
+Open items:
+- For Boroon, from DK3, none done here:
+  - An enterprise owner reads the MCP settings in the portal (steps in 4434's comment).
+  - Copilot seats for the pilot group.
+  - How engagement stories get AI Tokens and Agent Minutes: a process for new engagement projects (DK11), or the body line only for the pilot. Never by changing "Agile build v1".
+  - Whether Factory Builds' Bug and Task get the usage fields.
+  - The 14 December Changes entry in `schedule.md` still says the day-kit repos wait for DK3; DK4 follows DK2 since 16 December.
+
+Next steps: DK4 (4435) and DK2's admin consent; DK8 tests the marketplace URL on `getai.ghe.com`.
+
+Time and tokens: measured 16 December 2026 at 21:00 UTC+11, and added to 4434's body in format 1: active time 0 h 24 min; 58,575 output; 15,296,109 processed, of which 14,278,828 were cache reads.
+
 ## DK1 side session, continued, 2026-12-16, branch `claude/dk1-4432-folder-numbers` (the folder set renumbered; 4432 stays Done)
 
 The DK1 session went on after pull request 128 merged (`main` at `e7e0905`). A new branch from `main`, as 128 had merged.
