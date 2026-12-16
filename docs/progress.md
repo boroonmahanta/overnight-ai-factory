@@ -187,7 +187,7 @@ Next steps:
 
 ## DK3 session, 2026-12-16, branch `claude/festive-liskov-cdf3a0` (three read-only checks for the day kit; 4434 Done)
 
-Started from the day kit coordinator session, a day before DK3's Thu 17 Dec date. In its own worktree, from `origin/main` at `6bc6e69`. Read-only: nothing was changed on `getai.ghe.com` or in any ADO process.
+Started from the day kit coordinator session, a day before DK3's Thu 17 Dec date. In its own worktree, from `origin/main` at `6bc6e69`. The checks were read-only. The changes on `getai.ghe.com` and in "Factory Builds" came later the same evening, from two side chats at Boroon's word (check 1 and the end of this entry).
 
 Done:
 - **ADO 4434** moved New to Building to Done, each with a `/rev` test, and read back. The three verdicts, their evidence and the portal steps are in a comment on 4434 (IDs and names stay there).
