@@ -198,7 +198,7 @@ Done:
 
 Decisions: none.
 
-Files changed: `docs/progress.md`, `docs/plans/schedule.md`.
+Files changed: `docs/progress.md`, `docs/plans/schedule.md`; then `CLAUDE.md` and `docs/sources/plan-v3.1.md` (below).
 
 Open items:
 - For Boroon, from DK3, none done here:
@@ -209,6 +209,11 @@ Open items:
   - The 14 December Changes entry in `schedule.md` still says the day-kit repos wait for DK3; DK4 follows DK2 since 16 December.
 
 Next steps: DK4 (4435) and DK2's admin consent; DK8 tests the marketplace URL on `getai.ghe.com`.
+
+Continued in a side chat the same evening, at Boroon's word (16 December 2026):
+- **"Factory Builds" changed by code:** Task is now an inherited type, and Bug and Task carry all 12 usage and cost fields in a "Factory usage" group. "Cost List USD" and "Cost Cash USD" are hidden on the User Story, Bug and Task forms (still written by the ledger, read by reports). Read back. "Agile build v1" not touched.
+- **Decision: one ADO process for every engagement.** People and night agents build in the same engagement, and a project has only one process, so every engagement project moves to "Factory Builds" over time: new ones start on it, existing ones move one at a time, and "Agile build v1" retires as its projects finish. An engagement's leads join the guard group only if they must move a night state. DK11 (4442) builds it; recorded on 4442 and 4434. Edited into `CLAUDE.md` and the plan (5.1's table, 6.4, Appendix D, a 14.4 row).
+- Open: moving an existing project needs its states and types checked first; DK11 to plan the order.
 
 Time and tokens: measured 16 December 2026 at 21:00 UTC+11, and added to 4434's body in format 1: active time 0 h 24 min; 58,575 output; 15,296,109 processed, of which 14,278,828 were cache reads.
 
