@@ -185,6 +185,34 @@ Next steps:
 
 ## Log
 
+## DK3 session, 2026-12-16, branch `claude/festive-liskov-cdf3a0` (three read-only checks for the day kit; 4434 Done)
+
+Started from the day kit coordinator session, a day before DK3's Thu 17 Dec date. In its own worktree, from `origin/main` at `6bc6e69`. The checks were read-only. The changes on `getai.ghe.com` and in "Factory Builds" came later the same evening, from two side chats at Boroon's word (check 1 and the end of this entry).
+
+Done:
+- **ADO 4434** moved New to Building to Done, each with a `/rev` test, and read back. The three verdicts, their evidence and the portal steps are in a comment on 4434 (IDs and names stay there).
+- **Check 1, the enterprise MCP policy: ready, after a portal read and one change by Boroon the same evening.** Enterprise: "MCP servers in Copilot" is "Let orgs decide", the MCP registry URL is empty, registry access is "Allow all", and no configuration source is set (so no MCP allowlist). GetAI-IP had MCP on; AI-Business-Solutions, which holds all 3 seats, had it off, and **Boroon turned it on (16 December 2026)**. Recorded in a second comment on 4434. Seats: the delivery team's Copilot Business seats come directly from the enterprise, not an org, so the org seat API shows none. Such users are not covered by "Let organizations decide"; the enterprise setting "Policies for enterprise-assigned users" is "Enabled everywhere" (read by Boroon), so MCP is on for them too (a third comment on 4434). Before that read: The day kit's delivery MCP (DK9) is a local server run as the engineer, so "MCP servers in Copilot" must be on and the registry setting must allow it. GitHub has no REST endpoint for the MCP policy, the registry URL or "Registry only"; they are read in the portal only (enterprise "AI controls", "MCP"). Every org's Copilot feature default is `enabled`, so the policy is probably on, but the enterprise can override it. Boroon's `gh` token has no enterprise scope, so the enterprise's managed-settings source was not read. No org's `.github-private` holds a `copilot/managed-settings.json`. Only one org has Copilot seats (3), and Boroon has none.
+- **Check 2, team default plugins: ready.** The feature is GA for Copilot Business, and its REST route exists on `getai.ghe.com`. All nine org teams answer 404 to Boroon as org owner, which means no team sets default plugins. Code search finds no repository plugin defaults. Plan 8.3 point 7 holds, and DK8 needs no change: the pilot installs plugin v0 itself from a private marketplace repo. Whether `copilot plugin marketplace add OWNER/REPO` finds `getai.ghe.com` is not in GitHub's docs, so DK8 should try the full Git URL.
+- **Check 3, the Appendix D fields: ready in Factory Builds, missing on every engagement process.** All 12 usage and costing fields exist in the org and on "Factory Builds" User Story. They are not on its Bug or Task, and not on any type in "Agile build v1" (19 projects), "GET AI Delivery" or "getai Agile". So on engagement stories DK7's `record_story_usage` can write format 1's line to the body only, not AI Tokens or Agent Minutes. Settled the same evening (below): Bug and Task now carry the fields, and every engagement moves to "Factory Builds"; until a project moves, the body line is all DK7 can write there.
+- `docs/plans/schedule.md`: DK3's row marked brought forward and Done Wed 16 Dec, and a Changes entry. ADO dates not moved.
+
+Decisions: none.
+
+Files changed: `docs/progress.md`, `docs/plans/schedule.md`; then `CLAUDE.md` and `docs/sources/plan-v3.1.md` (below).
+
+Open items:
+- For Boroon, from DK3, none done here:
+  - The 14 December Changes entry in `schedule.md` still says the day-kit repos wait for DK3; DK4 follows DK2 since 16 December.
+
+Next steps: DK4 (4435); DK8 tests the marketplace URL on `getai.ghe.com`.
+
+Continued in a side chat the same evening, at Boroon's word (16 December 2026):
+- **"Factory Builds" changed by code:** Task is now an inherited type, and Bug and Task carry all 12 usage and cost fields in a "Factory usage" group. "Cost List USD" and "Cost Cash USD" are hidden on the User Story, Bug and Task forms (still written by the ledger, read by reports). Read back. "Agile build v1" not touched.
+- **Decision: one ADO process for every engagement.** People and night agents build in the same engagement, and a project has only one process, so every engagement project moves to "Factory Builds" over time: new ones start on it, existing ones move one at a time, and "Agile build v1" retires as its projects finish. An engagement's leads join the guard group only if they must move a night state. DK11 (4442) builds it; recorded on 4442 and 4434. Edited into `CLAUDE.md` and the plan (5.1's table, 6.4, Appendix D, a 14.4 row).
+- Open: moving an existing project needs its states and types checked first; DK11 to plan the order.
+
+Time and tokens: measured 16 December 2026 at 21:00 UTC+11, and added to 4434's body in format 1: active time 0 h 24 min; 58,575 output; 15,296,109 processed, of which 14,278,828 were cache reads.
+
 ## DK2 session, 2026-12-16, branch `claude/dk2-4433-app-registrations` (both day kit apps registered, consented and read back; 4433 Done)
 
 App title "79. Stage 2 - Build - DK2 set-up and MCP app registrations". ADO 4433 (DK2, Epic 4431), on its date. In its own worktree, from `origin/main` at `e7e0905`. Every change by `az` and Graph as Boroon (Cloud Application Administrator), shown first and made at his word, then read back. IDs are in 4433, not here.
