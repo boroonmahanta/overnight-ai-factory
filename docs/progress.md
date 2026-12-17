@@ -185,6 +185,30 @@ Next steps:
 
 ## Log
 
+## DK7 session, 2026-12-17, branch `claude/dk7-4438-record-story-usage` (`tools/record_story_usage.py` writes the line and the totals to a story, as the engineer; run live on a scratch story; 4438 Done)
+
+App title "84. Day-Kit - Build - record_story_usage on a story (DK7)". ADO 4438 (DK7, Epic 4431), three working days before its Tue 22 Dec date. In its own worktree, from `origin/main` at `e26eb0f` (the branch's link to `origin/main` removed by Boroon, so a bare push cannot reach `main`). Nothing changed outside this repo except ADO 4438 and the scratch story 4507. Every ADO write was shown to Boroon first and run at his word.
+
+Done:
+- **Acceptance criteria agreed** (nine, Boroon, 17 December 2026) and put in 4438's Acceptance Criteria field, with New to Building, in one patch with a `/rev` test.
+- **Built `tools/record_story_usage.py`.** It runs `tools/usage_line.py --json` for a session and makes one JSON Patch to the story: format 1's line at the end of the Description (the old text kept byte for byte), and, on Factory Builds User Story, Bug and Task, AI Tokens and Agent Minutes set to the story's totals (each session once, by its last line; on other types the line only, with a note). The first operation tests `/rev`. It runs as the engineer: `az rest --resource <Azure DevOps>` with their own `az login`, no PAT, no app identity, no token in the script. It refuses a session already in the body unless `--again`, refuses `--shared` and Markdown bodies, and leaves the fields alone past ADO's integer limit (2,147,483,647) for AI Tokens. `--dry-run` writes nothing. The write is one function, `record_usage`, for DK9. Standard library plus `az`.
+- **Tests:** `tools/tests/test_record_story_usage.py`, 33 tests, with fixtures in `tools/tests/fixtures/record_story_usage/` (work items in the `<div>`, `<br>`, `<p>` and plain shapes real bodies use, made-up IDs) and DK6's session fixtures through the real `usage_line.py`; the `az` layer with `subprocess.run` replaced. With DK6's 23, 56 pass on Python 3.9.6 and 3.15.0. No live ADO.
+- **Live on scratch User Story 4507** (tags `day-kit`, `scratch`, made by Boroon), as Boroon, each step read back: a dry run wrote nothing; the first line (rev 1 to 2; AI Tokens 7,337,115, Agent Minutes 21); a second run refused, nothing sent; a patch tested at a stale rev refused by ADO and reported by the tool as a conflict (4507 stayed at rev 2); an `--again` line (rev 2 to 3; totals moved to the last line, 7,834,994 and 23, not both lines added); then Removed with a `/rev` test (rev 4).
+- **`formats.md`:** format 1's rule for a session that goes on after its line was written (a new line covering the whole session so far, only with `--again`, may add sessions, never drop one), totals by each session's last line, and the shared rule's note. **New `docs/plans/day-kit/record-story-usage.md`.** **`CLAUDE.md`:** end-of-session step 3 now runs `record_story_usage`, and a map row for it.
+- **ADO 4438:** criteria; New to Building and then to Done, each with a `/rev` test; a comment with each criterion's evidence and the scratch's ID; this session's line written by the tool itself after Done (its first real use).
+- `docs/plans/schedule.md`: DK7's row Done Thu 17 Dec, and a Changes entry. No dates move.
+
+Decisions (Boroon, 17 December 2026): the nine criteria; format 1's rule for a session that goes on after its line was written; shared sessions stay out of DK7; the scratch story (made by Boroon).
+
+Files changed: `tools/record_story_usage.py` (new), `tools/tests/test_record_story_usage.py` (new), `tools/tests/fixtures/record_story_usage/` (new), `docs/plans/day-kit/record-story-usage.md` (new), `docs/plans/day-kit/formats.md`, `docs/plans/schedule.md`, `CLAUDE.md`, `docs/progress.md`.
+
+Open items:
+- Found along the way, none blocks DK7: which story counts a shared session is still open (format 1 says the one named first in the transcript's file name, which a body does not show), so the tool refuses `--shared`; AI Credits (`Custom.AiCredits`) is not written; AI Tokens is a 32-bit ADO Integer, so a long story could pass 2,147,483,647 (Appendix D may want a Decimal); the day kit stories before DK7 (4432 to 4437) have lines but empty AI Tokens and Agent Minutes, and the tool has no totals-only mode to fill them; ADO adds a space before `</div>` when it stores a line (harmless, the tool reads past it); Markdown bodies are refused; the tool is untested on Windows; `started` and `done` are typed by the engineer, as ActivatedDate can be Queued's day, not Building's.
+
+Next steps: DK8 (4439, Wed 23 Dec) builds plugin v0 from the note on 4439. DK12 moves `record_story_usage` with `usage_line.py` into the vault's `delivery-wrap-up`; DK9 may call `record_usage` as an MCP tool.
+
+Time and tokens, measured at 17:39 UTC+11 and written to the end of 4438's body by `record_story_usage` itself (rev 4 to 5; AI Tokens 10,679,737, Agent Minutes 35): `Time and tokens | 2026-12-17 | claude-code | session bc0a39c8 | model claude-opus-5-5 (manual) | active 0 h 35 min | output 78,909 | processed 10,679,737 | cache reads 10,271,124 | AI credits none | source transcript | started 2026-12-17 | done 2026-12-17`
+
 ## DK6 session, 2026-12-17, branch `claude/dk6-4437-copilot-usage` (Copilot's token counts found; `tools/usage_line.py` prints format 1 for every engine on the laptop; 4437 Done)
 
 App title "83. Day-Kit - Build - DK6 Copilot app token counts and the usage script". ADO 4437 (DK6, Epic 4431), two working days before its Mon 21 Dec date. In its own worktree, from `origin/main` at `97427f6`. Nothing changed outside this repo except ADO 4437. Boroon ran the Copilot app test and read its panel himself (no computer use, at his word).

@@ -4,7 +4,7 @@ DK1 of the day kit (ADO 4432, Epic 4431 "Day kit: plugins and delivery MCP"). **
 
 | Format | Used by |
 |---|---|
-| 1. The time and tokens line | DK6 (`tools/usage_line.py`, which prints it from the Copilot and Claude Code session files; `usage-script.md`), DK7 (`record_story_usage`), DK12 (the vault plugin's usage step), DK13a and DK16 (the how-to and training) |
+| 1. The time and tokens line | DK6 (`tools/usage_line.py`, which prints it from the Copilot and Claude Code session files; `usage-script.md`), DK7 (`tools/record_story_usage.py`, which writes it to the story and sets AI Tokens and Agent Minutes; `record-story-usage.md`), DK12 (the vault plugin's usage step), DK13a and DK16 (the how-to and training) |
 | 2. The transcript naming rule | DK10 (`transcript_name` and its skill hook), DK12 (transcripts in the vault plugin) |
 | 3. The folder set | DK4 (`GetAI-IP/delivery-setup`), DK11 (the setup workflow and `setup_engagement`) |
 
@@ -58,7 +58,9 @@ Rules:
 - **Where:** at the end of the story's body, one line per session, oldest first, each on its own line.
 - **Numbers:** whole numbers with commas, as in the example.
 - **Lines are never edited once written** (Boroon). A line written before the story is Done keeps `done open` for good. Only a line written at or after the move to Done carries the Done date.
-- **One session on two stories:** the line goes on both, each ending in `| shared <the other story's ID>`. Totals count the session once, on the story whose ID starts the transcript's file name (format 2).
+- **A session that goes on after its line was written** (DK7, Boroon, 17 December 2026) gets a new line, never an edit. The new line covers the whole session so far, not only the part after the earlier line. It may add sessions joined with `+` (a side chat, say), never drop one. `tools/record_story_usage.py` writes such a line only with `--again`, and only if the session's numbers grew.
+- **Totals** (AI Tokens, Agent Minutes, and later the ledger) count each session once, by its last line. Lines written before DK7 that repeat a session (4433, 4436) are read the same way.
+- **One session on two stories:** the line goes on both, each ending in `| shared <the other story's ID>`. Totals count the session once, on the story whose ID starts the transcript's file name (format 2). Not yet in `record_story_usage` (DK7): it refuses `--shared`, and leaves a shared line out of a story's totals, with a note, until a story's totals can tell which story counts it.
 - No client names, people's names or secrets in the line.
 
 ## 2. The transcript naming rule
