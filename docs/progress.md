@@ -185,6 +185,31 @@ Next steps:
 
 ## Log
 
+## DK6 session, 2026-12-17, branch `claude/dk6-4437-copilot-usage` (Copilot's token counts found; `tools/usage_line.py` prints format 1 for every engine on the laptop; 4437 Done)
+
+App title "83. Day-Kit - Build - DK6 Copilot app token counts and the usage script". ADO 4437 (DK6, Epic 4431), two working days before its Mon 21 Dec date. In its own worktree, from `origin/main` at `97427f6`. Nothing changed outside this repo except ADO 4437. Boroon ran the Copilot app test and read its panel himself (no computer use, at his word).
+
+Done:
+- **Looked first, read only.** One Copilot CLI test session (`af7d6b79`, run headless from a scratch folder, one prompt, 0.20 credits) and one Copilot app test session (`b57bd80f`, run by Boroon: one prompt on Auto, then the same prompt on Claude Opus 5.5 picked by hand, 30.65 credits). Neither held client data. Also read every older session in the store, counts only.
+- **Found:** Copilot CLI and the app write a `session.usage_record` per model call in `events.jsonl`: the model, `isAuto`, input, output, cache reads and writes, reasoning, nano-credits. These are live, and they add up exactly to the end-of-session totals. Copilot's input count already holds the cache. The CLI 1.0.116 dropped `isAuto`; its model-change events still say `auto` or a model's name. VS Code keeps only end-of-session totals. The app closes an idle session after 10 minutes. The app's `data.db` is not read: it lumps cache reads and writes, and holds a GitHub token. Everything is in `docs/plans/day-kit/usage-script.md`.
+- **Built `tools/usage_line.py`** on Boroon's go-ahead, with his change that the model says how it was chosen: `(auto)`, `(manual)`, `(auto and manual)` or `(unknown)`. It covers Copilot CLI, the Copilot app, VS Code and Claude Code. It is one file, standard library only, and reads only counts, times and model names. `--json` is for DK7. Claude Code's numbers equal `session_usage.py`'s, session by session.
+- **Tests:** `tools/tests/test_usage_line.py`, 23 tests, pass on Python 3.9.6 and 3.15.0. The fixtures are the two test sessions, spike 0.17's VS Code session and spike 0.20's `claude -p` session, stripped by `tools/tests/strip_session.py` to an allowed list of fields, plus one made-up empty folder. Each fixture gives the same line as its unstripped files.
+- **Checked by hand:** the CLI line (output 29, processed 37,127, cache reads 19,456, 0.20 credits, `(auto)`) and the app line (output 103, processed 185,362, cache reads 92,533, 30.65 credits, `(manual)`, 6 active minutes) against the files and against each tool's own summary.
+- **`formats.md`:** format 1 gains the model marker, credits to two decimals, `+` between added session IDs, and Copilot's processed rule. Lines written before keep their form. **`CLAUDE.md`:** end-of-session step 3 now runs `tools/usage_line.py`, and a map row for it.
+- **ADO 4437:** acceptance criteria set; New to Building and then to Done, each with a `/rev` test; a findings comment; this session's line at the end of its body.
+- `docs/plans/schedule.md`: DK6's row Done Thu 17 Dec, and a Changes entry. No dates move.
+
+Decisions (Boroon, 17 December 2026): the script's model field says how the model was chosen, Auto or by hand; the proposal as made (one script for every engine, Claude Code included; it lives here until DK12 moves it into the vault's `delivery-wrap-up`).
+
+Files changed: `tools/usage_line.py`, `tools/tests/` (new: the test, the stripper, fixtures), `docs/plans/day-kit/usage-script.md` (new), `docs/plans/day-kit/formats.md`, `docs/plans/schedule.md`, `CLAUDE.md`, `docs/progress.md`.
+
+Open items:
+- Found along the way, none blocks DK7: VS Code's Copilot Chat sessions have counts only once closed, and older VS Code sessions have none; Copilot subagents and forks were not seen, so their handling is untested; `~/.copilot/data.db` holds a GitHub token in plain columns (the script never opens it); the CLI 1.0.116 dropped `isAuto` from its usage records; `--latest` can pick another session running at the same time, so name the session; the script is untested on Windows; `session_usage.py` and `usage_line.py` keep the first copy of a Claude Code response, so a live session read twice a second apart can differ by a few hundred tokens; Boroon can now delete the two Copilot test sessions.
+
+Next steps: DK7 (4438, Tue 22 Dec) builds `record_story_usage` on `tools/usage_line.py --json`.
+
+Time and tokens, for this session and its two side chats, measured at 14:57 UTC+11 and also at the end of 4437's body: `Time and tokens | 2026-12-17 | claude-code | session 9b66d639+88652e81+ba32c216 | model claude-opus-5-5 (manual) | active 0 h 44 min | output 107,936 | processed 19,848,857 | cache reads 18,793,930 | AI credits none | source transcript | started 2026-12-17 | done 2026-12-17`
+
 ## DK5 session, 2026-12-16 to 12-17, branch `claude/dk5-4436-vault-plugin-source` (the vault is the plugin source; Boroon's five choices and the criteria agreed; 4436 Done)
 
 App title "82. Day-Kit - Decide - DK5 vault as the plugin source". ADO 4436 (DK5, Epic 4431), a day before its Fri 18 Dec date. In its own worktree, from `origin/main` at `26a2004`. Read only on `getai.ghe.com`, except one ruleset made at Boroon's word. Logins, IDs and full hashes are in comments on 4436, 4439 and 4443, not here.

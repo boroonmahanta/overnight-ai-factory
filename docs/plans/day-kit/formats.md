@@ -4,7 +4,7 @@ DK1 of the day kit (ADO 4432, Epic 4431 "Day kit: plugins and delivery MCP"). **
 
 | Format | Used by |
 |---|---|
-| 1. The time and tokens line | DK6 (the usage script and the Copilot app's session files), DK7 (`record_story_usage`), DK12 (the vault plugin's usage step), DK13a and DK16 (the how-to and training) |
+| 1. The time and tokens line | DK6 (`tools/usage_line.py`, which prints it from the Copilot and Claude Code session files; `usage-script.md`), DK7 (`record_story_usage`), DK12 (the vault plugin's usage step), DK13a and DK16 (the how-to and training) |
 | 2. The transcript naming rule | DK10 (`transcript_name` and its skill hook), DK12 (transcripts in the vault plugin) |
 | 3. The folder set | DK4 (`GetAI-IP/delivery-setup`), DK11 (the setup workflow and `setup_engagement`) |
 
@@ -15,8 +15,16 @@ Sources: plan 10.1 and Appendix D (time and tokens per story, the ADO fields), p
 One line per session, added to the ADO story's body (the Description) after each session, on any engine. Fields are split by ` | `.
 
 ```text
-Time and tokens | <date> | <engine> | session <id8> | model <model> | active <h> h <mm> min | output <n> | processed <n> | cache reads <n> | AI credits <n or none> | source <source> | started <date or open> | done <date or open>
+Time and tokens | <date> | <engine> | session <id8> | model <model> (<how chosen>) | active <h> h <mm> min | output <n> | processed <n> | cache reads <n> | AI credits <n or none> | source <source> | started <date or open> | done <date or open>
 ```
+
+`tools/usage_line.py` prints it (DK6, 17 December 2026; `usage-script.md`). An example from its Copilot CLI test session, a model chosen by Auto:
+
+```text
+Time and tokens | 2026-12-17 | copilot-cli | session af7d6b79 | model mai-code-2-flash (auto) | active 0 h 00 min | output 29 | processed 37,127 | cache reads 19,456 | AI credits 0.20 | source session-files | started open | done open
+```
+
+Lines written before DK6, like the two below, have no `(<how chosen>)`. They stay as they are.
 
 Examples, from the DK1 session itself. First, a measure taken while the formats were being chosen, before 4432 left New:
 
@@ -35,13 +43,13 @@ Time and tokens | 2026-12-15 | claude-code | session d27e6229 | model claude-opu
 | `Time and tokens` | The fixed start of every line, so a script finds it |
 | date | The day you measure it, as `yyyy-mm-dd` |
 | engine | `claude-code` (terminal, desktop app or VS Code extension), `copilot-cli`, `copilot-app`, `vscode` (Copilot Chat in VS Code), `cursor`, `codex`. Any other engine: its name in lower case, words joined by hyphens, added to this list by pull request |
-| `session` | The first 8 characters of the session ID. The transcript's file name carries the same 8 characters (format 2), so the two join |
-| `model` | The model that wrote most of the session's output. For Copilot's Auto, the model Auto chose, not `auto` |
+| `session` | The first 8 characters of the session ID. The transcript's file name carries the same 8 characters (format 2), so the two join. Sessions of one engine added into one line (forks, side sessions): their IDs joined by `+`, oldest first |
+| `model` | The model that wrote most of the session's output. For Copilot's Auto, the model Auto chose, not `auto`. Then, in brackets, how it was chosen (DK6, Boroon, 17 December 2026): `(auto)` when Copilot's Auto picked it, `(manual)` when the person or their settings named it, `(auto and manual)` when its calls were both, `(unknown)` when the files do not say. Claude Code has no Auto, so it is always `(manual)` |
 | `active` | Active time, with gaps over 10 minutes not counted. Feeds Agent Minutes (plan Appendix D) |
 | `output` | Output tokens |
-| `processed` | Every token the model read or wrote, cache reads and writes included. Feeds AI Tokens (plan Appendix D) |
+| `processed` | Every token the model read or wrote, cache reads and writes included. Feeds AI Tokens (plan Appendix D). For Copilot, its input count plus output: Copilot's input count already holds the cache reads and writes (DK6) |
 | `cache reads` | The part of `processed` that was cache reads |
-| `AI credits` | The engine's own credit count where it gives one (Copilot); `none` otherwise (Claude Code) |
+| `AI credits` | The engine's own credit count where it gives one (Copilot), to two decimals; `none` otherwise (Claude Code) |
 | `source` | Where the numbers came from: `transcript`, `session-files` or `telemetry` |
 | `started` | The day the story moved to Building; `open` if it has not reached Building yet |
 | `done` | The day the story moved to Done; `open` on every line written before then |
