@@ -1,0 +1,7 @@
+{
+ "_about": "DK7 (ADO 4438) fixtures: the field reference names each work item type answers with (GET .../wit/workitemtypes/<type>/fields?api-version=7.1), cut short. In Factory Builds, User Story, Bug and Task carry AI Tokens and Agent Minutes (read 17 December 2026); Epic does not.",
+ "User Story": ["System.Title", "System.Description", "System.State", "Custom.AiCredits", "Custom.AiTokens", "Custom.AgentMinutes"],
+ "Bug": ["System.Title", "System.Description", "System.State", "Custom.AiCredits", "Custom.AiTokens", "Custom.AgentMinutes"],
+ "Task": ["System.Title", "System.Description", "System.State", "Custom.AiCredits", "Custom.AiTokens", "Custom.AgentMinutes"],
+ "Epic": ["System.Title", "System.Description", "System.State"]
+}

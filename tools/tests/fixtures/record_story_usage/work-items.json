@@ -1,0 +1,63 @@
+{
+ "_about": "DK7 (ADO 4438) fixtures: work items as ADO's REST API returns them (GET .../wit/workitems/<id>?api-version=7.1), cut to the fields record_story_usage reads. The bodies copy the HTML shapes real day kit stories use (<div> as on 4437, <br> as on 4436, <p> as on 4432, plain text as a new story). Story IDs, session IDs and numbers are made up; b57bd80f is the Copilot app test session in tools/tests/fixtures/usage_line.",
+ "div-one-line": {
+  "id": 9101, "rev": 3,
+  "fields": {"System.WorkItemType": "User Story", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture story",
+   "System.Description": "<div>DK0 of the day kit. Dates: Mon 21 Dec. </div><div>Time and tokens | 2026-12-16 | claude-code | session 11111111 | model claude-opus-5-5 (manual) | active 0 h 20 min | output 1,000 | processed 50,000 | cache reads 40,000 | AI credits none | source transcript | started 2026-12-16 | done open </div>"},
+  "multilineFieldsFormat": {"System.Description": "html"}
+ },
+ "br-same-session-twice": {
+  "id": 9102, "rev": 8,
+  "fields": {"System.WorkItemType": "User Story", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture story",
+   "System.Description": "DK0 of the day kit. Dates: Fri 18 Dec.<br><br>Time and tokens | 2026-12-17 | claude-code | session 22222222 | model claude-opus-5-5 | active 0 h 20 min | output 5,000 | processed 100,000 | cache reads 90,000 | AI credits none | source transcript | started 2026-12-17 | done open<br>Time and tokens | 2026-12-17 | claude-code | session 22222222 | model claude-opus-5-5 | active 0 h 25 min | output 6,000 | processed 150,000 | cache reads 140,000 | AI credits none | source transcript | started 2026-12-17 | done 2026-12-17"},
+  "multilineFieldsFormat": {"System.Description": "html"}
+ },
+ "p-with-heading": {
+  "id": 9103, "rev": 8,
+  "fields": {"System.WorkItemType": "User Story", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture story",
+   "System.Description": "<p><b>1. A format</b> (used by DK0). Some text with <code>code</code> and &quot;quotes&quot;. </p>\n<p><b>Time and tokens</b> (DK0 session, measured 15 Dec 2026 at 14:22 UTC+11): </p>\n<p>Time and tokens | 2026-12-15 | claude-code | session 33333333 | model claude-opus-5-5 | active 0 h 12 min | output 33,690 | processed 6,183,706 | cache reads 5,906,405 | AI credits none | source transcript | started 2026-12-15 | done 2026-12-15 </p>"},
+  "multilineFieldsFormat": {"System.Description": "html"}
+ },
+ "plain-new": {
+  "id": 9104, "rev": 1,
+  "fields": {"System.WorkItemType": "User Story", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture story",
+   "System.Description": "Scratch for DK0. Removed at the end of the session."},
+  "multilineFieldsFormat": {"System.Description": "html"}
+ },
+ "epic": {
+  "id": 9105, "rev": 2,
+  "fields": {"System.WorkItemType": "Epic", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture epic",
+   "System.Description": "<div>An epic.</div>"},
+  "multilineFieldsFormat": {"System.Description": "html"}
+ },
+ "markdown": {
+  "id": 9106, "rev": 2,
+  "fields": {"System.WorkItemType": "User Story", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture story",
+   "System.Description": "A story written in **Markdown**."},
+  "multilineFieldsFormat": {"System.Description": "markdown"}
+ },
+ "shared-and-unreadable": {
+  "id": 9107, "rev": 5,
+  "fields": {"System.WorkItemType": "Bug", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture bug",
+   "System.Description": "<div>A bug.</div><div>Time and tokens | 2026-12-16 | claude-code | session 44444444 | model claude-opus-5-5 (manual) | active 0 h 30 min | output 900 | processed 10,000 | cache reads 9,000 | AI credits none | source transcript | started 2026-12-16 | done open | shared 9101</div><div>Time and tokens | 2026-12-16 | claude-code | session 55555555 | model claude-opus-5-5 (manual) | active about an hour | output 900 | processed lots | cache reads 9,000 | AI credits none | source transcript | started 2026-12-16 | done open</div><div>Time and tokens |&nbsp;2026-12-16 | copilot-cli | session 66666666 | model mai-code-2-flash (auto) | active 0 h 01 min | output 10 | processed 1,000 | cache reads 500 | AI credits 0.10 | source session-files | started 2026-12-16 | done open</div>"},
+  "multilineFieldsFormat": {"System.Description": "html"}
+ },
+ "app-session-earlier": {
+  "id": 9108, "rev": 4,
+  "fields": {"System.WorkItemType": "Task", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture task",
+   "System.Description": "<div>A task.</div><div>Time and tokens | 2026-12-16 | claude-code | session 11111111 | model claude-opus-5-5 (manual) | active 0 h 20 min | output 1,000 | processed 50,000 | cache reads 40,000 | AI credits none | source transcript | started 2026-12-16 | done open</div><div>Time and tokens | 2026-12-17 | copilot-app | session b57bd80f | model claude-opus-5.5 (manual) | active 0 h 03 min | output 50 | processed 92,000 | cache reads 46,000 | AI credits 15.00 | source session-files | started 2026-12-16 | done open</div>"},
+  "multilineFieldsFormat": {"System.Description": "html"}
+ },
+ "app-session-same": {
+  "id": 9109, "rev": 4,
+  "fields": {"System.WorkItemType": "User Story", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture story",
+   "System.Description": "<div>A story.</div><div>Time and tokens | 2026-12-17 | copilot-app | session b57bd80f | model claude-opus-5.5 (manual) | active 0 h 06 min | output 103 | processed 185,362 | cache reads 92,533 | AI credits 30.65 | source session-files | started open | done open</div>"},
+  "multilineFieldsFormat": {"System.Description": "html"}
+ },
+ "joined-sessions": {
+  "id": 9110, "rev": 6,
+  "fields": {"System.WorkItemType": "User Story", "System.TeamProject": "getai-overnight-ai-factory", "System.Title": "Fixture story",
+   "System.Description": "<div>A story.</div><div>Time and tokens | 2026-12-17 | copilot-app | session b57bd80f+77777777 | model claude-opus-5.5 (manual) | active 0 h 04 min | output 80 | processed 100,000 | cache reads 50,000 | AI credits 20.00 | source session-files | started open | done open</div>"},
+  "multilineFieldsFormat": {"System.Description": "html"}
+ }
+}
